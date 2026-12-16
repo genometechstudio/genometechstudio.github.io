@@ -654,9 +654,9 @@
                     <a href="https://forms.gle/9gqcYrc3NjtAn7z59" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black py-3.5 px-8 rounded-full shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:scale-105 transition text-sm text-center" style="text-decoration: none;">
                         Submit Target Panel &amp; Request Quote &rarr;
                     </a>
-                    <a href="https://calendly.com/bhumikasihare555/30min" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto border border-emerald-400/40 bg-slate-900/80 text-white font-bold py-3.5 px-7 rounded-full hover:bg-emerald-500/10 transition text-sm text-center" style="text-decoration: none;">
-                        Book 15-Min Assay Review
-                    </a>
+                    <button type="button" onclick="openSampleRequestModal()" class="w-full sm:w-auto border border-emerald-400/40 bg-slate-900/80 text-white font-bold py-3.5 px-7 rounded-full hover:bg-emerald-500/10 transition text-sm text-center cursor-pointer">
+                        Request Unbranded Sample Report
+                    </button>
                 </div>
 
             </div>
@@ -1021,6 +1021,7 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Category</label>
                         <select id="supportCategory" name="category" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <option value="Unbranded Sample Report Request">Unbranded Sample Report Request</option>
                             <option value="Pipeline / Analysis Query">Pipeline / Analysis Query</option>
                             <option value="Technical Support / Complaint">Technical Support / Complaint</option>
                             <option value="Custom Enterprise Quote">Custom Enterprise Quote</option>
@@ -1084,6 +1085,15 @@
                 if (modal) {
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
+                }
+            }
+            function openSampleRequestModal() {
+                openFooterModal('contactModal');
+                const cat = document.getElementById('supportCategory');
+                const msg = document.getElementById('supportMessage');
+                if (cat) cat.value = 'Unbranded Sample Report Request';
+                if (msg && !msg.value.trim()) {
+                    msg.value = 'Please send over your unbranded Sample Deliverable Pack (including the CRISPR & Multiplex PCR Assay Design Report) for our team to review.';
                 }
             }
             function closeFooterModal(id) {
