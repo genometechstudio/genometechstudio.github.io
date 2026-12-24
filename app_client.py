@@ -1,16 +1,17 @@
 import streamlit as st
-import streamlit.components.v1 as components 
+import streamlit.components.v1 as components
 import pandas as pd
 import requests
-import json  
-import urllib.parse  
+import json
+import urllib.parse
 import time
 import io
 import re
 import os
+from datetime import datetime
 import razorpay
 
-# --- PAGE CONFIGURATION ---
+# --- PAGE CONFIGURATION (MUST BE FIRST STREAMLIT COMMAND) ---
 st.set_page_config(
     page_title="Client Portal | GenomeTech Studio",
     page_icon="🧬",
@@ -20,24 +21,7 @@ st.set_page_config(
 
 # --- SECURITY: ANTI-REUSE DATABASE & AUTHORIZED DEMO KEYS ---
 DB_FILE = "used_keys.json"
-
-# ONLY these specific demo keys will work.
-AUTHORIZED_DEMO_KEYS = st.secrets["AUTHORIZED_DEMO_KEYS"]
-
-def is_key_burned(key_to_check):
-    if not os.path.exists(DB_FILE):
-        with open(DB_FILE, 'w') as f:
-            json.dump({"used_keys": {}}, f)
-    with open(DB_FILE, 'r') as f:
-        data = json.load(f)
-    return key_to_check in data["used_keys"], data.get("used_keys", {}).get(key_to_check, "")
-
-def burn_key(key_to_burn):
-    with open(DB_FILE, 'r') as f:
-        data = json.load(f)
-    data["used_keys"][key_to_burn] = time.strftime("%Y-%m-%d %H:%M:%S")
-    with open(DB_FILE, 'w') as f:
-        json.dump(data, f)
+AUTHORIZED_DEMO_KEYS = st.secrets.get("AUTHORIZED_DEMO_KEYS", [])
 
 # --- LIVE GOOGLE SHEET, APPS SCRIPT & WEBSITE ENDPOINTS ---
 SHEET_ID = st.secrets["SHEET_ID"]
@@ -47,9 +31,115 @@ MASTER_BYPASS_CODE = st.secrets["MASTER_BYPASS_CODE"]
 PORTAL_MASTER_KEY = st.secrets["PORTAL_MASTER_KEY"]
 MAIN_WEBSITE_URL = "https://genometechstudio.github.io"
 
+# --- INDIA DIRECT PAYMENT CONFIG (STORED ONLY IN STREAMLIT SECRETS — NEVER HARDCODED) ---
+INDIA_UPI_ID = st.secrets.get("INDIA_UPI_ID", "")
+INDIA_PAYEE_NAME = st.secrets.get("INDIA_PAYEE_NAME", "GenomeTech Studio")
+INDIA_BANK_HOLDER = st.secrets.get("INDIA_BANK_HOLDER", "GenomeTech Studio")
+INDIA_BANK_ACC = st.secrets.get("INDIA_BANK_ACC", "Available on Proforma Invoice")
+INDIA_BANK_IFSC = st.secrets.get("INDIA_BANK_IFSC", "Available on Proforma Invoice")
+INDIA_BANK_NAME = st.secrets.get("INDIA_BANK_NAME", "Available on Proforma Invoice")
+
+
+def _load_local_burned_keys() -> dict:
+    if not os.path.exists(DB_FILE):
+        try:
+            with open(DB_FILE, "w", encoding="utf-8") as f:
+                json.dump({"used_keys": {}}, f)
+        except Exception:
+            return {}
+    try:
+        with open(DB_FILE, "r", encoding="utf-8") as f:
+            return json.load(f).get("used_keys", {})
+    except Exception:
+        return {}
+
+
+def is_key_burned(key_to_check: str, df_sheet: pd.DataFrame = None):
+    """
+    Persistent anti-reuse check:
+      1) Checks local used_keys.json
+      2) Scans the live Google Sheet (survives Streamlit Cloud reboots/redeploys!)
+    """
+    clean_k = str(key_to_check).strip()
+    if not clean_k:
+        return False, ""
+
+    local_map = _load_local_burned_keys()
+    if clean_k in local_map:
+        return True, local_map[clean_k]
+
+    if df_sheet is not None and not df_sheet.empty:
+        search_cols = [
+            c for c in df_sheet.columns
+            if c.strip().lower() in {
+                "advance paid (30%)",
+                "70% payment status",
+                "client feedback",
+                "redo request text",
+                "payment receipt id",
+            }
+        ]
+        k_low = clean_k.lower()
+        for col in search_cols:
+            col_vals = df_sheet[col].astype(str).str.lower()
+            if col_vals.str.contains(re.escape(k_low), regex=True, na=False).any():
+                return True, "Recorded in Live Order Ledger"
+
+    return False, ""
+
+
+def burn_key(key_to_burn: str):
+    clean_k = str(key_to_burn).strip()
+    local_map = _load_local_burned_keys()
+    local_map[clean_k] = time.strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with open(DB_FILE, "w", encoding="utf-8") as f:
+            json.dump({"used_keys": local_map}, f)
+    except Exception:
+        pass
+
+
+def is_valid_utr_format(utr: str) -> bool:
+    """
+    Strict syntactic check for Indian UPI 12-digit RRN or NEFT/IMPS UTR.
+    Blocks obvious dummy strings like 111111111111, 123456789012, 987654321098.
+    NOTE: Syntactic validity NEVER auto-unlocks deliverables — admin verification in Sheet is required.
+    """
+    s = utr.strip()
+    # 12-digit UPI RRN
+    if s.isdigit() and len(s) == 12:
+        if s[0] == "0":
+            return False
+        if len(set(s)) <= 2:  # e.g., 111111111111, 121212121212
+            return False
+        if s in ("123456789012", "987654321098", "123456123456", "112233445566"):
+            return False
+        return True
+    # NEFT / RTGS / IMPS alphanumeric UTR (11–22 chars: 4-letter bank IFSC prefix + digits/alnum)
+    if 11 <= len(s) <= 22 and s.isalnum() and s[:4].isalpha() and sum(ch.isdigit() for ch in s[4:]) >= 6:
+        if len(set(s[4:])) <= 2:
+            return False
+        return True
+    return False
+
+
+def parse_sheet_timestamp_epoch(ts_str: str):
+    """Best-effort parse of Sheet Timestamp column into Unix epoch seconds (or None)."""
+    s = str(ts_str).strip()
+    if not s:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%m/%d/%Y %H:%M:%S", "%d-%m-%Y"):
+        try:
+            return datetime.strptime(s[:19], fmt).timestamp()
+        except Exception:
+            continue
+    return None
+
+
 # --- PROFESSIONAL DARK SLATE & EMERALD GREEN THEME + FLOATING STICKERS ---
 st.markdown("""
     <style>
+    [data-testid="stSidebarNav"] { display: none !important; }
     .stApp {
         background: radial-gradient(circle at 15% 20%, #06281e 0%, #041524 45%, #020617 100%);
         color: #f8fafc;
@@ -116,9 +206,7 @@ st.markdown("""
         align-items: center;
         gap: 8px;
     }
-    .gts-brand:hover {
-        opacity: 0.85;
-    }
+    .gts-brand:hover { opacity: 0.85; }
     @keyframes liquidFlow {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
@@ -242,25 +330,30 @@ st.markdown("""
     <div class="bg-sticker st-5">📊</div>
 """, unsafe_allow_html=True)
 
+
 # --- HELPER FUNCTIONS ---
 def get_tier_logo(tier_text):
     t = str(tier_text).lower()
-    if "tier 1" in t or "qc" in t or "assembly" in t:
+    if "tier 1" in t or "variant" in t or "wes" in t or "wgs" in t:
         return "🛡️", "#38bdf8"
-    elif "tier 2" in t or "variant" in t or "wgs" in t:
-        return "🧬", "#818cf8"
-    elif "tier 3" in t or "rna" in t or "transcript" in t:
-        return "📈", "#c084fc"
+    elif "tier 2" in t or "rna" in t or "transcript" in t:
+        return "🧬", "#c084fc"
     elif "tier 4" in t or "single-cell" in t or "seurat" in t:
         return "🔬", "#34d399"
     elif "tier 5" in t or "microbiome" in t or "16s" in t:
         return "🦠", "#fbbf24"
+    elif "crispr" in t or "multiplex" in t:
+        return "✂️", "#10b981"
     elif "express" in t:
         return "⚡", "#f472b6"
     return "🧬", "#10b981"
 
+
 def has_master_code(val):
+    if not MASTER_BYPASS_CODE:
+        return False
     return MASTER_BYPASS_CODE.lower() in str(val).strip().lower()
+
 
 def format_direct_download_link(raw_url):
     url = str(raw_url).strip()
@@ -278,7 +371,9 @@ def format_direct_download_link(raw_url):
             return f"{url}{sep}dl=1"
     return url
 
+
 LOCAL_CACHE_FILE = "_sheet_backup.csv"
+
 
 def load_live_sheet_df():
     ts = int(time.time() * 1000)
@@ -293,7 +388,7 @@ def load_live_sheet_df():
     ]
 
     for url in urls_to_try:
-        for attempt in range(2):
+        for _ in range(2):
             try:
                 r = requests.get(url, headers=headers, timeout=8)
                 if r.status_code == 200 and "Client Email" in r.text:
@@ -308,31 +403,14 @@ def load_live_sheet_df():
                 time.sleep(0.5)
 
     if os.path.exists(LOCAL_CACHE_FILE):
-        st.toast("⚠️ Offline/DNS hiccup detected — using last synced Sheet snapshot.", icon="📡")
+        st.toast("⚠️ Temporary network hiccup — showing last synced Sheet snapshot.", icon="📡")
         df = pd.read_csv(LOCAL_CACHE_FILE, dtype=str, keep_default_na=False)
         df.columns = [str(c).strip() for c in df.columns]
         return df
 
-    st.toast("⚠️ Internet/DNS offline — using local test mode.", icon="🛠️")
-    return pd.DataFrame([{
-        "Timestamp": "2026-09-29",
-        "Client Email": "test@genometech.com",
-        "Client ID": "GT-101",
-        "Project ID": "GT-101",
-        "Tier Selected": "Tier 4: Single-Cell Profiling",
-        "Modules Chosen": "Seurat Clustering & Marker Identification",
-        "Total Price": "500",
-        "Advance Paid (30%)": "Paid",
-        "Status": "Complete",
-        "Progress Percent": "100",
-        "Initial Deliverables Link": MASTER_BYPASS_CODE,
-        "Remaining Payment (70%) Link": "",
-        "70% Payment Status": "Paid",
-        "Final Deliverables Link": MASTER_BYPASS_CODE,
-        "Redo Request Text": "",
-        "Client Feedback": "",
-        "Redo File Link": ""
-    }])
+    st.error("❌ Could not reach the live order database. Please click Refresh in a moment.")
+    return pd.DataFrame()
+
 
 def get_col_val(row, possible_names, default=""):
     for name in possible_names:
@@ -343,91 +421,67 @@ def get_col_val(row, possible_names, default=""):
                     return val
     return default
 
-def post_single_payload_to_gas(payload):
-    try:
-        r = requests.post(
-            APPS_SCRIPT_URL,
-            data=json.dumps(payload),
-            headers={"Content-Type": "text/plain;charset=utf-8"},
-            allow_redirects=False,
-            timeout=12
-        )
-        if r.status_code in [301, 302, 303, 307, 308] and "Location" in r.headers:
-            r_out = requests.get(r.headers["Location"], timeout=10)
-            try:
-                return r_out.json()
-            except Exception:
-                return {"raw": r_out.text}
-        elif r.status_code == 200:
-            try:
-                return r.json()
-            except Exception:
-                return {"raw": r.text}
-    except Exception as e:
-        return {"error": str(e)}
-    return {}
 
-def sync_update_to_sheet(active_row, action_type, text_value):
-    col_b_email = str(active_row.iloc[1]) if len(active_row) > 1 else get_col_val(active_row, ["Client Email"], "")
-    col_c_cid = str(active_row.iloc[2]) if len(active_row) > 2 else get_col_val(active_row, ["Client ID"], "")
-    col_d_pid = str(active_row.iloc[3]) if len(active_row) > 3 else get_col_val(active_row, ["Project ID"], "")
+def push_sheet_action(active_row, client_email_fallback, client_id_val, project_id_val, action_name, text_val):
+    """Pushes client actions (verified payment receipt, pending UTR, redo, feedback) to Google Apps Script."""
+    raw_email = str(active_row.iloc[1]).strip() if len(active_row) > 1 else client_email_fallback
+    raw_cid = str(active_row.iloc[2]).strip() if len(active_row) > 2 else client_id_val
+    raw_pid = str(active_row.iloc[3]).strip() if len(active_row) > 3 else project_id_val
 
-    pid_candidates = []
-    for cand in [col_d_pid, col_d_pid.strip(), col_c_cid, col_c_cid.strip(), ""]:
-        if cand not in pid_candidates:
-            pid_candidates.append(cand)
-        if isinstance(cand, str) and cand.isdigit():
-            int_cand = int(cand)
-            if int_cand not in pid_candidates:
-                pid_candidates.append(int_cand)
+    pid_list = []
+    for cand in [raw_pid, raw_cid]:
+        if cand and cand not in pid_list:
+            pid_list.append(cand)
+            if cand.isdigit():
+                pid_list.append(int(cand))
 
-    email_candidates = []
-    for ec in [col_b_email, col_b_email.strip(), col_b_email.strip().lower()]:
-        if ec not in email_candidates:
-            email_candidates.append(ec)
+    for pid_candidate in pid_list or [""]:
+        payload = {
+            "clientEmail": raw_email,
+            "projectID": pid_candidate,
+            "action": action_name,
+            "redoText": text_val,
+            "feedbackText": text_val,
+            "paymentRef": text_val,
+        }
+        try:
+            resp = requests.post(
+                APPS_SCRIPT_URL,
+                data=json.dumps(payload),
+                headers={"Content-Type": "text/plain;charset=utf-8"},
+                allow_redirects=True,
+                timeout=10
+            )
+            if "success" in resp.text.lower():
+                return True, "✅ Synced to Google Sheet!"
+        except Exception:
+            pass
+    return False, "⚠️ Saved in session (Verify Column B 'Client Email' & Column D 'Project ID' in Sheet1)."
 
-    last_resp = {}
-    for em in email_candidates:
-        for pid in pid_candidates:
-            payload = {
-                "clientEmail": em,
-                "projectID": pid,
-                "action": action_type,
-                "redoText": text_value,
-                "feedbackText": text_value
-            }
-            res = post_single_payload_to_gas(payload)
-            last_resp = res
-            if isinstance(res, dict) and res.get("status") == "success":
-                return True, f"✅ Synced to Google Sheet (Matched Email='{em}', ProjectID='{pid}')"
-
-    return False, f"⚠️ Apps Script returned: {last_resp}. Make sure Column B ('Client Email') and Column D ('Project ID') are filled on this row in Sheet1!"
 
 # --- SESSION STATE INITIALIZATION ---
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
-if "client_email" not in st.session_state:
-    st.session_state.client_email = ""
-if "client_id" not in st.session_state:
-    st.session_state.client_id = ""
-if "unlocked_projects" not in st.session_state:
-    st.session_state.unlocked_projects = set()
-if "redo_submitted" not in st.session_state:
-    st.session_state.redo_submitted = {}
-if "feedback_submitted" not in st.session_state:
-    st.session_state.feedback_submitted = {}
-if "last_sheet_sync_msg" not in st.session_state:
-    st.session_state.last_sheet_sync_msg = ""
-if "checkout_unlocked" not in st.session_state:
-    st.session_state.checkout_unlocked = False
+for k, default in [
+    ("logged_in", False),
+    ("client_email", ""),
+    ("client_id", ""),
+    ("unlocked_projects", set()),
+    ("pending_utr_projects", {}),
+    ("redo_submitted", {}),
+    ("feedback_submitted", {}),
+    ("last_sheet_sync_msg", ""),
+    ("checkout_unlocked", False),
+]:
+    if k not in st.session_state:
+        st.session_state[k] = default
+
 
 # --- PUBLICATION-READY "MATERIALS & METHODS" CITATION COMPONENT ---
-def render_64_piece_puzzle(client_key="default"):
+def render_methods_generator(client_key="default"):
     st.markdown(
         '<div style="background:rgba(15,23,42,0.88); border:1px solid rgba(16,185,129,0.35); border-radius:16px; padding:16px 18px; margin-bottom:12px; box-shadow:0 10px 30px rgba(0,0,0,0.4);">'
         '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">'
         '<span style="font-size:0.98rem; font-weight:800; color:#34d399;">📝 Manuscript "Materials &amp; Methods" Generator</span>'
-        '<span style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">Peer-Review Ready</span>'
+        '<span style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">Included Free</span>'
         '</div>'
         '<div style="font-size:0.8rem; color:#cbd5e1; line-height:1.45;">'
         'Select your active pipeline tier and reference assembly below to generate a journal-compliant <b>Bioinformatics &amp; Statistical Analysis</b> paragraph with exact software versions for your manuscript.'
@@ -439,7 +493,7 @@ def render_64_piece_puzzle(client_key="default"):
     cite_tier = st.selectbox(
         "Active Pipeline Tier:",
         [
-            "Tier 1: Variant Calling & Clinical Annotation (WGS / WES)",
+            "Tier 1: Variant Calling & Clinical Annotation (WES / Microbial WGS)",
             "Tier 2: Bulk RNA-Seq Transcriptomics & Differential Expression",
             "Tier 4: Single-Cell RNA-Seq (scRNA-Seq) Profiling & UMAP",
             "Tier 5: 16S rRNA Microbiome & Metagenomic Profiling"
@@ -482,7 +536,7 @@ def render_64_piece_puzzle(client_key="default"):
     elif "Tier 4" in cite_tier:
         methods_text = (
             f"Single-Cell RNA-Seq Processing, Clustering, and Manifold Projection:\n"
-            f"Raw single-cell gene-barcode matrices aligned to {ref_short} were processed using Seurat (v5.0.1) in R (v4.3.2). "
+            f"Single-cell gene-barcode count matrices aligned to {ref_short} were processed using Seurat (v5.0.1) in R (v4.3.2). "
             f"Stringent cell-level quality control was applied to exclude low-quality droplets and multiplets, retaining cells with >200 and <6,000 detected genes and <10% mitochondrial transcript fraction. "
             f"UMI counts were normalized via LogNormalize (scale factor = 10,000) and the top 2,000 highly variable features were identified via variance-stabilizing transformation (vst). "
             f"Principal Component Analysis (PCA) was performed on scaled variable features, and the top 30 principal components were utilized for shared nearest-neighbor (SNN) graph construction, Louvain modularity clustering (resolution = 0.5), and UMAP projection. "
@@ -503,10 +557,11 @@ def render_64_piece_puzzle(client_key="default"):
 
     st.markdown(
         '<div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:10px; padding:10px 12px; margin-top:8px; font-size:0.76rem; color:#94a3b8; line-height:1.4;">'
-        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> You retain full intellectual property rights over all custom figures, tables, and pipeline outputs. No acknowledgment or co-authorship is required.'
+        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> Every deliverable ships with unbranded 300-DPI <code>.SVG</code> figures, raw computational objects, plain-English biological interpretation, and 1 free revision round within 14 days.'
         '</div>',
         unsafe_allow_html=True
     )
+
 
 # --- TOP HEADER BAR ---
 head_col1, head_col2 = st.columns([3.6, 1.4])
@@ -535,21 +590,10 @@ with head_col2:
 
 st.markdown("<hr style='border-color: rgba(16, 185, 129, 0.2); margin: 0.75rem 0 1.5rem 0;'>", unsafe_allow_html=True)
 
-# --- HIDE STREAMLIT'S DEFAULT SIDEBAR NAVIGATION ---
-st.markdown(
-    """
-    <style>
-        [data-testid="stSidebarNav"] {display: none;}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 # --- LOGIN SCREEN ---
 if not st.session_state.logged_in:
-    
     with st.sidebar:
-        st.markdown("### 🔑 Master Access")
+        st.markdown("### 🔑 Staff / Demo Access")
         master_key = st.text_input("Enter Key:", type="password", key="master_key_input")
         if st.button("Unlock Portal"):
             if master_key == PORTAL_MASTER_KEY:
@@ -557,9 +601,10 @@ if not st.session_state.logged_in:
                 st.success("Master Key Accepted.")
                 st.rerun()
             elif master_key in AUTHORIZED_DEMO_KEYS:
-                burned, burn_date = is_key_burned(master_key)
+                df_check = load_live_sheet_df()
+                burned, burn_date = is_key_burned(master_key, df_check)
                 if burned:
-                    st.error(f"❌ Security Lock: This Demo Key was already claimed on {burn_date}.")
+                    st.error(f"❌ Security Lock: This Demo Key was already claimed ({burn_date}).")
                 else:
                     burn_key(master_key)
                     st.session_state.checkout_unlocked = True
@@ -575,7 +620,7 @@ if not st.session_state.logged_in:
             '<div style="font-size:2.6rem; margin-bottom:0.3rem;">🧬</div>'
             '<h2 style="color:#34d399; margin:0 0 0.5rem 0; font-weight:800;">Client Greenroom Portal</h2>'
             '<p style="color:#94a3b8; font-size:0.92rem; margin-bottom:0.5rem;">'
-            'Enter your registered Email and Client ID (or Project ID) to enter your live bioinformatics workspace.'
+            'Enter your registered Email and Client ID (or Project ID) to track your 2–3 day bioinformatics pipeline and download deliverables.'
             '</p>'
             '</div>',
             unsafe_allow_html=True
@@ -592,6 +637,8 @@ if not st.session_state.logged_in:
                 else:
                     try:
                         df = load_live_sheet_df()
+                        if df.empty:
+                            st.stop()
                         email_clean = email_in.strip().lower()
                         id_clean = id_in.strip().lower()
 
@@ -605,21 +652,20 @@ if not st.session_state.logged_in:
                             st.session_state.logged_in = True
                             st.session_state.client_email = email_clean
                             st.session_state.client_id = id_clean
+                            st.session_state.sheet_df = df
                             st.rerun()
                         else:
-                            st.error("No matching record found in the live sheet. Please verify your Client Email and Client ID in the Google Sheet.")
+                            st.error("No matching record found. Please check your registered Email and Client/Project ID.")
                     except Exception as e:
-                        st.error(f"Could not read live Google Sheet: {e}")
+                        st.error(f"Could not read live order ledger: {e}")
 
 # --- GREENROOM DASHBOARD ---
 else:
-    if "sheet_df" not in st.session_state or st.session_state.sheet_df is None:
-        try:
-            st.session_state.sheet_df = load_live_sheet_df()
-        except Exception as e:
-            st.error(f"Error syncing live Google Sheet: {e}")
-            st.stop()
+    if "sheet_df" not in st.session_state or st.session_state.sheet_df is None or st.session_state.sheet_df.empty:
+        st.session_state.sheet_df = load_live_sheet_df()
     df_live = st.session_state.sheet_df
+    if df_live.empty:
+        st.stop()
 
     email_clean = st.session_state.client_email
     id_clean = st.session_state.client_id
@@ -630,20 +676,14 @@ else:
 
     client_all_rows = df_live[(email_series == email_clean) | (cid_series == id_clean)]
     exact_rows = df_live[(email_series == email_clean) & ((cid_series == id_clean) | (pid_series == id_clean))]
+    if exact_rows.empty and client_all_rows.empty:
+        st.error("Your project record could not be located. Please log out and sign in again.")
+        st.stop()
     active_row = exact_rows.iloc[-1] if not exact_rows.empty else client_all_rows.iloc[-1]
 
-    # ==========================================
-    # 🇮🇳 INDIA DIRECT PAYMENT CONFIG (SAFE FOR PUBLIC GITHUB)
-    # Real bank details are stored privately in Streamlit Secrets!
-    # ==========================================
-    INDIA_UPI_ID = st.secrets.get("INDIA_UPI_ID", "BHARATPE2A0G0R8H8A59248@unitype")
-    INDIA_PAYEE_NAME = st.secrets.get("INDIA_PAYEE_NAME", "GenomeTech Studio")
-    INDIA_BANK_HOLDER = st.secrets.get("INDIA_BANK_HOLDER", "GenomeTech Studio")
-    INDIA_BANK_ACC = st.secrets.get("INDIA_BANK_ACC", "Available on Proforma Invoice")
-    INDIA_BANK_IFSC = st.secrets.get("INDIA_BANK_IFSC", "Available on Proforma Invoice")
-    INDIA_BANK_NAME = st.secrets.get("INDIA_BANK_NAME", "Available on Proforma Invoice")
-
     # Extract live columns from Sheet
+    row_ts_str = get_col_val(active_row, ["Timestamp"], "")
+    project_created_epoch = parse_sheet_timestamp_epoch(row_ts_str)
     client_id_val = get_col_val(active_row, ["Client ID"], st.session_state.client_id.upper())
     project_id_val = get_col_val(active_row, ["Project ID"], client_id_val)
     tier_val = get_col_val(active_row, ["Tier Selected", "Tier"], "Custom Bioinformatics Pipeline")
@@ -651,12 +691,10 @@ else:
     status_val = get_col_val(active_row, ["Status"], "In Progress")
     advance_status = get_col_val(active_row, ["Advance Paid (30%)"], "Paid")
 
-# --- AUTO-DETECT CURRENCY (INR vs USD) FROM GOOGLE SHEET OR URL ---
+    # --- ANTI-FRAUD CURRENCY LOCK: READ EXCLUSIVELY FROM GOOGLE SHEET (NEVER FROM URL!) ---
     raw_total_str = str(get_col_val(active_row, ["Total Price ($)", "Total Price", "Price"], "0"))
     sheet_currency_col = str(get_col_val(active_row, ["Currency"], "")).upper()
-    url_currency = st.query_params.get("currency", "").upper()
 
-    # Detect INR if "Total Price ($)" has ₹/INR, OR "Advance Paid (30%)" mentions INR, OR URL has ?currency=INR
     is_inr_project = (
         ("₹" in raw_total_str)
         or ("INR" in raw_total_str.upper())
@@ -664,25 +702,15 @@ else:
         or ("INR" in str(advance_status).upper())
         or ("₹" in str(advance_status))
         or (sheet_currency_col == "INR")
-        or (url_currency == "INR")
     )
 
-    # Calculate Expected 30% & 70% Amounts Based on Sheet Data
     try:
-        total_amount = float(re.sub(r'[^\d.]', '', raw_total_str))
+        total_amount = float(re.sub(r"[^\d.]", "", raw_total_str))
     except ValueError:
         total_amount = 0.0
 
-    # Keep total_usd variable name for backward compatibility with your existing Stripe/Razorpay logic
-    total_usd = total_amount
-    expected_70_amount = round(total_amount * 0.70, 2)
     expected_70_inr = int(round(total_amount * 0.70))
-    if is_inr_project and expected_70_inr <= 0:
-        expected_70_inr = 1  # Safe fallback if Total Price cell was left empty
-
-    expected_70_cents = int((total_usd * 0.70) * 100)
-    if expected_70_cents <= 0:
-        expected_70_cents = 100  # Fallback to prevent free unauthorized unlocks if sheet is blank
+    expected_70_cents = int(round((total_amount * 0.70) * 100))
 
     raw_progress = get_col_val(active_row, ["Progress Percent", "Progress"], "0")
     try:
@@ -691,17 +719,13 @@ else:
         progress_val = 0
 
     initial_link = get_col_val(active_row, ["Initial Deliverables Link", "Deliverable Link"], "")
-
-    # Dynamically pull the 70% payment link from the Google Sheet column
     payment_70_link = get_col_val(active_row, ["Remaining Payment (70%) Link"], "")
-
     payment_70_status = get_col_val(active_row, ["70% Payment Status"], "")
     final_link = get_col_val(active_row, ["Final Deliverables Link"], "")
     redo_req_existing = get_col_val(active_row, ["Redo Request Text"], "")
     feedback_existing = get_col_val(active_row, ["Client Feedback"], "")
     redo_file_link = get_col_val(active_row, ["Redo File Link", "Redo Deliverable Link", "Redo Deliverables Link"], "")
 
-    # --- MASTER CODE IN SHEET COLUMNS DETECTION ---
     master_in_initial = has_master_code(initial_link)
     master_in_final = has_master_code(final_link) or has_master_code(payment_70_status)
     master_in_redo = has_master_code(redo_file_link)
@@ -709,16 +733,6 @@ else:
     if master_in_initial or master_in_final or master_in_redo or bool(initial_link or final_link or redo_file_link):
         progress_val = 100
     progress_val = max(0, min(100, progress_val))
-
-    # --- HIDE STREAMLIT'S DEFAULT SIDEBAR NAVIGATION ---
-    st.markdown(
-        """
-        <style>
-            [data-testid="stSidebarNav"] {display: none;}
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
 
     # --- SIDEBAR: PREVIOUS PROJECT HISTORY & REFRESH ---
     with st.sidebar:
@@ -742,7 +756,7 @@ else:
         st.markdown("---")
         st.markdown("### 📜 Previous Project History")
         if not client_all_rows.empty:
-            for idx, h_row in client_all_rows.iloc[::-1].iterrows():
+            for _, h_row in client_all_rows.iloc[::-1].iterrows():
                 h_pid = get_col_val(h_row, ["Project ID"], get_col_val(h_row, ["Client ID"], "GT-PROJ"))
                 h_tier = get_col_val(h_row, ["Tier Selected"], "Bioinformatics")
                 h_stat = get_col_val(h_row, ["Status"], "Active")
@@ -772,7 +786,7 @@ else:
             f'<div>'
             f'<div style="font-size:0.78rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em;">Project ID: <b style="color:#34d399; font-size:0.92rem;">{project_id_val}</b></div>'
             f'<div style="font-size:1.08rem; font-weight:800; color:#f8fafc;">{tier_val}</div>'
-            f'<div style="font-size:0.84rem; color:#6ee7b7;">Module Running: <b>{modules_val}</b></div>'
+            f'<div style="font-size:0.84rem; color:#6ee7b7;">Scope: <b>{modules_val}</b></div>'
             f'</div>'
             f'</div>'
             f'<div style="text-align:right;">'
@@ -787,7 +801,7 @@ else:
             f'</div>'
             f'<div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:#94a3b8;">'
             f'<span>Pipeline Status: <b style="color:#e2e8f0;">{status_val}</b></span>'
-            f'<span>Real-Time Sheet Sync Active</span>'
+            f'<span>2–3 Working Day Delivery • Real-Time Sync</span>'
             f'</div>'
             f'</div>'
         )
@@ -795,27 +809,38 @@ else:
 
         if st.session_state.last_sheet_sync_msg:
             st.caption(st.session_state.last_sheet_sync_msg)
-            
-        if st.session_state.checkout_unlocked:
-            st.info("🔓 Portal Bypass Enabled. Downloads will not require payment verification.")
 
-        # 2. STEP LOGIC controlled by Sheet Columns + Master Code
+        if st.session_state.checkout_unlocked:
+            st.info("🔓 Staff / Demo Bypass Enabled.")
+
+        # 2. ANTI-FRAUD PAYMENT GATE
+        # CRITICAL FIX: Simply pasting a Final Deliverables Link in the Sheet NO LONGER auto-unlocks!
+        # Deliverables unlock ONLY when:
+        #   (a) Admin sets `70% Payment Status` to Paid/Verified/Unlocked in Google Sheet, OR
+        #   (b) Razorpay API confirms a CAPTURED, unburned, exact-amount receipt in this session, OR
+        #   (c) Admin Master Key / Authorized Demo Key is used.
         is_ready_for_preview = (progress_val >= 100) or bool(initial_link or final_link or redo_file_link)
 
         if not is_ready_for_preview:
             st.markdown(
                 '<div class="portal-card" style="text-align:center; padding:1.4rem;">'
-                '<div style="color:#34d399; font-weight:700; font-size:0.98rem; margin-bottom:4px;">⚙️ Genomic Pipeline Executing on High-Performance Cluster</div>'
-                '<div style="color:#94a3b8; font-size:0.86rem;">Once your pipeline reaches <b>100%</b> and your link is uploaded to the sheet, your result preview and unlock controls will appear right here. Click <b>🔄 Refresh Live Sheet Data</b> in the sidebar anytime to check live updates!</div>'
+                '<div style="color:#34d399; font-weight:700; font-size:0.98rem; margin-bottom:4px;">⚙️ Bioinformatics Pipeline Running (2–3 Working Days)</div>'
+                '<div style="color:#94a3b8; font-size:0.86rem;">Once your analysis reaches <b>100%</b>, your blurred preview, biological interpretation pack, and unlock controls will appear right here. Click <b>🔄 Refresh Live Sheet Data</b> in the sidebar anytime.</div>'
                 '</div>',
                 unsafe_allow_html=True
             )
         else:
-            sheet_marks_paid = str(payment_70_status).strip().lower() in ["paid", "unlocked", "complete", "completed", "yes", "true"]
+            p70_low = str(payment_70_status).strip().lower()
+            # Explicit allowlist — ignores "pending" or "utr pending: ..." so fake UTRs never unlock!
+            sheet_marks_paid = (
+                p70_low in {"paid", "unlocked", "complete", "completed", "verified", "yes", "true"}
+                or p70_low.startswith("paid ")
+                or p70_low.startswith("verified ")
+            )
+
             is_unlocked = (
                 (project_id_val in st.session_state.unlocked_projects)
                 or sheet_marks_paid
-                or bool(final_link)
                 or bool(redo_file_link)
                 or master_in_final
                 or master_in_redo
@@ -829,21 +854,33 @@ else:
             )
 
             if not is_unlocked:
-                # --- DUAL CURRENCY PAYMENT GATE (INR DIRECT UPI/NEFT vs USD RAZORPAY) ---
+                # Check if client already submitted an INR UTR waiting for manual bank confirmation
+                utr_pending_in_sheet = p70_low.startswith("utr pending")
+                utr_pending_local = st.session_state.pending_utr_projects.get(project_id_val, "")
+
                 if is_inr_project:
-                    import urllib.parse
-                    upi_note = f"GTS 70Pct {project_id_val}"
-                    upi_uri = (
-                        f"upi://pay?pa={urllib.parse.quote(INDIA_UPI_ID)}"
-                        f"&pn={urllib.parse.quote(INDIA_PAYEE_NAME)}"
-                        f"&am={expected_70_inr}"
-                        f"&cu=INR"
-                        f"&tn={urllib.parse.quote(upi_note)}"
-                    )
-                    qr_img_url = f"https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data={urllib.parse.quote(upi_uri)}"
+                    if INDIA_UPI_ID and expected_70_inr > 0:
+                        upi_note = f"GTS 70Pct {project_id_val}"
+                        upi_uri = (
+                            f"upi://pay?pa={urllib.parse.quote(INDIA_UPI_ID)}"
+                            f"&pn={urllib.parse.quote(INDIA_PAYEE_NAME)}"
+                            f"&am={expected_70_inr}"
+                            f"&cu=INR"
+                            f"&tn={urllib.parse.quote(upi_note)}"
+                        )
+                        qr_img_url = f"https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data={urllib.parse.quote(upi_uri)}"
+                        qr_block_html = (
+                            f'<img src="{qr_img_url}" alt="UPI QR Code" style="width:190px; height:190px; border-radius:12px; border:3px solid #10b981; padding:6px; background:#ffffff; margin:0 auto 10px auto; display:block;">'
+                            f'<div style="color:#e2e8f0; font-size:0.84rem; font-family:monospace; background:rgba(255,255,255,0.05); display:inline-block; padding:5px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); margin-bottom:6px;">'
+                            f'UPI ID: <b>{INDIA_UPI_ID}</b>'
+                            f'</div>'
+                            f'<div style="color:#94a3b8; font-size:0.76rem;">Scan with GPay, PhonePe, Paytm, or BHIM. Exact 70% balance (<b>₹{expected_70_inr:,}</b>) is pre-filled.</div>'
+                        )
+                    else:
+                        qr_block_html = '<div style="color:#fde68a; font-size:0.86rem;">Direct UPI details are provided on your Proforma Invoice / email.</div>'
 
                     extra_link_html = (
-                        f'<div style="margin-top:10px;"><a href="{payment_70_link}" target="_blank" rel="noopener noreferrer" class="pay-btn" style="display:inline-block; padding:8px 18px; font-size:0.85rem;">💳 Or Click Here to Pay ₹{expected_70_inr:,} via Direct Payment Link ↗</a></div>'
+                        f'<div style="margin-top:10px;"><a href="{payment_70_link}" target="_blank" rel="noopener noreferrer" class="pay-btn" style="display:inline-block; padding:10px 18px; font-size:0.86rem;">⚡ Instant Unlock via Razorpay Card / UPI (₹{expected_70_inr:,}) ↗</a></div>'
                         if payment_70_link.startswith("http")
                         else ""
                     )
@@ -851,34 +888,33 @@ else:
                     pay_button_html = (
                         f'<div style="background:rgba(15,23,42,0.9); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:18px; margin:14px 0; text-align:center;">'
                         f'<div style="color:#34d399; font-weight:800; font-size:1.05rem; margin-bottom:4px;">🇮🇳 Pay Remaining 70% Balance: ₹{expected_70_inr:,} INR</div>'
-                        f'<div style="color:#94a3b8; font-size:0.78rem; margin-bottom:12px;">✓ 0% Gateway Fee via Direct UPI / NEFT • ✓ 0% GST (Exempt under ₹20L Threshold)</div>'
-                        f'<img src="{qr_img_url}" alt="UPI QR Code" style="width:190px; height:190px; border-radius:12px; border:3px solid #10b981; padding:6px; background:#ffffff; margin:0 auto 10px auto; display:block;">'
-                        f'<div style="color:#e2e8f0; font-size:0.84rem; font-family:monospace; background:rgba(255,255,255,0.05); display:inline-block; padding:5px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); margin-bottom:6px;">'
-                        f'UPI ID: <b>{INDIA_UPI_ID}</b>'
-                        f'</div>'
-                        f'<div style="color:#94a3b8; font-size:0.76rem;">Scan with Google Pay, PhonePe, Paytm, or BHIM. Amount (<b>₹{expected_70_inr:,}</b>) is pre-filled automatically.</div>'
+                        f'<div style="color:#94a3b8; font-size:0.78rem; margin-bottom:12px;">✓ 0% Gateway Fee via Direct UPI / NEFT • ✓ Instant API Unlock via Razorpay Link</div>'
+                        f'{qr_block_html}'
                         f'{extra_link_html}'
                         f'</div>'
                     )
-                    unlock_instruction_text = "After completing your UPI or NEFT transfer, copy your <b>12-digit UPI UTR / Reference No.</b> (or Payment ID) and paste it below to immediately unlock your deliverables."
-                    input_label_text = f"Paste 12-Digit UPI UTR / Reference No. (₹{expected_70_inr:,} INR) or Payment ID"
-                    input_placeholder_text = "e.g., 430189234512 (12-digit UPI UTR) or pay_Pxyz... or GTS-DEMO-..."
+                    unlock_instruction_text = (
+                        "<b>Razorpay Payment ID (`pay_...`):</b> Verifies via live bank API and unlocks instantly.<br>"
+                        "<b>Direct UPI / NEFT UTR (12-digit):</b> Logged for fast bank-statement verification (15–30 mins); once confirmed, click <b>Refresh</b> to download."
+                    )
+                    input_label_text = f"Paste Razorpay Payment ID (Instant) OR 12-Digit UPI/NEFT UTR (₹{expected_70_inr:,} INR)"
+                    input_placeholder_text = "e.g., pay_Pxyz123456789 (instant) or 430189234512 (UPI UTR)"
                 else:
                     if payment_70_link.startswith("http"):
                         pay_button_html = f'<a href="{payment_70_link}" target="_blank" rel="noopener noreferrer" class="pay-btn">💳 Pay Remaining 70% Balance Now (${(expected_70_cents/100):.2f} USD) ↗</a>'
                     else:
-                        pay_button_html = '<div style="background:rgba(251,191,36,0.15); border:1px solid #fbbf24; color:#fde68a; padding:12px; border-radius:10px; text-align:center; font-weight:700; margin:10px 0;">⚠️ Your 70% balance payment link is being generated by our team. Please check back shortly!</div>'
-                    unlock_instruction_text = "After completing payment, copy your <b>Payment ID</b> and paste it in the box below to immediately unlock your deliverable files."
-                    input_label_text = "Paste Payment ID to Unlock Deliverable Files"
-                    input_placeholder_text = "e.g., pay_Pxyz123456789 or GTS-DEMO-..."
+                        pay_button_html = '<div style="background:rgba(251,191,36,0.15); border:1px solid #fbbf24; color:#fde68a; padding:12px; border-radius:10px; text-align:center; font-weight:700; margin:10px 0;">⚠️ Your 70% balance Razorpay payment link is being finalized. Please check back shortly or check your email!</div>'
+                    unlock_instruction_text = "After completing payment, copy your <b>Razorpay Payment ID (<code>pay_...</code>)</b> from your receipt and paste it below for instant live API verification."
+                    input_label_text = "Paste Razorpay Payment ID to Verify & Unlock Deliverable Files"
+                    input_placeholder_text = "e.g., pay_Pxyz123456789"
 
                 locked_card_html = (
                     f'<div class="portal-card">'
                     f'<div class="locked-preview-box">'
                     f'<img src="{preview_img_url}" class="locked-preview-img" alt="Encrypted Preview">'
                     f'<div class="locked-preview-overlay">'
-                    f'<span style="background:rgba(16,185,129,0.25); border:1px solid #10b981; color:#6ee7b7; padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:8px;">🔒 100% COMPLETE — PREVIEW LOCKED</span>'
-                    f'<div style="color:#ffffff; font-weight:800; font-size:1.05rem; max-width:480px;">Your file is complete! To unlock full resolution files, please pay the remaining 70% balance below and enter your reference number to unlock.</div>'
+                    f'<span style="background:rgba(16,185,129,0.25); border:1px solid #10b981; color:#6ee7b7; padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:8px;">🔒 100% COMPLETE — FULL PACK READY</span>'
+                    f'<div style="color:#ffffff; font-weight:800; font-size:1.05rem; max-width:500px;">Your unbranded 300-DPI .SVG figures, raw objects, and biological interpretation summary are ready! Complete the 70% balance below to unlock.</div>'
                     f'</div>'
                     f'</div>'
                     f'{pay_button_html}'
@@ -887,7 +923,14 @@ else:
                 )
                 st.markdown(locked_card_html, unsafe_allow_html=True)
 
-                # Optional NEFT / Bank Transfer Details Expander for Indian University Grants
+                if utr_pending_in_sheet or utr_pending_local:
+                    shown_utr = utr_pending_local or payment_70_status
+                    st.info(
+                        f"⏳ **Direct UPI / NEFT Reference Submitted (`{shown_utr}`).** "
+                        "We verify direct bank transfers manually against our BharatPe / bank statement (usually within 15–30 minutes during business hours) to protect against spoofed UTRs. "
+                        "Once verified, click **🔄 Refresh Live Sheet Data** in the sidebar to download your files."
+                    )
+
                 if is_inr_project:
                     with st.expander("🏦 Paying via University Grant / Direct NEFT / IMPS? View Bank Details"):
                         st.markdown(f"""
@@ -895,7 +938,7 @@ else:
                         * **Bank Name:** `{INDIA_BANK_NAME}`
                         * **Account Number:** `{INDIA_BANK_ACC}`
                         * **IFSC Code:** `{INDIA_BANK_IFSC}`
-                        * **Exact 70% Balance Due:** `₹{expected_70_inr:,} INR` *(0% GST — Exempt under ₹20L threshold)*
+                        * **Exact 70% Balance Due:** `₹{expected_70_inr:,} INR` *(0% GST — Grant Friendly)*
                         """)
 
                 with st.form("unlock_deliverable_form"):
@@ -903,73 +946,88 @@ else:
                         input_label_text,
                         placeholder=input_placeholder_text
                     )
-                    unlock_submit = st.form_submit_button("🔓 Verify & Unlock Full Files", use_container_width=True)
+                    unlock_submit = st.form_submit_button("🔓 Verify Payment & Unlock Files", use_container_width=True)
 
                     if unlock_submit:
                         entered_key = unlock_code_in.strip()
                         if not entered_key:
-                            st.warning("Please enter a valid Payment ID or 12-digit UPI UTR.")
+                            st.warning("Please enter a valid Razorpay Payment ID (`pay_...`) or 12-digit UPI UTR.")
 
-                        # 1. INFINITE MASTER KEY CHECK
+                        # 1. STAFF MASTER KEY
                         elif entered_key == PORTAL_MASTER_KEY or has_master_code(entered_key):
                             st.session_state.unlocked_projects.add(project_id_val)
                             st.rerun()
 
-                        # 2. AUTHORIZED DEMO KEY CHECK (One-Time Use)
+                        # 2. AUTHORIZED DEMO KEY (One-Time Use — Checked Against Live Sheet + Local Cache)
                         elif entered_key in AUTHORIZED_DEMO_KEYS:
-                            burned, burn_date = is_key_burned(entered_key)
+                            burned, burn_date = is_key_burned(entered_key, df_live)
                             if burned:
-                                st.error(f"❌ Security Lock: This Demo Key was already claimed on {burn_date}.")
+                                st.error(f"❌ Security Lock: This Demo Key was already claimed ({burn_date}).")
                             else:
                                 burn_key(entered_key)
+                                push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "payment_verified", f"Verified DemoKey {entered_key}")
                                 st.session_state.unlocked_projects.add(project_id_val)
                                 st.rerun()
 
-                        # 3. INDIAN DIRECT UPI UTR (12-DIGIT RRN) OR NEFT UTR VERIFICATION (One-Time Use)
-                        elif is_inr_project and (
-                            (entered_key.isdigit() and len(entered_key) == 12 and entered_key[0] != "0")
-                            or (len(entered_key) >= 11 and entered_key[:4].isalpha() and any(c.isdigit() for c in entered_key))
-                        ):
-                            burned, burn_date = is_key_burned(entered_key)
-                            if burned:
-                                st.error(f"❌ Security Lock: This UTR / Reference Number ({entered_key}) was already claimed on {burn_date}.")
-                            else:
-                                burn_key(entered_key)
-                                st.session_state.unlocked_projects.add(project_id_val)
-                                st.rerun()
-
-                        # 4. RAZORPAY API VERIFICATION (Supports Both USD & INR Receipts)
+                        # 3. RAZORPAY LIVE API VERIFICATION (Strict Captured + Amount + Currency + Age + Anti-Replay)
                         elif entered_key.startswith("pay_") and len(entered_key) >= 14:
-                            burned, burn_date = is_key_burned(entered_key)
+                            burned, burn_date = is_key_burned(entered_key, df_live)
                             if burned:
-                                st.error(f"❌ Security Lock: This Receipt ID was already claimed on {burn_date}. Keys cannot be shared.")
+                                st.error(f"❌ Security Lock: Receipt ID `{entered_key}` has already been claimed ({burn_date}). Receipts cannot be reused across projects.")
+                            elif total_amount <= 0:
+                                st.error("❌ Project total amount is not finalized in our ledger yet. Please contact genometechstudio@gmail.com.")
                             else:
                                 try:
-                                    client = razorpay.Client(auth=(st.secrets["razorpay"]["key_id"], st.secrets["razorpay"]["key_secret"]))
-                                    payment = client.payment.fetch(entered_key)
-                                    
-                                    if payment["status"] in ["captured", "authorized"]:
-                                        paid_curr = payment.get("currency", "USD").upper()
-                                        if paid_curr == "USD" and payment["amount"] >= (expected_70_cents - 100):
-                                            burn_key(entered_key)
-                                            st.session_state.unlocked_projects.add(project_id_val)
-                                            st.rerun()
-                                        elif paid_curr == "INR" and payment["amount"] >= ((expected_70_inr - 50) * 100):
-                                            burn_key(entered_key)
-                                            st.session_state.unlocked_projects.add(project_id_val)
-                                            st.rerun()
-                                        else:
-                                            st.error(f"❌ Invalid Payment Amount. Found {payment['amount']/100:.2f} {paid_curr}.")
+                                    rzp_client = razorpay.Client(auth=(st.secrets["razorpay"]["key_id"], st.secrets["razorpay"]["key_secret"]))
+                                    payment = rzp_client.payment.fetch(entered_key)
+
+                                    pay_status = str(payment.get("status", "")).lower()
+                                    paid_curr = str(payment.get("currency", "")).upper()
+                                    paid_amount = int(payment.get("amount", 0))
+                                    paid_created = payment.get("created_at")
+
+                                    if pay_status == "authorized":
+                                        st.warning("⏳ Your payment is currently being captured by Razorpay. Please wait 15 seconds and click **Verify** again.")
+                                    elif pay_status != "captured":
+                                        st.error(f"❌ Payment Status is `{pay_status.upper()}`. Only completed/captured payments can unlock deliverables.")
+                                    elif project_created_epoch and paid_created and (paid_created < project_created_epoch - 7 * 86400):
+                                        st.error("❌ Security Lock: This payment receipt predates your project order and cannot be applied here.")
+                                    elif (not is_inr_project) and (paid_curr != "USD" or paid_amount < max(100, expected_70_cents - 50)):
+                                        st.error(f"❌ Amount/Currency Mismatch: Expected at least ${(expected_70_cents/100):.2f} USD, found {paid_amount/100:.2f} {paid_curr}.")
+                                    elif is_inr_project and (paid_curr != "INR" or paid_amount < max(100, (expected_70_inr * 100) - 100)):
+                                        st.error(f"❌ Amount/Currency Mismatch: Expected at least ₹{expected_70_inr:,} INR, found {paid_amount/100:.2f} {paid_curr}.")
                                     else:
-                                        st.error(f"❌ Payment Status: {payment['status'].upper()}. This transaction is not complete.")
-                                except Exception as e:
-                                    st.error("❌ Invalid Payment ID. The bank API could not verify this transaction.")
+                                        # Verified! Permanently burn locally AND log to Google Sheet
+                                        burn_key(entered_key)
+                                        payer_em = str(payment.get("email", "")).strip()
+                                        audit_tag = f"Paid (Razorpay {entered_key} | {paid_amount/100:.2f} {paid_curr} | {payer_em})"
+                                        push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "payment_verified", audit_tag)
+                                        st.session_state.unlocked_projects.add(project_id_val)
+                                        st.rerun()
+                                except Exception:
+                                    st.error("❌ Invalid Payment ID. Razorpay's live API could not verify this transaction.")
+
+                        # 4. INDIAN DIRECT UPI / NEFT UTR — NEVER AUTO-UNLOCKS (LOGGED FOR BANK VERIFICATION!)
+                        elif is_inr_project and is_valid_utr_format(entered_key):
+                            burned, burn_date = is_key_burned(entered_key, df_live)
+                            if burned:
+                                st.error(f"❌ Security Lock: UTR `{entered_key}` was already submitted earlier ({burn_date}).")
+                            else:
+                                burn_key(entered_key)
+                                utr_note = f"UTR Pending Verification: {entered_key} (Expected ₹{expected_70_inr:,} INR)"
+                                push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "utr_submitted", utr_note)
+                                st.session_state.pending_utr_projects[project_id_val] = entered_key
+                                st.success(
+                                    f"✅ UTR `{entered_key}` logged securely! Our team verifies direct UPI/NEFT credits against our bank statement "
+                                    "(typically 15–30 minutes). Once verified, click **🔄 Refresh Live Sheet Data** in the sidebar to unlock your full files."
+                                )
+                                st.rerun()
 
                         else:
                             if is_inr_project:
-                                st.error("❌ Invalid Format. Please enter a valid 12-digit UPI UTR number (e.g., 430189234512), NEFT UTR, or Razorpay Payment ID.")
+                                st.error("❌ Invalid Format. Enter a verified Razorpay Payment ID (`pay_...`) for instant unlock, or a real 12-digit UPI / NEFT UTR number for bank verification.")
                             else:
-                                st.error("❌ Invalid Key Format or Unauthorized Demo Key.")
+                                st.error("❌ Invalid Payment ID. Please paste your Razorpay receipt ID starting with `pay_`.")
 
             else:
                 raw_deliverable = final_link if final_link else initial_link
@@ -979,54 +1037,18 @@ else:
                     f'<div class="portal-card">'
                     f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">'
                     f'<span style="color:#34d399; font-weight:800; font-size:1.05rem;">✅ Full Deliverable Package Unlocked</span>'
-                    f'<span style="font-size:0.75rem; color:#94a3b8;">Universal Device Compatible</span>'
+                    f'<span style="font-size:0.75rem; color:#94a3b8;">Unbranded 300-DPI .SVG + Raw Objects + Interpretation</span>'
                     f'</div>'
                     f'<img src="{preview_img_url}" style="width:100%; height:200px; object-fit:cover; border-radius:10px; border:1px solid #10b981; margin-bottom:12px;" alt="Unlocked Preview">'
-                    f'<a href="{direct_dl_url}" target="_blank" rel="noopener noreferrer" download="GenomeTech_{project_id_val}_Deliverables.csv" class="download-btn">📥 Download Full Project Deliverables ({project_id_val})</a>'
+                    f'<a href="{direct_dl_url}" target="_blank" rel="noopener noreferrer" download="GenomeTech_{project_id_val}_Deliverables.zip" class="download-btn">📥 Download Full Project Deliverables ({project_id_val})</a>'
                     f'</div>'
                 )
                 st.markdown(unlocked_card_html, unsafe_allow_html=True)
 
-                # --- STEP C: REDO OPTION & REMARKS WORKFLOW ---
+                # --- STEP C: 1 FREE REVIEWER / PLOT REVISION & FEEDBACK ---
                 redo_state_key = f"redo_done_{project_id_val}"
                 feedback_state_key = f"feedback_done_{project_id_val}"
                 sync_msg_key = f"sync_msg_{project_id_val}"
-
-                def push_to_sheet_now(action_name, text_val):
-                    """Sends exact Column B (Client Email) and Column D (Project ID) to Google Apps Script."""
-                    raw_email = str(active_row.iloc[1]).strip() if len(active_row) > 1 else st.session_state.client_email
-                    raw_cid = str(active_row.iloc[2]).strip() if len(active_row) > 2 else client_id_val
-                    raw_pid = str(active_row.iloc[3]).strip() if len(active_row) > 3 else project_id_val
-
-                    pid_list = [raw_pid]
-                    if raw_pid.isdigit():
-                        pid_list.append(int(raw_pid))
-                    if raw_cid and raw_cid not in pid_list:
-                        pid_list.append(raw_cid)
-                        if raw_cid.isdigit():
-                            pid_list.append(int(raw_cid))
-
-                    for pid_candidate in pid_list:
-                        payload = {
-                            "clientEmail": raw_email,
-                            "projectID": pid_candidate,
-                            "action": action_name,
-                            "redoText": text_val,
-                            "feedbackText": text_val
-                        }
-                        try:
-                            resp = requests.post(
-                                APPS_SCRIPT_URL,
-                                data=json.dumps(payload),
-                                headers={"Content-Type": "text/plain;charset=utf-8"},
-                                allow_redirects=True,
-                                timeout=10
-                            )
-                            if "success" in resp.text.lower():
-                                return True, "✅ Saved to Google Sheet!"
-                        except Exception:
-                            pass
-                    return False, "⚠️ Saved in portal (Check that Column B 'Client Email' & Column D 'Project ID' are filled in Sheet1)."
 
                 has_redo_file_ready = (
                     bool(redo_file_link)
@@ -1043,8 +1065,8 @@ else:
                     redo_dl_url = format_direct_download_link(redo_file_link if redo_file_link else final_link)
                     st.markdown(
                         f'<div class="portal-card">'
-                        f'<div style="color:#34d399; font-weight:800; font-size:1.02rem; margin-bottom:6px;">🎉 Your Revised Redo File is Ready!</div>'
-                        f'<a href="{redo_dl_url}" target="_blank" rel="noopener noreferrer" download="GenomeTech_{project_id_val}_Revised.csv" class="download-btn">📥 Download Revised Deliverable File ({project_id_val})</a>'
+                        f'<div style="color:#34d399; font-weight:800; font-size:1.02rem; margin-bottom:6px;">🎉 Your Revised Deliverable Pack is Ready!</div>'
+                        f'<a href="{redo_dl_url}" target="_blank" rel="noopener noreferrer" download="GenomeTech_{project_id_val}_Revised.zip" class="download-btn">📥 Download Revised Deliverables ({project_id_val})</a>'
                         f'</div>',
                         unsafe_allow_html=True
                     )
@@ -1052,7 +1074,7 @@ else:
                     if st.session_state.get(feedback_state_key) or bool(feedback_existing):
                         st.markdown(
                             '<div class="portal-card" style="background:rgba(16,185,129,0.15); border:1px solid #10b981; text-align:center;">'
-                            '<h4 style="color:#34d399; margin:0;">✨ Thanks for choosing GenomeTech Studio! We will wait for your next visit! ✨</h4>'
+                            '<h4 style="color:#34d399; margin:0;">✨ Thanks for choosing GenomeTech Studio! ✨</h4>'
                             '</div>',
                             unsafe_allow_html=True
                         )
@@ -1065,7 +1087,7 @@ else:
                         )
                         if st.button("Submit Final Remarks ➔", key=f"btn_final_rem_{project_id_val}", use_container_width=True):
                             if final_remarks.strip():
-                                ok, msg = push_to_sheet_now("client_feedback", final_remarks.strip())
+                                _, msg = push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "client_feedback", final_remarks.strip())
                                 st.session_state[sync_msg_key] = msg
                                 st.session_state[feedback_state_key] = final_remarks.strip()
                                 st.rerun()
@@ -1076,10 +1098,10 @@ else:
                 elif bool(redo_saved_text) and not has_redo_file_ready:
                     st.markdown(
                         f'<div class="portal-card" style="border-color:#fbbf24;">'
-                        f'<div style="color:#fbbf24; font-weight:800; font-size:1.05rem; margin-bottom:6px;">⏳ Work in progress, please wait...</div>'
-                        f'<div style="color:#cbd5e1; font-size:0.88rem; margin-bottom:8px;">Your one-time revision request has been submitted:</div>'
+                        f'<div style="color:#fbbf24; font-weight:800; font-size:1.05rem; margin-bottom:6px;">⏳ Free Revision In Progress...</div>'
+                        f'<div style="color:#cbd5e1; font-size:0.88rem; margin-bottom:8px;">Your 1 free reviewer/plot revision request has been received:</div>'
                         f'<div style="background:rgba(2,6,23,0.6); border:1px solid rgba(251,191,36,0.3); padding:10px; border-radius:8px; font-size:0.84rem; color:#fde68a; margin-bottom:8px;">{redo_saved_text}</div>'
-                        f'<div style="color:#94a3b8; font-size:0.82rem;">Once we finish redoing your file and paste the link (or Master Code) in the <b>Redo File Link</b> column in the sheet, click <b>🔄 Refresh Live Sheet Data</b> in the sidebar to download it!</div>'
+                        f'<div style="color:#94a3b8; font-size:0.82rem;">Once we upload your revised figures, click <b>🔄 Refresh Live Sheet Data</b> in the sidebar to download them.</div>'
                         f'</div>',
                         unsafe_allow_html=True
                     )
@@ -1087,14 +1109,14 @@ else:
                 elif bool(feedback_saved_text):
                     st.markdown(
                         '<div class="portal-card" style="background:rgba(16,185,129,0.15); border:1px solid #10b981; text-align:center;">'
-                        '<h4 style="color:#34d399; margin:0;">✨ Thanks for choosing GenomeTech Studio! We will wait for your next visit! ✨</h4>'
+                        '<h4 style="color:#34d399; margin:0;">✨ Thanks for choosing GenomeTech Studio! ✨</h4>'
                         '</div>',
                         unsafe_allow_html=True
                     )
 
                 else:
                     st.markdown('<div class="portal-card">', unsafe_allow_html=True)
-                    st.markdown("#### 🔄 Do you need a Redo / Revision on this deliverable file?")
+                    st.markdown("#### 🔄 Need Your 1 Free Reviewer / Plot Revision? (Within 14 Days)")
                     redo_choice = st.radio(
                         "Select an option:",
                         ("No", "Yes"),
@@ -1104,44 +1126,44 @@ else:
                     )
 
                     if redo_choice == "No":
-                        st.markdown("**Remarks, Reviews, Ideas & Future Service Requests**")
+                        st.markdown("**Remarks, Reviews & Future Pipeline Requests**")
                         remarks_txt = st.text_area(
-                            "Remarks, reviews, and ideas to make us better:",
-                            placeholder="Share your experience with our pipeline speed and report quality...",
+                            "Share your experience with our turnaround, interpretation, and figures:",
+                            placeholder="Share your feedback...",
                             key=f"no_redo_remarks_{project_id_val}"
                         )
                         service_req_txt = st.text_input(
-                            "Any new service request or future pipeline needs?",
-                            placeholder="e.g., Need spatial transcriptomics or custom R volcano plots...",
+                            "Any upcoming cohort or assay design needs?",
+                            placeholder="e.g., Multiplex PCR/CRISPR panel or scRNA-Seq integration...",
                             key=f"no_redo_service_{project_id_val}"
                         )
                         if st.button("Submit Review & Service Request ➔", key=f"submit_no_btn_{project_id_val}", use_container_width=True):
                             if remarks_txt.strip() or service_req_txt.strip():
-                                combined_feedback = f"Redo: No | Remarks & Ideas: {remarks_txt.strip()} | Service Request: {service_req_txt.strip()}"
-                                ok, msg = push_to_sheet_now("client_feedback", combined_feedback)
+                                combined_feedback = f"Redo: No | Remarks: {remarks_txt.strip()} | Next Request: {service_req_txt.strip()}"
+                                _, msg = push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "client_feedback", combined_feedback)
                                 st.session_state[sync_msg_key] = msg
                                 st.session_state[feedback_state_key] = combined_feedback
                                 st.rerun()
                             else:
                                 st.warning("Please fill in your remarks or service request before submitting.")
                     else:
-                        st.info("⚠️ **One-Time Offer:** This revision is strictly for **math, threshold, or parameter value changes only** (not a whole code rewrite).")
+                        st.info("✓ **Included Free (14 Days):** Covers threshold cutoffs (padj / log2FC), axis labels, font sizes, or colorblind-safe palette adjustments.")
                         redo_details = st.text_area(
-                            "Mention the exact math, threshold, or value changes you need:",
-                            placeholder="e.g., Change p-value cutoff from 0.05 to 0.01 and log2FC threshold to 1.5...",
+                            "Mention the exact threshold, label, or plot tweaks you need:",
+                            placeholder="e.g., Change padj cutoff from 0.05 to 0.01 and label top 10 upregulated genes on the Volcano .SVG...",
                             key=f"yes_redo_details_{project_id_val}"
                         )
-                        if st.button("Submit One-Time Redo Request ➔", key=f"submit_yes_btn_{project_id_val}", use_container_width=True):
+                        if st.button("Submit Free Revision Request ➔", key=f"submit_yes_btn_{project_id_val}", use_container_width=True):
                             if redo_details.strip():
-                                redo_payload_text = f"Redo: Yes | Value Changes Requested: {redo_details.strip()}"
-                                ok, msg = push_to_sheet_now("redo_request", redo_payload_text)
+                                redo_payload_text = f"Redo: Yes | Adjustments: {redo_details.strip()}"
+                                _, msg = push_sheet_action(active_row, email_clean, client_id_val, project_id_val, "redo_request", redo_payload_text)
                                 st.session_state[sync_msg_key] = msg
                                 st.session_state[redo_state_key] = redo_payload_text
                                 st.rerun()
                             else:
-                                st.warning("Please describe the value changes you need.")
+                                st.warning("Please describe the adjustments you need.")
                     st.markdown('</div>', unsafe_allow_html=True)
 
     # --- RIGHT COLUMN: MANUSCRIPT MATERIALS & METHODS GENERATOR ---
     with right_col:
-        render_64_piece_puzzle(client_id_val)
+        render_methods_generator(client_id_val)

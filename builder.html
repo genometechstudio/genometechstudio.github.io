@@ -1,243 +1,224 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Builder | GenomeTech Studio</title>
+    <title>Project Quote Builder | GenomeTech Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .winter-ribbon-shimmer {
+            background: linear-gradient(90deg, rgba(6, 78, 59, 0.92), rgba(15, 23, 42, 0.96), rgba(8, 51, 68, 0.92));
+        }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+    <!-- Winter Launch Ribbon -->
+    <div class="winter-ribbon-shimmer border-b border-emerald-500/30 text-center px-4 py-1.5 text-[11px] sm:text-xs font-medium text-slate-200">
+        <span class="text-cyan-300 font-bold">❄️ WINTER LAUNCH SALE (DEC 25 – JAN 15):</span>
+        <span>
+            Sample-tiered GenoStack bundles + OmicsExpress from
+            <strong class="text-purple-300 price-val" data-usd="$25" data-inr="₹499">$25</strong>
+            &middot; Free Pre-Analysis Data QC Check Included
+        </span>
+    </div>
 
     <!-- Navigation -->
     <nav class="bg-slate-900 border-b border-slate-800 text-white p-4 shadow-lg">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            
-            <!-- Clickable Logo pointing to Main Website -->
-            <a href="https://genometechstudio.github.io" class="text-2xl font-bold tracking-wider flex items-center gap-2 hover:opacity-80 transition cursor-pointer" style="text-decoration: none;">
-                🧬 GenomeTech Studio
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <a href="https://genometechstudio.github.io" class="text-xl sm:text-2xl font-black tracking-tight text-emerald-400 flex items-center gap-2 hover:opacity-85 transition cursor-pointer" style="text-decoration: none;">
+                🧬 GenomeTech<span class="text-white">Studio</span>
             </a>
-            
-            <div class="flex items-center gap-6">
-                <a href="https://microtool-omics.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-3.5 py-1.5 rounded-lg transition shadow-md" style="text-decoration: none;">
-                    Launch OmicsExpress Suite ↗
+
+            <div class="flex items-center gap-4 sm:gap-6">
+                <a href="https://microtool-omics.streamlit.app/" target="_blank" rel="noopener noreferrer" class="currency-nav-link text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-3.5 py-1.5 rounded-lg transition shadow-md" style="text-decoration: none;">
+                    Launch OmicsExpress ↗
                 </a>
-                <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2" style="text-decoration: none;">
-                    <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-1.5" style="text-decoration: none;">
+                    <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                         <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
                     </svg>
                     <span>Client Login</span>
                 </a>
-                <a href="https://genometechstudio.github.io" class="hover:text-cyan-400 text-sm font-medium transition" style="text-decoration: none;">← Back to Home</a>
+                <a href="index.html" class="hover:text-cyan-400 text-xs sm:text-sm font-medium transition" style="text-decoration: none;">← Back to Home</a>
             </div>
         </div>
     </nav>
 
     <!-- Builder Section -->
-    <div class="max-w-6xl mx-auto mt-10 p-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-        
-        <!-- Left Column: Module Selection -->
-        <div class="md:col-span-2 bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl">
-            <h2 class="text-3xl font-bold text-white mb-2">Configure Your Bioinformatics Pipeline</h2>
-            <p class="text-slate-400 mb-8 text-sm">Select individual modules or full bundles required for your research. Pricing updates dynamically.</p>
+    <div class="max-w-6xl mx-auto mt-8 p-4 grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+
+        <!-- Left Column: Configuration -->
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+            <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">Configure Your Bioinformatics Project</h1>
+            <p class="text-slate-400 mb-6 text-sm">Pick exact sample tiers (1 / 3 / 6 + extra samples), individual modules, or instant OmicsExpress micro-tools. Quotes update live.</p>
+
+            <!-- Free Utilities Quick Strip -->
+            <div class="mb-8 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 block">100% Free Pre-Flight Utilities</span>
+                    <span class="text-xs text-slate-300">Audit Excel-corrupted RNA-Seq matrices or run 4-panel journal colorblind &amp; DPI checks free before ordering.</span>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <a href="https://microtool-omics.streamlit.app/?tool=free1" target="_blank" rel="noopener noreferrer" class="currency-nav-link text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-lg transition" style="text-decoration: none;">Matrix Auditor ↗</a>
+                    <a href="https://microtool-omics.streamlit.app/?tool=free2" target="_blank" rel="noopener noreferrer" class="currency-nav-link text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg transition" style="text-decoration: none;">Figure Simulator ↗</a>
+                </div>
+            </div>
 
             <form id="builderForm">
-                
-                <!-- Express Tools Section -->
+
+                <!-- 1. OmicsExpress Micro-Tools Section -->
                 <div class="mb-10">
                     <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-2 mb-4 gap-2">
-                        <h3 class="text-xl font-bold text-purple-400">Express Tools (Instant Automated Execution)</h3>
-                        <span class="text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 px-3 py-1 rounded-full flex items-center gap-1">
-                            <span>💎</span> 
-                            <span class="price-val" data-usd="Founding Lab Special ($40)" data-inr="Founding Lab Special (₹799)">Founding Lab Special ($40)</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-purple-400">OmicsExpress Micro-Tools (Instant Execution)</h2>
+                        <span class="text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 px-3 py-1 rounded-full">
+                            ❄️ Winter: <span class="price-val" data-usd="$25 / $35" data-inr="₹499 / ₹699">$25 / $35</span>
                         </span>
                     </div>
 
-                    <div class="p-4 border border-purple-500/30 bg-purple-950/30 rounded-xl transition">
+                    <div class="p-4 border border-purple-500/30 bg-purple-950/25 rounded-xl">
                         <label class="flex items-center cursor-pointer">
-                            <input type="checkbox" class="module-checkbox w-5 h-5 text-purple-600 rounded bg-slate-900 border-slate-700" value="40" data-usd-num="40" data-inr-num="799" data-type="express">
-                            <div class="ml-4 flex-grow">
-                                <span class="block font-bold text-white">OmicsExpress Automated Micro-Tool Run</span>
-                                <span class="text-sm text-slate-400">Upload dataset, inspect free interactive preview &amp; QC, and unlock full exports</span>
+                            <input type="checkbox" id="expressCheckbox" class="w-5 h-5 text-purple-600 rounded bg-slate-900 border-slate-700">
+                            <div class="ml-3.5 flex-grow">
+                                <span class="block font-bold text-white text-sm sm:text-base">Add OmicsExpress Automated Run</span>
+                                <span class="text-xs text-slate-400">Free interactive sample demo unlocked &middot; Pay only to upload custom data &amp; download unbranded 300-DPI .SVG</span>
                             </div>
-                            <div class="text-right ml-2">
-                                <span class="text-xs text-slate-500 line-through font-semibold mr-1 price-val" data-usd="$100" data-inr="₹2,499">$100</span>
-                                <span class="font-bold text-purple-400 text-lg price-val" data-usd="$40" data-inr="₹799">$40</span>
+                            <div class="text-right ml-3 shrink-0">
+                                <span id="expressRegPrice" class="text-xs text-slate-500 line-through font-semibold mr-1">$30</span>
+                                <span id="expressSalePrice" class="font-bold text-purple-300 text-lg font-mono">$25</span>
                             </div>
                         </label>
 
-                        <!-- Direct Micro-Tool Picker -->
                         <div class="mt-4 pt-3 border-t border-purple-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <select id="expressToolSelect" class="text-sm border border-slate-700 rounded-lg px-3 py-2 bg-slate-900 text-slate-200 font-medium flex-grow focus:outline-none focus:ring-2 focus:ring-purple-500">
-                                <option value="https://microtool-omics.streamlit.app/">All 8 Micro-Tools (OmicsExpress Launchpad)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=1" class="price-val" data-usd="Tool #1: Universal Gene ID Translator ($40)" data-inr="Tool #1: Universal Gene ID Translator (₹799)">Tool #1: Universal Gene ID Translator ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=2" class="price-val" data-usd="Tool #2: qPCR 2^-ΔΔCt Fold-Change Suite ($40)" data-inr="Tool #2: qPCR 2^-ΔΔCt Fold-Change Suite (₹799)">Tool #2: qPCR 2^-&Delta;&Delta;Ct Fold-Change Suite ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=3" class="price-val" data-usd="Tool #3: VCF to Clinical CSV Converter ($40)" data-inr="Tool #3: VCF to Clinical CSV Converter (₹799)">Tool #3: VCF to Clinical CSV Converter ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=4" class="price-val" data-usd="Tool #4: GO & KEGG Pathway Bubble Plotter ($40)" data-inr="Tool #4: GO & KEGG Pathway Bubble Plotter (₹799)">Tool #4: GO &amp; KEGG Pathway Bubble Plotter ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=5" class="price-val" data-usd="Tool #5: IC50 / EC50 Dose-Response (4PL) Suite ($40)" data-inr="Tool #5: IC50 / EC50 Dose-Response (4PL) Suite (₹799)">Tool #5: IC50 / EC50 Dose-Response (4PL) Suite ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=6" class="price-val" data-usd="Tool #6: Clinical & Genomic Dataset Merger ($40)" data-inr="Tool #6: Clinical & Genomic Dataset Merger (₹799)">Tool #6: Clinical &amp; Genomic Dataset Merger ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=7" class="price-val" data-usd="Tool #7: Automated ANOVA & Post-Hoc Suite ($40)" data-inr="Tool #7: Automated ANOVA & Post-Hoc Suite (₹799)">Tool #7: Automated ANOVA &amp; Post-Hoc Suite ($40)</option>
-                                <option value="https://microtool-omics.streamlit.app/?tool=8" class="price-val" data-usd="Tool #8: Kaplan-Meier Survival Plotter ($40)" data-inr="Tool #8: Kaplan-Meier Survival Plotter (₹799)">Tool #8: Kaplan-Meier Survival Plotter ($40)</option>
+                            <select id="expressToolSelect" class="text-xs sm:text-sm border border-slate-700 rounded-lg px-3 py-2 bg-slate-900 text-slate-200 font-medium flex-grow focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="https://microtool-omics.streamlit.app/?tool=1" data-usd="25" data-usd-reg="30" data-inr="499" data-inr-reg="599" class="price-val" data-usd-label="Tool #1: Universal Gene ID Translator — $25 (Standard)" data-inr-label="Tool #1: Universal Gene ID Translator — ₹499 (Standard)">Tool #1: Universal Gene ID Translator — $25 (Standard)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=2" data-usd="35" data-usd-reg="40" data-inr="699" data-inr-reg="799" class="price-val" data-usd-label="Tool #2: qPCR 2^-ΔΔCt Fold-Change Suite — $35 (4-Plot Suite)" data-inr-label="Tool #2: qPCR 2^-ΔΔCt Fold-Change Suite — ₹699 (4-Plot Suite)">Tool #2: qPCR 2^-ΔΔCt Fold-Change Suite — $35 (4-Plot Suite)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=3" data-usd="25" data-usd-reg="30" data-inr="499" data-inr-reg="599" class="price-val" data-usd-label="Tool #3: VCF to Clinical CSV Converter — $25 (Standard)" data-inr-label="Tool #3: VCF to Clinical CSV Converter — ₹499 (Standard)">Tool #3: VCF to Clinical CSV Converter — $25 (Standard)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=4" data-usd="35" data-usd-reg="40" data-inr="699" data-inr-reg="799" class="price-val" data-usd-label="Tool #4: GO & KEGG Pathway Bubble Plotter — $35 (Multi-Panel)" data-inr-label="Tool #4: GO & KEGG Pathway Bubble Plotter — ₹699 (Multi-Panel)">Tool #4: GO &amp; KEGG Pathway Bubble Plotter — $35 (Multi-Panel)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=5" data-usd="35" data-usd-reg="40" data-inr="699" data-inr-reg="799" class="price-val" data-usd-label="Tool #5: IC50 / EC50 Dose-Response (4PL) Suite — $35 (4-Plot Suite)" data-inr-label="Tool #5: IC50 / EC50 Dose-Response (4PL) Suite — ₹699 (4-Plot Suite)">Tool #5: IC50 / EC50 Dose-Response (4PL) Suite — $35 (4-Plot Suite)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=6" data-usd="25" data-usd-reg="30" data-inr="499" data-inr-reg="599" class="price-val" data-usd-label="Tool #6: Clinical & Genomic Dataset Merger — $25 (Standard)" data-inr-label="Tool #6: Clinical & Genomic Dataset Merger — ₹499 (Standard)">Tool #6: Clinical &amp; Genomic Dataset Merger — $25 (Standard)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=7" data-usd="25" data-usd-reg="30" data-inr="499" data-inr-reg="599" class="price-val" data-usd-label="Tool #7: Automated ANOVA & Post-Hoc Suite — $25 (Standard)" data-inr-label="Tool #7: Automated ANOVA & Post-Hoc Suite — ₹499 (Standard)">Tool #7: Automated ANOVA &amp; Post-Hoc Suite — $25 (Standard)</option>
+                                <option value="https://microtool-omics.streamlit.app/?tool=8" data-usd="35" data-usd-reg="40" data-inr="699" data-inr-reg="799" class="price-val" data-usd-label="Tool #8: Kaplan-Meier Survival Plotter — $35 (Multi-Panel)" data-inr-label="Tool #8: Kaplan-Meier Survival Plotter — ₹699 (Multi-Panel)">Tool #8: Kaplan-Meier Survival Plotter — $35 (Multi-Panel)</option>
                             </select>
-                            <a id="directLaunchLink" href="https://microtool-omics.streamlit.app/" target="_blank" rel="noopener noreferrer" class="currency-nav-link text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-lg text-center whitespace-nowrap transition shadow-md" style="text-decoration: none;">
-                                Launch Live Tool &amp; Preview Free ➔
+                            <a id="directLaunchLink" href="https://microtool-omics.streamlit.app/?tool=1" target="_blank" rel="noopener noreferrer" class="currency-nav-link text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-lg text-center whitespace-nowrap transition shadow-md" style="text-decoration: none;">
+                                Open Free Live Demo ➔
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Custom Bioinformatics Modules & Tiers -->
+                <!-- 2. GenoStack Sample-Tiered Pipelines -->
                 <div class="space-y-6">
-                    <h3 class="text-xl font-bold text-white border-b border-slate-800 pb-2">Enterprise Custom Bioinformatics Tiers</h3>
-                    
-                    <!-- Tier 1 -->
-                    <div class="p-5 border border-slate-800 bg-slate-950/50 rounded-xl">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-xs font-bold text-cyan-400 tracking-wider">TIER 1: VARIANT CALLING (WGS/WES)</span>
-                            <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded font-bold">
-                                Bundle: <span class="price-val" data-usd="$380" data-inr="₹11,999">$380</span> 
-                                <s class="text-slate-500 text-[10px] price-val" data-usd="$500" data-inr="₹16,000">$500</s>
-                            </span>
-                        </div>
-                        <div class="space-y-2 mb-4">
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-cyan-500" value="70" data-usd-num="70" data-inr-num="2499" data-type="custom"> 
-                                FastQC &amp; Trimming 
-                                <span class="ml-auto font-mono text-cyan-400 price-val" data-usd="$70" data-inr="₹2,499">$70</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-cyan-500" value="190" data-usd-num="190" data-inr-num="5999" data-type="custom"> 
-                                BWA-MEM Alignment 
-                                <span class="ml-auto font-mono text-cyan-400 price-val" data-usd="$190" data-inr="₹5,999">$190</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-cyan-500" value="130" data-usd-num="130" data-inr-num="4499" data-type="custom"> 
-                                BCFtools Variant Calling 
-                                <span class="ml-auto font-mono text-cyan-400 price-val" data-usd="$130" data-inr="₹4,499">$130</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-cyan-500" value="110" data-usd-num="110" data-inr-num="3003" data-type="custom"> 
-                                CSV Clinical Annotation 
-                                <span class="ml-auto font-mono text-cyan-400 price-val" data-usd="$110" data-inr="₹3,003">$110</span>
-                            </label>
-                        </div>
-                        <label class="flex items-center p-3 bg-cyan-950/30 border border-cyan-500/30 rounded-lg cursor-pointer">
-                            <input type="checkbox" class="module-checkbox mr-3 w-5 h-5 rounded bg-slate-900 border-slate-700 text-cyan-500" value="380" data-usd-num="380" data-inr-num="11999" data-type="custom">
-                            <span class="font-bold text-white text-sm">🔥 Select Full Tier 1 Bundle</span>
-                            <span class="ml-auto font-bold text-cyan-400 price-val" data-usd="$380" data-inr="₹11,999">$380</span>
-                        </label>
+                    <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-2 gap-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-white">GenoStack Pipelines (Sample-Tiered Bundles)</h2>
+                        <span class="text-xs text-emerald-400 font-semibold">Includes Interpretation + Methods + 1 Free Revision</span>
                     </div>
 
-                    <!-- Tier 2 -->
-                    <div class="p-5 border border-slate-800 bg-slate-950/50 rounded-xl">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-xs font-bold text-purple-400 tracking-wider">TIER 2: TRANSCRIPTOMICS (RNA-SEQ)</span>
-                            <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold">
-                                Bundle: <span class="price-val" data-usd="$410" data-inr="₹12,999">$410</span> 
-                                <s class="text-slate-500 text-[10px] price-val" data-usd="$550" data-inr="₹18,000">$550</s>
+                    <!-- Tier 5: 16S Microbiome -->
+                    <div class="p-5 border border-slate-800 bg-slate-950/60 rounded-xl" data-tier-card="5">
+                        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-amber-400 tracking-wider">TIER 5: MICROBIOME (16S rRNA)</span>
+                                <span class="ml-2 text-[11px] text-slate-400">&middot; 2–3 Working Days</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded">
+                                Extra sample: <span class="price-val" data-usd="+$30" data-inr="+₹850">+$30</span>
                             </span>
                         </div>
-                        <div class="space-y-2 mb-4">
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-purple-500" value="190" data-usd-num="190" data-inr-num="5999" data-type="custom"> 
-                                STAR Read Alignment 
-                                <span class="ml-auto font-mono text-purple-400 price-val" data-usd="$190" data-inr="₹5,999">$190</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-purple-500" value="110" data-usd-num="110" data-inr-num="3499" data-type="custom"> 
-                                FeatureCounts Quant 
-                                <span class="ml-auto font-mono text-purple-400 price-val" data-usd="$110" data-inr="₹3,499">$110</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-purple-500" value="160" data-usd-num="160" data-inr-num="4999" data-type="custom"> 
-                                DESeq2 Differential Math 
-                                <span class="ml-auto font-mono text-purple-400 price-val" data-usd="$160" data-inr="₹4,999">$160</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-purple-500" value="90" data-usd-num="90" data-inr-num="3503" data-type="custom"> 
-                                Volcano &amp; Heatmap Vis 
-                                <span class="ml-auto font-mono text-purple-400 price-val" data-usd="$90" data-inr="₹3,503">$90</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <label class="cursor-pointer"><input type="radio" name="tier5" value="0" checked class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-400 peer-checked:border-slate-500 peer-checked:text-white peer-checked:bg-slate-800 transition">None</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier5" value="1" data-usd="49" data-usd-reg="55" data-inr="1349" data-inr-reg="1499" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 peer-checked:text-white transition"><span class="block font-bold">1 Sample</span><span class="font-mono text-amber-400 price-val" data-usd="$49" data-inr="₹1,349">$49</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier5" value="3" data-usd="135" data-usd-reg="145" data-inr="3699" data-inr-reg="3949" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 peer-checked:text-white transition"><span class="block font-bold">3 Samples</span><span class="font-mono text-amber-400 price-val" data-usd="$135" data-inr="₹3,699">$135</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier5" value="6" data-usd="229" data-usd-reg="249" data-inr="6499" data-inr-reg="6899" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 peer-checked:text-white transition"><span class="block font-bold">6 Samples</span><span class="font-mono text-amber-400 price-val" data-usd="$229" data-inr="₹6,499">$229</span></div></label>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span>1-sample = QC + Taxonomy only (group stats need 3+).</span>
+                            <label class="flex items-center gap-2">
+                                <span>Extra samples:</span>
+                                <input type="number" min="0" max="50" value="0" data-extra-tier="5" data-usd-unit="30" data-inr-unit="850" class="extra-input w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-center">
                             </label>
                         </div>
-                        <label class="flex items-center p-3 bg-purple-950/30 border border-purple-500/30 rounded-lg cursor-pointer">
-                            <input type="checkbox" class="module-checkbox mr-3 w-5 h-5 rounded bg-slate-900 border-slate-700 text-purple-500" value="410" data-usd-num="410" data-inr-num="12999" data-type="custom">
-                            <span class="font-bold text-white text-sm">🔥 Select Full Tier 2 Bundle</span>
-                            <span class="ml-auto font-bold text-purple-400 price-val" data-usd="$410" data-inr="₹12,999">$410</span>
-                        </label>
-                    </div>
-                    
-                    <!-- Tier 4 -->
-                    <div class="p-5 border border-slate-800 bg-slate-950/50 rounded-xl">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-xs font-bold text-emerald-400 tracking-wider">TIER 4: SINGLE-CELL PROFILING</span>
-                            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold">
-                                Bundle: <span class="price-val" data-usd="$450" data-inr="₹14,999">$450</span> 
-                                <s class="text-slate-500 text-[10px] price-val" data-usd="$600" data-inr="₹20,000">$600</s>
-                            </span>
-                        </div>
-                        <div class="space-y-2 mb-4">
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-emerald-500" value="190" data-usd-num="190" data-inr-num="6499" data-type="custom"> 
-                                Matrix Processing 
-                                <span class="ml-auto font-mono text-emerald-400 price-val" data-usd="$190" data-inr="₹6,499">$190</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-emerald-500" value="160" data-usd-num="160" data-inr-num="5499" data-type="custom"> 
-                                Seurat Clustering 
-                                <span class="ml-auto font-mono text-emerald-400 price-val" data-usd="$160" data-inr="₹5,499">$160</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-emerald-500" value="140" data-usd-num="140" data-inr-num="4499" data-type="custom"> 
-                                Cell Type ID Maps 
-                                <span class="ml-auto font-mono text-emerald-400 price-val" data-usd="$140" data-inr="₹4,499">$140</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-emerald-500" value="110" data-usd-num="110" data-inr-num="3503" data-type="custom"> 
-                                UMAP Projections 
-                                <span class="ml-auto font-mono text-emerald-400 price-val" data-usd="$110" data-inr="₹3,503">$110</span>
-                            </label>
-                        </div>
-                        <label class="flex items-center p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-lg cursor-pointer">
-                            <input type="checkbox" class="module-checkbox mr-3 w-5 h-5 rounded bg-slate-900 border-slate-700 text-emerald-500" value="450" data-usd-num="450" data-inr-num="14999" data-type="custom">
-                            <span class="font-bold text-white text-sm">🔥 Select Full Tier 4 Bundle</span>
-                            <span class="ml-auto font-bold text-emerald-400 price-val" data-usd="$450" data-inr="₹14,999">$450</span>
-                        </label>
                     </div>
 
-                    <!-- Tier 5 -->
-                    <div class="p-5 border border-slate-800 bg-slate-950/50 rounded-xl">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-xs font-bold text-amber-400 tracking-wider">TIER 5: MICROBIOME (16S rRNA)</span>
-                            <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-bold">
-                                Bundle: <span class="price-val" data-usd="$400" data-inr="₹12,499">$400</span> 
-                                <s class="text-slate-500 text-[10px] price-val" data-usd="$550" data-inr="₹17,500">$550</s>
+                    <!-- Tier 2: Bulk RNA-Seq -->
+                    <div class="p-5 border border-purple-500/30 bg-slate-950/60 rounded-xl" data-tier-card="2">
+                        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-purple-400 tracking-wider">TIER 2: TRANSCRIPTOMICS (BULK RNA-SEQ)</span>
+                                <span class="ml-2 text-[11px] text-slate-400">&middot; 2–3 Working Days</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded">
+                                Extra sample: <span class="price-val" data-usd="+$55" data-inr="+₹1,800">+$55</span>
                             </span>
                         </div>
-                        <div class="space-y-2 mb-4">
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500" value="190" data-usd-num="190" data-inr-num="5999" data-type="custom"> 
-                                QIIME2 Execution 
-                                <span class="ml-auto font-mono text-amber-400 price-val" data-usd="$190" data-inr="₹5,999">$190</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500" value="140" data-usd-num="140" data-inr-num="4499" data-type="custom"> 
-                                Taxonomic Class. 
-                                <span class="ml-auto font-mono text-amber-400 price-val" data-usd="$140" data-inr="₹4,499">$140</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500" value="120" data-usd-num="120" data-inr-num="3999" data-type="custom"> 
-                                Alpha/Beta Diversity 
-                                <span class="ml-auto font-mono text-amber-400 price-val" data-usd="$120" data-inr="₹3,999">$120</span>
-                            </label>
-                            <label class="flex items-center text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="module-checkbox mr-3 w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500" value="100" data-usd-num="100" data-inr-num="3003" data-type="custom"> 
-                                Abundance Charts 
-                                <span class="ml-auto font-mono text-amber-400 price-val" data-usd="$100" data-inr="₹3,003">$100</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <label class="cursor-pointer"><input type="radio" name="tier2" value="0" checked class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-400 peer-checked:border-slate-500 peer-checked:text-white peer-checked:bg-slate-800 transition">None</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier2" value="1" data-usd="79" data-usd-reg="85" data-inr="2349" data-inr-reg="2499" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-purple-400 peer-checked:bg-purple-500/15 peer-checked:text-white transition"><span class="block font-bold">1 Sample</span><span class="font-mono text-purple-400 price-val" data-usd="$79" data-inr="₹2,349">$79</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier2" value="3" data-usd="210" data-usd-reg="225" data-inr="6699" data-inr-reg="6949" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-purple-400 peer-checked:bg-purple-500/15 peer-checked:text-white transition"><span class="block font-bold">3 Samples</span><span class="font-mono text-purple-400 price-val" data-usd="$210" data-inr="₹6,699">$210</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier2" value="6" data-usd="390" data-usd-reg="410" data-inr="12499" data-inr-reg="12899" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-purple-400 peer-checked:bg-purple-500/15 peer-checked:text-white transition"><span class="block font-bold">6 Samples</span><span class="font-mono text-purple-400 price-val" data-usd="$390" data-inr="₹12,499">$390</span></div></label>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span>Guardrail: &le;30M paired reads (&le;6 GB)/sample. DEG needs 6+ samples.</span>
+                            <label class="flex items-center gap-2">
+                                <span>Extra samples:</span>
+                                <input type="number" min="0" max="50" value="0" data-extra-tier="2" data-usd-unit="55" data-inr-unit="1800" class="extra-input w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-center">
                             </label>
                         </div>
-                        <label class="flex items-center p-3 bg-amber-950/30 border border-amber-500/30 rounded-lg cursor-pointer">
-                            <input type="checkbox" class="module-checkbox mr-3 w-5 h-5 rounded bg-slate-900 border-slate-700 text-amber-500" value="400" data-usd-num="400" data-inr-num="12499" data-type="custom">
-                            <span class="font-bold text-white text-sm">🔥 Select Full Tier 5 Bundle</span>
-                            <span class="ml-auto font-bold text-amber-400 price-val" data-usd="$400" data-inr="₹12,499">$400</span>
+                    </div>
+
+                    <!-- Tier 1: Variant Calling -->
+                    <div class="p-5 border border-slate-800 bg-slate-950/60 rounded-xl" data-tier-card="1">
+                        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-cyan-400 tracking-wider">TIER 1: VARIANT CALLING (WES / MICROBIAL WGS)</span>
+                                <span class="ml-2 text-[11px] text-slate-400">&middot; 2–3 Working Days</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded">
+                                Extra sample: <span class="price-val" data-usd="+$55" data-inr="+₹1,800">+$55</span>
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <label class="cursor-pointer"><input type="radio" name="tier1" value="0" checked class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-400 peer-checked:border-slate-500 peer-checked:text-white peer-checked:bg-slate-800 transition">None</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier1" value="1" data-usd="105" data-usd-reg="115" data-inr="3349" data-inr-reg="3499" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white transition"><span class="block font-bold">1 Sample</span><span class="font-mono text-cyan-400 price-val" data-usd="$105" data-inr="₹3,349">$105</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier1" value="3" data-usd="275" data-usd-reg="290" data-inr="8499" data-inr-reg="8749" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white transition"><span class="block font-bold">3 Samples</span><span class="font-mono text-cyan-400 price-val" data-usd="$275" data-inr="₹8,499">$275</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier1" value="6" data-usd="360" data-usd-reg="380" data-inr="11499" data-inr-reg="11899" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white transition"><span class="block font-bold">6 Samples</span><span class="font-mono text-cyan-400 price-val" data-usd="$360" data-inr="₹11,499">$360</span></div></label>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span>Guardrail: Panels, Microbial WGS, or Human WES (&le;10 GB/sample).</span>
+                            <label class="flex items-center gap-2">
+                                <span>Extra samples:</span>
+                                <input type="number" min="0" max="50" value="0" data-extra-tier="1" data-usd-unit="55" data-inr-unit="1800" class="extra-input w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-center">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tier 4: Single-Cell RNA-Seq -->
+                    <div class="p-5 border border-slate-800 bg-slate-950/60 rounded-xl" data-tier-card="4">
+                        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-emerald-400 tracking-wider">TIER 4: SINGLE-CELL PROFILING (scRNA-SEQ)</span>
+                                <span class="ml-2 text-[11px] text-slate-400">&middot; 3–5 Working Days</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded">
+                                Extra sample: <span class="price-val" data-usd="+$115" data-inr="+₹3,999">+$115</span>
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <label class="cursor-pointer"><input type="radio" name="tier4" value="0" checked class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-400 peer-checked:border-slate-500 peer-checked:text-white peer-checked:bg-slate-800 transition">None</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier4" value="1" data-usd="225" data-usd-reg="240" data-inr="7849" data-inr-reg="7999" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-white transition"><span class="block font-bold">1 Sample</span><span class="font-mono text-emerald-400 price-val" data-usd="$225" data-inr="₹7,849">$225</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier4" value="3" data-usd="425" data-usd-reg="450" data-inr="14499" data-inr-reg="14749" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-white transition"><span class="block font-bold">3 Samples</span><span class="font-mono text-emerald-400 price-val" data-usd="$425" data-inr="₹14,499">$425</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="tier4" value="6" data-usd="740" data-usd-reg="770" data-inr="23999" data-inr-reg="24399" class="tier-radio sr-only peer"><div class="text-center py-2 px-2 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-white transition"><span class="block font-bold">6 Samples</span><span class="font-mono text-emerald-400 price-val" data-usd="$740" data-inr="₹23,999">$740</span></div></label>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-3">
+                            <span>Starts from CellRanger matrices (.h5/mtx, &le;10k cells/sample).</span>
+                            <label class="flex items-center gap-2">
+                                <span>Extra samples:</span>
+                                <input type="number" min="0" max="20" value="0" data-extra-tier="4" data-usd-unit="115" data-inr-unit="3999" class="extra-input w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-center">
+                            </label>
+                        </div>
+                        <label class="flex items-center gap-2.5 text-xs text-emerald-200 bg-emerald-950/30 border border-emerald-500/25 px-3 py-2 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="scFastqAddon" class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-emerald-500">
+                            <span>Need raw FASTQ &rarr; CellRanger alignment? (<strong class="price-val" data-usd="+$75/sample" data-inr="+₹2,500/sample">+$75/sample</strong> across selected scRNA-Seq samples)</span>
                         </label>
                     </div>
 
@@ -245,251 +226,280 @@
             </form>
         </div>
 
-        <!-- Right Column: Price Calculator -->
-        <div class="bg-slate-900 border border-slate-800 text-white p-8 rounded-2xl shadow-xl h-fit sticky top-10">
-            
-            <!-- Currency Switcher inside the Calculator Box -->
+        <!-- Right Column: Sticky Live Estimate -->
+        <div class="bg-slate-900 border border-slate-800 text-white p-6 sm:p-8 rounded-2xl shadow-xl h-fit sticky top-6">
             <div class="flex flex-col gap-2 mb-6 pb-4 border-b border-slate-800">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-xl font-bold">Project Estimate</h3>
+                    <h2 class="text-lg sm:text-xl font-black">Project Estimate</h2>
                     <div class="inline-flex bg-slate-950 border border-cyan-500/30 rounded-full p-0.5">
-                        <button type="button" id="btn-usd" class="px-3 py-1 rounded-full text-xs font-bold transition bg-cyan-500 text-slate-950">
+                        <button type="button" id="btn-usd" class="px-3 py-1 rounded-full text-xs font-bold transition bg-cyan-500 text-slate-950 cursor-pointer">
                             🌐 USD ($)
                         </button>
-                        <button type="button" id="btn-inr" class="px-3 py-1 rounded-full text-xs font-bold transition text-slate-400 hover:text-white">
+                        <button type="button" id="btn-inr" class="px-3 py-1 rounded-full text-xs font-bold transition text-slate-400 hover:text-white cursor-pointer">
                             🇮🇳 INR (₹)
                         </button>
                     </div>
                 </div>
                 <div id="inr-tax-badge" class="hidden text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md font-medium text-center">
-                    ✓ 0% Fee Direct UPI / NEFT • 0% GST (Grant Friendly)
+                    ✓ 0% Fee Direct UPI / NEFT (Grant Friendly)
                 </div>
             </div>
-            
-            <div class="flex justify-between mb-4">
-                <span class="text-slate-400">Total Project Value:</span>
-                <span class="font-bold text-2xl text-cyan-400 font-mono" id="totalPrice">$0</span>
+
+            <div class="flex justify-between items-baseline mb-2">
+                <span class="text-slate-400 text-sm">Winter Launch Total:</span>
+                <span class="font-black text-3xl text-cyan-400 font-mono" id="totalPrice">$0</span>
             </div>
 
-            <div class="flex justify-between mb-6 text-sm text-amber-400 bg-amber-950/30 border border-amber-500/30 p-3 rounded-lg" id="advanceNotice" style="display: none;">
-                <span>Required 30% Advance:</span>
+            <div id="savingsNotice" class="hidden text-right text-xs font-semibold text-emerald-400 mb-4">
+                ❄️ You save <span id="savingsAmount">$0</span> with Winter Launch pricing
+            </div>
+
+            <div class="flex justify-between mb-4 text-sm text-amber-300 bg-amber-950/30 border border-amber-500/30 p-3 rounded-lg" id="advanceNotice" style="display: none;">
+                <span>30% Advance (after Free QC):</span>
                 <span class="font-bold font-mono" id="advancePrice">$0</span>
             </div>
 
-            <p class="text-xs text-slate-400 mb-8" id="statusText">Select modules to generate a quote.</p>
+            <!-- Included Free Summary -->
+            <div id="includedBox" class="hidden mb-5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+                <div class="font-bold text-emerald-400 uppercase tracking-wider text-[10px] mb-1">Included Free With Order</div>
+                <div id="tatLine">✓ Turnaround: 2–3 Working Days</div>
+                <div>✓ Free Pre-Analysis Data QC Check</div>
+                <div>✓ Biological Interpretation + Methods Text</div>
+                <div>✓ Raw Objects + Unbranded 300-DPI .SVG</div>
+                <div id="revisionLine">✓ 1 Free Reviewer / Figure Revision (14 Days)</div>
+            </div>
 
-            <!-- Dynamic Action Button -->
-            <a href="https://genometech-checkout.streamlit.app/" id="checkoutBtn" target="_blank" rel="noopener noreferrer" class="block w-full bg-cyan-600 hover:bg-cyan-500 text-slate-950 text-center py-3.5 rounded-xl font-bold transition opacity-50 cursor-not-allowed shadow-lg" style="text-decoration: none;">
+            <p class="text-xs text-slate-400 mb-6" id="statusText">Select a sample tier or micro-tool to generate an instant quote.</p>
+
+            <a href="https://genometech-checkout.streamlit.app/" id="checkoutBtn" target="_blank" rel="noopener noreferrer" class="block w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-center py-3.5 rounded-xl font-black transition opacity-50 cursor-not-allowed shadow-lg text-sm" style="text-decoration: none;">
                 Awaiting Selection
             </a>
 
-            <!-- Secondary Live Preview Link for Express Tools -->
             <a href="https://microtool-omics.streamlit.app/" id="liveAppSecondaryBtn" target="_blank" rel="noopener noreferrer" style="display: none; text-decoration: none;" class="block w-full mt-3 border border-purple-500/50 text-purple-300 hover:bg-purple-950/50 text-center py-2.5 rounded-xl text-xs font-semibold transition">
-                Or Preview Your Data in OmicsExpress First ↗
+                Or Test Sample Data in Live Demo First ↗
             </a>
         </div>
     </div>
 
-    <!-- The Javascript that makes it smart (Dual-Currency USD + INR) -->
     <script>
-        const checkboxes = document.querySelectorAll('.module-checkbox');
-        const totalPriceEl = document.getElementById('totalPrice');
-        const advanceNoticeEl = document.getElementById('advanceNotice');
-        const advancePriceEl = document.getElementById('advancePrice');
-        const checkoutBtn = document.getElementById('checkoutBtn');
-        const statusText = document.getElementById('statusText');
-        const expressToolSelect = document.getElementById('expressToolSelect');
-        const directLaunchLink = document.getElementById('directLaunchLink');
-        const liveAppSecondaryBtn = document.getElementById('liveAppSecondaryBtn');
+      const checkoutAppUrl = 'https://genometech-checkout.streamlit.app/';
+      let currentCurrency = 'USD';
 
-        // Standalone Checkout App URLs
-        const checkoutAppUrl = "https://genometech-checkout.streamlit.app/";
-        const expressRazorpayLink = "https://rzp.io/rzp/UVDck3w";
+      const expressCheckbox = document.getElementById('expressCheckbox');
+      const expressToolSelect = document.getElementById('expressToolSelect');
+      const expressRegPrice = document.getElementById('expressRegPrice');
+      const expressSalePrice = document.getElementById('expressSalePrice');
+      const directLaunchLink = document.getElementById('directLaunchLink');
+      const scFastqAddon = document.getElementById('scFastqAddon');
 
-        // Track active currency ('USD' or 'INR')
-        let currentCurrency = 'USD';
+      const totalPriceEl = document.getElementById('totalPrice');
+      const savingsNoticeEl = document.getElementById('savingsNotice');
+      const savingsAmountEl = document.getElementById('savingsAmount');
+      const advanceNoticeEl = document.getElementById('advanceNotice');
+      const advancePriceEl = document.getElementById('advancePrice');
+      const includedBoxEl = document.getElementById('includedBox');
+      const tatLineEl = document.getElementById('tatLine');
+      const revisionLineEl = document.getElementById('revisionLine');
+      const statusTextEl = document.getElementById('statusText');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const liveAppSecondaryBtn = document.getElementById('liveAppSecondaryBtn');
 
-        function withCurrencyParam(rawUrl, curr) {
-            try {
-                const url = new URL(rawUrl, window.location.origin);
-                url.searchParams.set('currency', curr);
-                return url.toString();
-            } catch (e) {
-                return rawUrl;
+      function withParams(rawUrl, paramsObj) {
+        try {
+          const url = new URL(rawUrl, window.location.origin);
+          Object.entries(paramsObj).forEach(([k, v]) => {
+            if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, v);
+          });
+          return url.toString();
+        } catch (e) {
+          return rawUrl;
+        }
+      }
+
+      function formatAmount(num, curr) {
+        if (curr === 'INR') return '₹' + Math.round(num).toLocaleString('en-IN');
+        return '$' + Math.round(num).toLocaleString('en-US');
+      }
+
+      function syncExpressDisplay() {
+        const opt = expressToolSelect.options[expressToolSelect.selectedIndex];
+        const sale = parseInt(opt.getAttribute(currentCurrency === 'INR' ? 'data-inr' : 'data-usd'), 10);
+        const reg = parseInt(opt.getAttribute(currentCurrency === 'INR' ? 'data-inr-reg' : 'data-usd-reg'), 10);
+        expressRegPrice.textContent = formatAmount(reg, currentCurrency);
+        expressSalePrice.textContent = formatAmount(sale, currentCurrency);
+
+        const toolUrl = withParams(opt.value, { currency: currentCurrency });
+        directLaunchLink.href = toolUrl;
+        liveAppSecondaryBtn.href = toolUrl;
+      }
+
+      function calculate() {
+        let total = 0;
+        let regularTotal = 0;
+        let hasCustom = false;
+        let hasExpress = false;
+        let hasScRNA = false;
+        let selectedTiers = [];
+
+        // Check OmicsExpress
+        if (expressCheckbox.checked) {
+          const opt = expressToolSelect.options[expressToolSelect.selectedIndex];
+          const sale = parseInt(opt.getAttribute(currentCurrency === 'INR' ? 'data-inr' : 'data-usd'), 10);
+          const reg = parseInt(opt.getAttribute(currentCurrency === 'INR' ? 'data-inr-reg' : 'data-usd-reg'), 10);
+          total += sale;
+          regularTotal += reg;
+          hasExpress = true;
+        }
+
+        // Check GenoStack Sample-Tiered Radios + Extra Samples
+        ['1', '2', '4', '5'].forEach(tId => {
+          const checked = document.querySelector(`input[name="tier${tId}"]:checked`);
+          const extraInput = document.querySelector(`input[data-extra-tier="${tId}"]`);
+          const baseSamples = checked ? parseInt(checked.value, 10) : 0;
+          const extraSamples = extraInput ? Math.max(0, parseInt(extraInput.value || '0', 10)) : 0;
+
+          if (baseSamples > 0) {
+            const baseSale = parseInt(checked.getAttribute(currentCurrency === 'INR' ? 'data-inr' : 'data-usd'), 10);
+            const baseReg = parseInt(checked.getAttribute(currentCurrency === 'INR' ? 'data-inr-reg' : 'data-usd-reg'), 10);
+            const unitExtra = parseInt(extraInput.getAttribute(currentCurrency === 'INR' ? 'data-inr-unit' : 'data-usd-unit'), 10);
+            const extraCost = extraSamples * unitExtra;
+
+            total += baseSale + extraCost;
+            regularTotal += baseReg + extraCost;
+            hasCustom = true;
+            if (tId === '4') hasScRNA = true;
+            selectedTiers.push(`T${tId}:${baseSamples + extraSamples}s`);
+
+            if (tId === '4' && scFastqAddon.checked) {
+              const fastqUnit = currentCurrency === 'INR' ? 2500 : 75;
+              const fastqCost = (baseSamples + extraSamples) * fastqUnit;
+              total += fastqCost;
+              regularTotal += fastqCost;
             }
-        }
-
-        function formatAmount(num, curr) {
-            if (curr === 'INR') {
-                return "₹" + Math.round(num).toLocaleString('en-IN');
-            }
-            return "$" + num.toLocaleString('en-US');
-        }
-
-        // Update direct launch link when dropdown changes
-        function syncExpressLinks() {
-            if (expressToolSelect && directLaunchLink) {
-                const selectedUrl = withCurrencyParam(expressToolSelect.value, currentCurrency);
-                directLaunchLink.href = selectedUrl;
-                if (liveAppSecondaryBtn) {
-                    liveAppSecondaryBtn.href = selectedUrl;
-                }
-            }
-        }
-
-        if (expressToolSelect) {
-            expressToolSelect.addEventListener('change', function() {
-                syncExpressLinks();
-                calculate();
-            });
-        }
-
-        checkboxes.forEach(box => {
-            box.addEventListener('change', calculate);
+          }
         });
 
-        function calculate() {
-            let total = 0;
-            let hasCustom = false;
-            let hasExpress = false;
-
-            checkboxes.forEach(box => {
-                if (box.checked) {
-                    const priceVal = currentCurrency === 'INR'
-                        ? parseInt(box.getAttribute('data-inr-num') || box.value, 10)
-                        : parseInt(box.getAttribute('data-usd-num') || box.value, 10);
-                    total += priceVal;
-                    if (box.dataset.type === 'custom') hasCustom = true;
-                    if (box.dataset.type === 'express') hasExpress = true;
-                }
-            });
-
-            totalPriceEl.innerText = formatAmount(total, currentCurrency);
-
-            const targetCheckoutUrl = withCurrencyParam(checkoutAppUrl, currentCurrency);
-            const selectedToolUrl = expressToolSelect
-                ? withCurrencyParam(expressToolSelect.value, currentCurrency)
-                : withCurrencyParam("https://microtool-omics.streamlit.app/", currentCurrency);
-
-            if (total === 0) {
-                checkoutBtn.innerText = "Awaiting Selection";
-                checkoutBtn.href = targetCheckoutUrl;
-                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                advanceNoticeEl.style.display = 'none';
-                liveAppSecondaryBtn.style.display = 'none';
-                statusText.innerText = "Select modules to generate a quote.";
-            } 
-            else if (hasCustom) {
-                // Enterprise Custom Project Logic -> Routes to your Checkout & Intake App
-                let advance = total * 0.30;
-                if (currentCurrency === 'INR') {
-                    advancePriceEl.innerText = "₹" + Math.round(advance).toLocaleString('en-IN');
-                    statusText.innerText = "Custom projects require a 30% advance via 0%-Fee Direct UPI / NEFT (0% GST). Click to submit requirements & generate QR/Invoice.";
-                } else {
-                    advancePriceEl.innerText = "$" + advance.toFixed(2);
-                    statusText.innerText = "Custom projects require a 30% advance. Click to submit requirements & pay securely.";
-                }
-                advanceNoticeEl.style.display = 'flex';
-                liveAppSecondaryBtn.style.display = 'none';
-                
-                checkoutBtn.innerText = "Proceed to Secure Checkout & Intake ➔";
-                checkoutBtn.href = targetCheckoutUrl;
-                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            } 
-            else if (hasExpress && !hasCustom) {
-                // Express Micro-Tool Logic
-                advanceNoticeEl.style.display = 'none';
-                liveAppSecondaryBtn.style.display = 'block';
-                liveAppSecondaryBtn.href = selectedToolUrl;
-                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-
-                if (currentCurrency === 'INR') {
-                    checkoutBtn.innerText = "Launch & Unlock via Direct UPI (₹799) ➔";
-                    checkoutBtn.href = selectedToolUrl;
-                    statusText.innerText = "Founding Lab Offer (₹799 INR, reg. ₹2,499). 0% Gateway Fee via Direct UPI QR inside the OmicsExpress portal.";
-                } else {
-                    checkoutBtn.innerText = "Pay $40 USD (Founding Lab Rate)";
-                    checkoutBtn.href = expressRazorpayLink;
-                    statusText.innerText = "Founding Lab Offer ($40 USD, reg. $100). Pay upfront for instant unlock, or preview your dataset live in the OmicsExpress portal.";
-                }
-            }
+        totalPriceEl.textContent = formatAmount(total, currentCurrency);
+        const savings = Math.max(0, regularTotal - total);
+        if (savings > 0) {
+          savingsAmountEl.textContent = formatAmount(savings, currentCurrency);
+          savingsNoticeEl.classList.remove('hidden');
+        } else {
+          savingsNoticeEl.classList.add('hidden');
         }
 
-        window.setGenomeCurrency = function(curr) {
-            currentCurrency = (curr === 'INR') ? 'INR' : 'USD';
-            try {
-                localStorage.setItem('gt_currency', currentCurrency);
-            } catch (e) {}
-
-            const btnUsd = document.getElementById('btn-usd');
-            const btnInr = document.getElementById('btn-inr');
-            const taxBadge = document.getElementById('inr-tax-badge');
-
-            const activeClasses = ['bg-cyan-500', 'text-slate-950'];
-            const inactiveClasses = ['text-slate-400', 'hover:text-white'];
-
-            if (btnUsd && btnInr) {
-                if (currentCurrency === 'INR') {
-                    btnInr.classList.add(...activeClasses);
-                    btnInr.classList.remove(...inactiveClasses);
-                    btnUsd.classList.remove(...activeClasses);
-                    btnUsd.classList.add(...inactiveClasses);
-                } else {
-                    btnUsd.classList.add(...activeClasses);
-                    btnUsd.classList.remove(...inactiveClasses);
-                    btnInr.classList.remove(...activeClasses);
-                    btnInr.classList.add(...inactiveClasses);
-                }
-            }
-
-            if (taxBadge) {
-                if (currentCurrency === 'INR') {
-                    taxBadge.classList.remove('hidden');
-                } else {
-                    taxBadge.classList.add('hidden');
-                }
-            }
-
-            // Flip all static price labels and <option> labels
-            document.querySelectorAll('.price-val').forEach(function(el) {
-                const targetVal = currentCurrency === 'INR' ? el.getAttribute('data-inr') : el.getAttribute('data-usd');
-                if (targetVal) {
-                    el.textContent = targetVal;
-                }
-            });
-
-            syncExpressLinks();
-            calculate();
-        };
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const btnUsd = document.getElementById('btn-usd');
-            const btnInr = document.getElementById('btn-inr');
-
-            if (btnUsd) btnUsd.addEventListener('click', () => window.setGenomeCurrency('USD'));
-            if (btnInr) btnInr.addEventListener('click', () => window.setGenomeCurrency('INR'));
-
-            // Check URL param first (?currency=INR), then localStorage, then Timezone
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlCurr = urlParams.get('currency');
-            let savedCurr = null;
-            try {
-                savedCurr = localStorage.getItem('gt_currency');
-            } catch (e) {}
-
-            if (urlCurr === 'INR' || urlCurr === 'USD') {
-                window.setGenomeCurrency(urlCurr);
-            } else if (savedCurr === 'INR' || savedCurr === 'USD') {
-                window.setGenomeCurrency(savedCurr);
-            } else {
-                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-                if (tz.indexOf('Calcutta') !== -1 || tz.indexOf('Kolkata') !== -1) {
-                    window.setGenomeCurrency('INR');
-                } else {
-                    window.setGenomeCurrency('USD');
-                }
-            }
+        const opt = expressToolSelect.options[expressToolSelect.selectedIndex];
+        const toolUrl = withParams(opt.value, { currency: currentCurrency });
+        const checkoutUrl = withParams(checkoutAppUrl, {
+          currency: currentCurrency,
+          bundle: selectedTiers.join(',')
         });
+
+        if (total === 0) {
+          checkoutBtn.textContent = 'Awaiting Selection';
+          checkoutBtn.href = checkoutUrl;
+          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          advanceNoticeEl.style.display = 'none';
+          includedBoxEl.classList.add('hidden');
+          liveAppSecondaryBtn.style.display = 'none';
+          statusTextEl.textContent = 'Select a sample tier or micro-tool to generate an instant quote.';
+        } else if (hasCustom) {
+          const advance = total * 0.30;
+          advancePriceEl.textContent = formatAmount(advance, currentCurrency);
+          advanceNoticeEl.style.display = 'flex';
+          includedBoxEl.classList.remove('hidden');
+          tatLineEl.textContent = hasScRNA ? '✓ Turnaround: 3–5 Working Days (scRNA-Seq)' : '✓ Turnaround: 2–3 Working Days';
+          revisionLineEl.style.display = 'block';
+          liveAppSecondaryBtn.style.display = 'none';
+
+          checkoutBtn.textContent = 'Proceed to Free QC & Checkout ➔';
+          checkoutBtn.href = checkoutUrl;
+          checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          statusTextEl.textContent = currentCurrency === 'INR'
+            ? 'Free pre-analysis QC check first. 30% advance via 0%-fee Direct UPI / NEFT only after scope is confirmed.'
+            : 'Free pre-analysis QC check first. 30% advance via international card / invoice only after scope is confirmed.';
+        } else if (hasExpress) {
+          advanceNoticeEl.style.display = 'none';
+          includedBoxEl.classList.remove('hidden');
+          tatLineEl.textContent = '✓ Turnaround: Instant / <24 Hours';
+          revisionLineEl.style.display = 'none';
+          liveAppSecondaryBtn.style.display = 'block';
+          liveAppSecondaryBtn.href = toolUrl;
+
+          checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          checkoutBtn.href = toolUrl;
+          checkoutBtn.textContent = `Open Live Demo & Unlock (${formatAmount(total, currentCurrency)}) ➔`;
+          statusTextEl.textContent = 'Test the selected micro-tool live with sample data first—unlock custom uploads & unbranded 300-DPI .SVG inside the portal.';
+        }
+      }
+
+      window.setGenomeCurrency = function(curr) {
+        currentCurrency = (curr === 'INR') ? 'INR' : 'USD';
+        try { localStorage.setItem('gt_currency', currentCurrency); } catch (e) {}
+
+        const btnUsd = document.getElementById('btn-usd');
+        const btnInr = document.getElementById('btn-inr');
+        const taxBadge = document.getElementById('inr-tax-badge');
+
+        const activeClasses = ['bg-cyan-500', 'text-slate-950'];
+        const inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+        if (currentCurrency === 'INR') {
+          btnInr.classList.add(...activeClasses);
+          btnInr.classList.remove(...inactiveClasses);
+          btnUsd.classList.remove(...activeClasses);
+          btnUsd.classList.add(...inactiveClasses);
+          taxBadge.classList.remove('hidden');
+        } else {
+          btnUsd.classList.add(...activeClasses);
+          btnUsd.classList.remove(...inactiveClasses);
+          btnInr.classList.remove(...activeClasses);
+          btnInr.classList.add(...inactiveClasses);
+          taxBadge.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.price-val').forEach(el => {
+          if (el.tagName === 'OPTION') {
+            const lbl = currentCurrency === 'INR' ? el.getAttribute('data-inr-label') : el.getAttribute('data-usd-label');
+            if (lbl) el.textContent = lbl;
+          } else {
+            const val = currentCurrency === 'INR' ? el.getAttribute('data-inr') : el.getAttribute('data-usd');
+            if (val) el.textContent = val;
+          }
+        });
+
+        document.querySelectorAll('.currency-nav-link').forEach(link => {
+          link.href = withParams(link.href, { currency: currentCurrency });
+        });
+
+        syncExpressDisplay();
+        calculate();
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('btn-usd').addEventListener('click', () => window.setGenomeCurrency('USD'));
+        document.getElementById('btn-inr').addEventListener('click', () => window.setGenomeCurrency('INR'));
+
+        expressCheckbox.addEventListener('change', calculate);
+        expressToolSelect.addEventListener('change', () => { syncExpressDisplay(); calculate(); });
+        scFastqAddon.addEventListener('change', calculate);
+        document.querySelectorAll('.tier-radio').forEach(r => r.addEventListener('change', calculate));
+        document.querySelectorAll('.extra-input').forEach(inp => inp.addEventListener('input', calculate));
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlCurr = urlParams.get('currency');
+        let savedCurr = null;
+        try { savedCurr = localStorage.getItem('gt_currency'); } catch (e) {}
+
+        if (urlCurr === 'INR' || urlCurr === 'USD') {
+          window.setGenomeCurrency(urlCurr);
+        } else if (savedCurr === 'INR' || savedCurr === 'USD') {
+          window.setGenomeCurrency(savedCurr);
+        } else {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          window.setGenomeCurrency((tz.indexOf('Calcutta') !== -1 || tz.indexOf('Kolkata') !== -1) ? 'INR' : 'USD');
+        }
+      });
     </script>
-</body> 
+</body>
 </html>
