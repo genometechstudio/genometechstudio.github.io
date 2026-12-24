@@ -54,78 +54,154 @@ TIER_CATALOG = {
         "name": "Tier 1: Variant Calling (WES / Microbial WGS / Panels)",
         "logo": "🛡️",
         "tat": "2–3 Working Days",
+        "module_base_cap": 6,
+        "module_cap_label": "Up to 6 samples",
+        "module_extra_usd": 15,
+        "module_extra_inr": 450,
         "guardrail": "Applies to Targeted Panels, Microbial WGS, or Human WES (≤10 GB/sample). Deep Human 30× WGS is quoted separately.",
         "extra_usd": 55,
         "extra_inr": 1800,
         "cohorts": {
-            1: {"label": "1 Sample (Pilot / Single Genome)", "usd": 105, "usd_reg": 115, "inr": 3349, "inr_reg": 3499},
-            3: {"label": "3 Samples (Trio / Small Cohort)", "usd": 275, "usd_reg": 290, "inr": 8499, "inr_reg": 8749},
-            6: {"label": "6 Samples (Full Cohort Joint Calling)", "usd": 360, "usd_reg": 380, "inr": 11499, "inr_reg": 11899},
+            1: {
+                "label": "1 Sample (Pilot / Single Genome)",
+                "services_run": "FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation",
+                "files_delivered": "MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated Clinical .csv/.xlsx, QC .svg, Methods & QC Summary",
+                "usd": 105, "usd_reg": 115, "inr": 3349, "inr_reg": 3499
+            },
+            3: {
+                "label": "3 Samples (Trio / Small Cohort)",
+                "services_run": "Full Tier 1 pipeline + trio / 3-sample comparative variant matrix",
+                "files_delivered": "All 1-sample files + merged comparative variant .csv/.xlsx, shared/unique mutation .svg plots, Interpretation & Methods",
+                "usd": 275, "usd_reg": 290, "inr": 8499, "inr_reg": 8749
+            },
+            6: {
+                "label": "6 Samples (Full Cohort Joint Calling)",
+                "services_run": "Full cohort joint calling, pathogenicity prioritization & mutation spectrum",
+                "files_delivered": "All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg spectrum/depth pack, Full Interpretation & Methods",
+                "usd": 360, "usd_reg": 380, "inr": 11499, "inr_reg": 11899
+            },
         },
         "services": [
-            {"name": "FastQC & Trimming", "price": 55, "price_inr": 1999},
-            {"name": "BWA-MEM Alignment", "price": 145, "price_inr": 4499},
-            {"name": "BCFtools / GATK Variant Calling", "price": 115, "price_inr": 3499},
-            {"name": "Clinical VCF-to-CSV Annotation", "price": 85, "price_inr": 2499},
+            {"name": "FastQC & Trimming", "files": "MultiQC .html + trimmed .fastq.gz + QC .svg", "price": 55, "price_inr": 1999},
+            {"name": "BWA-MEM Alignment", "files": "Coordinate-sorted .bam / .bai + flagstat & depth .svg", "price": 145, "price_inr": 4499},
+            {"name": "BCFtools / GATK Variant Calling", "files": "Filtered .vcf.gz + Ti/Tv & substitution spectrum .svg", "price": 115, "price_inr": 3499},
+            {"name": "Clinical VCF-to-CSV Annotation", "files": "Annotated ClinVar/VEP Clinical .csv/.xlsx + Interpretation", "price": 85, "price_inr": 2499},
         ]
     },
     "Tier 2": {
         "name": "Tier 2: Transcriptomics (Bulk RNA-Seq Suite)",
         "logo": "🧬",
         "tat": "2–3 Working Days",
+        "module_base_cap": 6,
+        "module_cap_label": "Up to 6 samples",
+        "module_extra_usd": 15,
+        "module_extra_inr": 450,
         "guardrail": "Covers ≤30M paired reads (≤6 GB) per sample. Statistically robust DESeq2 DEG calls require 6+ samples (3v3).",
         "extra_usd": 55,
         "extra_inr": 1800,
         "cohorts": {
-            1: {"label": "1 Sample (FastQC + Alignment + Counts)", "usd": 79, "usd_reg": 85, "inr": 2349, "inr_reg": 2499},
-            3: {"label": "3 Samples (Pilot Expression + PCA + QC)", "usd": 210, "usd_reg": 225, "inr": 6699, "inr_reg": 6949},
-            6: {"label": "6 Samples (Full 3v3 DESeq2 + Pathways)", "usd": 390, "usd_reg": 410, "inr": 12499, "inr_reg": 12899},
+            1: {
+                "label": "1 Sample (FastQC + Alignment + Counts)",
+                "services_run": "FastQC, adapter trimming, STAR 2-pass alignment & FeatureCounts quant",
+                "files_delivered": "MultiQC .html, sorted .bam, raw count .csv, normalized TPM/FPKM .xlsx, QC .svg, Methods & QC Verdict",
+                "usd": 79, "usd_reg": 85, "inr": 2349, "inr_reg": 2499
+            },
+            3: {
+                "label": "3 Samples (Pilot Expression + PCA + QC)",
+                "services_run": "Full alignment + multi-sample expression matrix, PCA & correlation QC",
+                "files_delivered": "All 1-sample files + merged count/TPM .xlsx, PCA & sample-correlation .svg plots, Pilot Interpretation & Methods",
+                "usd": 210, "usd_reg": 225, "inr": 6699, "inr_reg": 6949
+            },
+            6: {
+                "label": "6 Samples (Full 3v3 DESeq2 + Pathways)",
+                "services_run": "Full DESeq2 differential math (apeglm + BH-FDR) & GO/KEGG pathways",
+                "files_delivered": "All 3-sample files + DESeq2 .rds, full DEG .xlsx, Volcano, Heatmap & Pathway 300-DPI .svg pack, Full Interpretation & Methods",
+                "usd": 390, "usd_reg": 410, "inr": 12499, "inr_reg": 12899
+            },
         },
         "services": [
-            {"name": "STAR 2-Pass Splice Alignment", "price": 150, "price_inr": 4499},
-            {"name": "FeatureCounts Matrix + TPM", "price": 85, "price_inr": 2699},
-            {"name": "DESeq2 Differential Math + .rds", "price": 135, "price_inr": 4199},
-            {"name": "Volcano, Heatmap & GO/KEGG .SVG", "price": 80, "price_inr": 2699},
+            {"name": "STAR 2-Pass Splice Alignment", "files": "Sorted .bam + SJ.out.tab splice logs + MultiQC .html", "price": 150, "price_inr": 4499},
+            {"name": "FeatureCounts Matrix + TPM", "files": "Raw integer count .csv + normalized TPM/FPKM .xlsx", "price": 85, "price_inr": 2699},
+            {"name": "DESeq2 Differential Math + .rds", "files": "DESeq2 .rds object + BH-FDR DEG .xlsx + Methods", "price": 135, "price_inr": 4199},
+            {"name": "Volcano, Heatmap & GO/KEGG .SVG", "files": "Unbranded 300-DPI Volcano, Heatmap, PCA & Pathway .svg", "price": 80, "price_inr": 2699},
         ]
     },
     "Tier 4": {
         "name": "Tier 4: Single-Cell RNA-Seq (scRNA-Seq)",
         "logo": "🔬",
         "tat": "3–5 Working Days",
+        "module_base_cap": 3,
+        "module_cap_label": "Up to 3 samples (≤30k cells)",
+        "module_extra_usd": 35,
+        "module_extra_inr": 1200,
         "guardrail": "Starts from CellRanger count matrices (.h5 / mtx, ≤10k cells/sample). Raw FASTQ → CellRanger alignment add-on: +$75 / +₹2,500 per sample.",
         "extra_usd": 115,
         "extra_inr": 3999,
         "fastq_addon_usd": 75,
         "fastq_addon_inr": 2500,
         "cohorts": {
-            1: {"label": "1 Sample (≤10k Cells • Clustering + Markers)", "usd": 225, "usd_reg": 240, "inr": 7849, "inr_reg": 7999},
-            3: {"label": "3 Samples (Integrated Multi-Sample Atlas)", "usd": 425, "usd_reg": 450, "inr": 14499, "inr_reg": 14749},
-            6: {"label": "6 Samples (Full Case vs. Control Study)", "usd": 740, "usd_reg": 770, "inr": 23999, "inr_reg": 24399},
+            1: {
+                "label": "1 Sample (≤10k Cells • Clustering + Markers)",
+                "services_run": "Cell QC, doublet filtering, normalization, PCA, Seurat clustering & markers",
+                "files_delivered": "Filtered .h5, Seurat .rds, cluster marker .xlsx, UMAP & QC Violin 300-DPI .svg plots, Interpretation & Methods",
+                "usd": 225, "usd_reg": 240, "inr": 7849, "inr_reg": 7999
+            },
+            3: {
+                "label": "3 Samples (Integrated Multi-Sample Atlas)",
+                "services_run": "Multi-sample Harmony integration, cell-type annotation & cluster DEGs",
+                "files_delivered": "Integrated Seurat .rds, annotated metadata .csv, marker & DEG .xlsx, UMAP/DotPlot .svg pack, Interpretation & Methods",
+                "usd": 425, "usd_reg": 450, "inr": 14499, "inr_reg": 14749
+            },
+            6: {
+                "label": "6 Samples (Full Case vs. Control Study)",
+                "services_run": "Full case-vs-control integration, cell-proportion shifts & pathway/trajectory",
+                "files_delivered": "Full Seurat .rds, proportion & DEG .xlsx, multi-panel 300-DPI .svg figure suite, Full Interpretation & Methods",
+                "usd": 740, "usd_reg": 770, "inr": 23999, "inr_reg": 24399
+            },
         },
         "services": [
-            {"name": "Matrix QC & Doublet Filtering", "price": 165, "price_inr": 5499},
-            {"name": "Seurat v5 / Harmony Integration", "price": 150, "price_inr": 4999},
-            {"name": "Cell Type Annotation & Marker Tables", "price": 125, "price_inr": 3999},
-            {"name": "UMAP, DotPlot & Violin .SVG Pack", "price": 95, "price_inr": 2999},
+            {"name": "Matrix QC & Doublet Filtering", "files": "Filtered .h5 count matrix + QC Violin 300-DPI .svg", "price": 165, "price_inr": 5499},
+            {"name": "Seurat v5 / Harmony Integration", "files": "Integrated Seurat .rds + PCA/batch-corrected embeddings", "price": 150, "price_inr": 4999},
+            {"name": "Cell Type Annotation & Marker Tables", "files": "Annotated cell metadata .csv + Wilcoxon marker .xlsx", "price": 125, "price_inr": 3999},
+            {"name": "UMAP, DotPlot & Violin .SVG Pack", "files": "Unbranded 300-DPI UMAP, DotPlot & Proportion .svg pack", "price": 95, "price_inr": 2999},
         ]
     },
     "Tier 5": {
-        "name": "Tier 5: Microbiome (16S rRNA V3–V4 / V1–V9)",
+        "name": "Tier 5: Microbiome (16S rRNA)",
         "logo": "🦠",
         "tat": "2–3 Working Days",
+        "module_base_cap": 6,
+        "module_cap_label": "Up to 6 samples",
+        "module_extra_usd": 8,
+        "module_extra_inr": 250,
         "guardrail": "1-sample tier covers QC & taxonomic profile only; Alpha/Beta statistical group comparisons require 3+ samples.",
         "extra_usd": 30,
         "extra_inr": 850,
         "cohorts": {
-            1: {"label": "1 Sample (QC + Taxonomic Profile Only)", "usd": 49, "usd_reg": 55, "inr": 1349, "inr_reg": 1499},
-            3: {"label": "3 Samples (Small Group Diversity & Taxa)", "usd": 135, "usd_reg": 145, "inr": 3699, "inr_reg": 3949},
-            6: {"label": "6 Samples (Full 3v3 + PERMANOVA + phyloseq)", "usd": 229, "usd_reg": 249, "inr": 6499, "inr_reg": 6899},
+            1: {
+                "label": "1 Sample (QC + Taxonomic Profile Only)",
+                "services_run": "QIIME2/DADA2 denoising, chimera removal & SILVA taxonomic profiling",
+                "files_delivered": "DADA2 QC .qza/.html, ASV table, SILVA taxonomy .csv/.xlsx, abundance .svg, Methods & QC Verdict",
+                "usd": 49, "usd_reg": 55, "inr": 1349, "inr_reg": 1499
+            },
+            3: {
+                "label": "3 Samples (Small Group Diversity & Taxa)",
+                "services_run": "Denoising, SILVA taxonomy, Alpha diversity & group abundance profiling",
+                "files_delivered": "All 1-sample files + diversity .qza, Alpha diversity & stacked bar .svg plots, Interpretation & Methods",
+                "usd": 135, "usd_reg": 145, "inr": 3699, "inr_reg": 3949
+            },
+            6: {
+                "label": "6 Samples (Full 3v3 + PERMANOVA + phyloseq)",
+                "services_run": "Full 3v3 diversity, Bray-Curtis/UniFrac PCoA, PERMANOVA & differential taxa",
+                "files_delivered": "All 3-sample files + phyloseq .rds/.biom, PERMANOVA & FDR .xlsx, 300-DPI .svg suite, Full Interpretation & Methods",
+                "usd": 229, "usd_reg": 249, "inr": 6499, "inr_reg": 6899
+            },
         },
         "services": [
-            {"name": "QIIME2 / DADA2 Denoising", "price": 85, "price_inr": 2499},
-            {"name": "SILVA Taxonomic Classification", "price": 75, "price_inr": 2199},
-            {"name": "Alpha/Beta Diversity & PERMANOVA", "price": 75, "price_inr": 2199},
-            {"name": "Publication Abundance .SVG Charts", "price": 60, "price_inr": 1699},
+            {"name": "QIIME2 / DADA2 Denoising", "files": "DADA2 QC .qza/.html + ASV feature table & rep-seqs", "price": 85, "price_inr": 2499},
+            {"name": "SILVA Taxonomic Classification", "files": "SILVA v138.1 Phylum-to-Genus taxonomy .csv/.xlsx", "price": 75, "price_inr": 2199},
+            {"name": "Alpha/Beta Diversity & PERMANOVA", "files": "phyloseq .rds/.biom + Shannon/Chao1 & PERMANOVA .xlsx", "price": 75, "price_inr": 2199},
+            {"name": "Publication Abundance .SVG Charts", "files": "Unbranded 300-DPI stacked bar, PCoA & boxplot .svg pack", "price": 60, "price_inr": 1699},
         ]
     }
 }
@@ -284,6 +360,7 @@ query_params = st.query_params if hasattr(st, "query_params") else {}
 url_tier = str(query_params.get("tier", "2")).strip()
 url_samples = str(query_params.get("samples", "6")).strip()
 url_curr = str(query_params.get("currency", "")).strip().upper()
+url_mode = str(query_params.get("mode", "")).strip().lower()
 
 tier_keys = ["Tier 5", "Tier 2", "Tier 1", "Tier 4"]
 default_tier_idx = 1  # Default to Tier 2 (Most Popular)
@@ -436,8 +513,9 @@ with right_col:
         "Package Mode:",
         (
             f"Option A: Sample-Tiered {selected_tier_key} Bundle (1 / 3 / 6 Samples)",
-            f"Option B: Individual {selected_tier_key} Modules (À La Carte)"
+            f"Option B: Individual {selected_tier_key} Modules (À La Carte • {active_tier['module_cap_label']})"
         ),
+        index=1 if url_mode in ("modules", "module", "b") else 0,
         key=f"opt_radio_{selected_tier_key}_{curr_code_str}",
         horizontal=True,
         label_visibility="collapsed"
@@ -486,20 +564,70 @@ with right_col:
 
         fastq_note = " + Raw FASTQ CellRanger" if sc_fastq_checked else ""
         current_modules_str = f"Full {selected_tier_key} ({total_samples} samples: {cohort_cfg['label']}{fastq_note})"
+        selected_services_text = cohort_cfg["services_run"] + (" + Raw FASTQ → CellRanger alignment" if sc_fastq_checked else "")
+        selected_files_text = cohort_cfg["files_delivered"] + (" + CellRanger web_summary.html & raw .h5" if sc_fastq_checked else "")
 
     else:
-        st.markdown(f"##### 🧩 Pick Individual {selected_tier_key} Modules")
+        mod_base_cap = active_tier["module_base_cap"]
+        mod_cap_label = active_tier["module_cap_label"]
+        mod_extra_unit = active_tier["module_extra_inr"] if is_inr else active_tier["module_extra_usd"]
+        mod_extra_disp = f"+₹{mod_extra_unit:,}" if is_inr else f"+${mod_extra_unit}"
+
+        st.markdown(f"##### 🧩 Pick Individual {selected_tier_key} Modules (À La Carte)")
+        st.markdown(
+            f'<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:10px 14px; margin-bottom:10px; font-size:0.82rem; color:#e2e8f0;">'
+            f'<b style="color:#38bdf8;">⚡ Option B Sample Cap:</b> Base module prices cover <b>{mod_cap_label}</b>. '
+            f'Samples above {mod_base_cap} add <b style="color:#34d399;">{mod_extra_disp} / extra sample / selected module</b>.'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+
+        mod_samples = st.number_input(
+            f"Total Samples in Your Cohort (Base cap covers up to {mod_base_cap}):",
+            min_value=1, max_value=50, value=mod_base_cap, step=1,
+            key=f"mod_samples_{selected_tier_key}"
+        )
+        extra_mod_samples = max(0, mod_samples - mod_base_cap)
+
         picked = []
-        current_total_price = 0
+        picked_files = []
+        base_modules_total = 0
         for idx, srv in enumerate(active_tier["services"]):
             p_val = srv["price_inr"] if is_inr else srv["price"]
-            lbl = f"{srv['name']} — {'₹' + format(p_val, ',') + ' INR' if is_inr else '$' + str(p_val) + ' USD'}"
+            lbl = f"Module {idx+1}: {srv['name']} ({srv['files']}) — {'₹' + format(p_val, ',') + ' INR' if is_inr else '$' + str(p_val) + ' USD'} (≤{mod_base_cap}s)"
             if st.checkbox(lbl, key=f"custom_srv_{selected_tier_key}_{curr_code_str}_{idx}"):
-                picked.append(srv["name"])
-                current_total_price += p_val
+                picked.append(f"M{idx+1}: {srv['name']}")
+                picked_files.append(srv["files"])
+                base_modules_total += p_val
+
+        extra_modules_cost = extra_mod_samples * len(picked) * mod_extra_unit
+        current_total_price = base_modules_total + extra_modules_cost
         current_savings = 0
         current_advance_30 = int(round(current_total_price * 0.30)) if is_inr else round(current_total_price * 0.30, 2)
-        current_modules_str = ", ".join(picked) if picked else "None selected yet"
+
+        if picked and extra_mod_samples > 0:
+            extra_cost_str = f"₹{extra_modules_cost:,}" if is_inr else f"${extra_modules_cost:,}"
+            st.caption(f"➕ Extra-sample adjustment: {extra_mod_samples} extra sample(s) × {len(picked)} module(s) × {mod_extra_disp} = **{extra_cost_str}**")
+
+        # Helpful tip if full bundle in Option A is cheaper for their sample count
+        if len(picked) >= 3:
+            ref_cohort = 1 if mod_samples == 1 else (3 if mod_samples <= 3 else 6)
+            ref_base = active_tier["cohorts"][ref_cohort]["inr" if is_inr else "usd"]
+            ref_extra_u = active_tier["extra_inr" if is_inr else "extra_usd"]
+            bundle_equiv = ref_base + max(0, mod_samples - ref_cohort) * ref_extra_u
+            if current_total_price > bundle_equiv:
+                diff = current_total_price - bundle_equiv
+                diff_disp = f"₹{diff:,}" if is_inr else f"${diff:,}"
+                st.info(f"💡 **Bundle Savings Tip:** Switching to **Option A (Full {selected_tier_key} Bundle)** gives you all 4 modules for {mod_samples} sample(s) and saves you **{diff_disp}**!")
+
+        if picked:
+            current_modules_str = f"À La Carte ({mod_samples} samples, cap {mod_base_cap}s): " + ", ".join(picked)
+            selected_services_text = f"[{mod_samples} sample(s)] " + ", ".join(picked)
+            selected_files_text = " + ".join(picked_files)
+        else:
+            current_modules_str = "None selected yet"
+            selected_services_text = "Select at least 1 module above"
+            selected_files_text = "Resulting files will list here once modules are checked"
 
     # --- LIVE PRICE SUMMARY CARD ---
     price_disp = f"₹{current_total_price:,} INR" if is_inr else f"${current_total_price:,} USD"
@@ -511,10 +639,12 @@ with right_col:
 
     st.markdown(
         f'<div class="geno-card" style="background:rgba(4,11,24,0.92); border:1px solid #34d399;">'
-        f'<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">'
-        f'<div>'
-        f'<div style="font-size:0.75rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Selected Scope</div>'
-        f'<div style="font-size:0.9rem; color:#e2e8f0; font-weight:700;">{current_modules_str}</div>'
+        f'<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">'
+        f'<div style="flex:1; min-width:240px;">'
+        f'<div style="font-size:0.74rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Selected Scope</div>'
+        f'<div style="font-size:0.92rem; color:#ffffff; font-weight:800; margin-bottom:6px;">{current_modules_str}</div>'
+        f'<div style="font-size:0.79rem; color:#cbd5e1; line-height:1.45; margin-bottom:4px;"><b style="color:#38bdf8;">Services Run:</b> {selected_services_text}</div>'
+        f'<div style="font-size:0.79rem; color:#a7f3d0; line-height:1.45;"><b style="color:#34d399;">Resulting Files Delivered:</b> {selected_files_text}</div>'
         f'{save_html}'
         f'</div>'
         f'<div style="text-align:right;">'

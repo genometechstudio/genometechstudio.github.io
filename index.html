@@ -93,35 +93,35 @@
             </div>
         </div>
 
-        <!-- Top Navigation Bar -->
+        <!-- Top Navigation Bar (Spacious, Non-Congested Layout) -->
         <nav class="bg-slate-950/90 backdrop-blur-lg border-b border-slate-800">
-            <div class="container mx-auto px-6 py-3.5 flex justify-between items-center">
-                <!-- Clickable Logo -->
-                <a href="https://genometechstudio.github.io" class="text-xl sm:text-2xl font-black tracking-tighter text-emerald-400 flex items-center gap-2 hover:opacity-85 transition cursor-pointer" style="text-decoration: none;">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                    GenomeTech<span class="text-white">Studio</span>
+            <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3.5 flex items-center justify-between gap-6">
+                <!-- Clickable Logo (Wordmark grouped cleanly so flex gap never splits GenomeTech & Studio) -->
+                <a href="https://genometechstudio.github.io" class="shrink-0 whitespace-nowrap text-xl sm:text-2xl font-black tracking-tight text-emerald-400 inline-flex items-center gap-2.5 hover:opacity-85 transition cursor-pointer" style="text-decoration: none;">
+                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <span>GenomeTech<span class="text-white">Studio</span></span>
                 </a>
 
-                <!-- Center Links -->
-                <div class="hidden lg:flex items-center space-x-7 text-sm font-semibold tracking-wide">
-                    <a href="#portfolio" class="hover:text-emerald-400 transition" style="text-decoration: none;">Live Demos</a>
+                <!-- Center Navigation Links (Generous Breathing Room) -->
+                <div class="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-semibold tracking-wide text-slate-300 whitespace-nowrap">
+                    <a href="#portfolio" class="hover:text-emerald-400 transition" style="text-decoration: none;">Demos</a>
                     <a href="#genostack" class="hover:text-cyan-400 transition" style="text-decoration: none;">GenoStack</a>
-                    <a href="#crispr-engine" class="text-emerald-400 hover:text-cyan-300 transition flex items-center gap-1.5" style="text-decoration: none;">
+                    <a href="#crispr-engine" class="text-emerald-400 hover:text-cyan-300 transition inline-flex items-center gap-1.5" style="text-decoration: none;">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        CRISPR &amp; Multiplex PCR
+                        CRISPR &amp; PCR
                     </a>
                     <a href="#free-tools" class="text-cyan-300 hover:text-white transition" style="text-decoration: none;">Free Tools</a>
                     <a href="#omicsexpress" class="hover:text-purple-400 transition" style="text-decoration: none;">OmicsExpress</a>
-                    <a href="#workflow" class="hover:text-emerald-400 transition" style="text-decoration: none;">Client Journey</a>
+                    <a href="#workflow" class="hidden xl:inline-block hover:text-emerald-400 transition" style="text-decoration: none;">Process</a>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center space-x-3">
+                <div class="shrink-0 flex items-center gap-2.5 sm:gap-3 whitespace-nowrap">
                     <a href="builder.html" class="currency-nav-link hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-3.5 py-2 rounded-full transition shadow-md" style="text-decoration: none;">
                         Quote Builder
                     </a>
-                    <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 border border-slate-700 px-3.5 py-2 rounded-full hover:bg-slate-800 transition" style="text-decoration: none;">
-                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-200 hover:text-white inline-flex items-center gap-1.5 border border-slate-700 px-3.5 py-2 rounded-full hover:bg-slate-800 transition" style="text-decoration: none;">
+                        <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                             <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
                         </svg>
                         Client Login
@@ -388,54 +388,52 @@
                 </div>
             </div>
 
-            <!-- 4-CARD GENOSTACK GRID (2x2 on lg for generous, clean breathing room) -->
+            <!-- 4-CARD GENOSTACK GRID (2x2 for Clean Breathing Room) -->
             <div class="grid md:grid-cols-2 gap-6">
 
-                <!-- TIER 5: Microbiome (16S rRNA) — Accessible Entry Tier First -->
+                <!-- TIER 5: Microbiome (16S rRNA) -->
                 <div class="tier-card bg-slate-900 border border-slate-800 hover:border-amber-500/50 p-6 rounded-2xl flex flex-col relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-amber-500/20 text-amber-300 text-[10px] font-bold px-3 py-1 rounded-bl-xl border-l border-b border-amber-500/30">
                         ❄️ Winter Sale &middot; 2–3 Days
                     </div>
 
                     <div class="text-xs font-bold text-amber-400 tracking-wider mb-1">TIER 5 &middot; AMPLICON</div>
-                    <h4 class="text-xl font-black text-white mb-1">Microbiome (16S rRNA V3–V4 / V1–V9)</h4>
+                    <h4 class="text-xl font-black text-white mb-1">Microbiome (16S rRNA)</h4>
                     <p class="text-xs text-slate-400 mb-4">QIIME2 / DADA2 denoising, SILVA taxonomy, alpha/beta diversity &amp; publication abundance plots.</p>
 
-                    <!-- Clean 1 / 3 / 6 Sample Pricing Table Inside Card -->
                     <div class="space-y-2 mb-4">
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
                             <div>
                                 <span class="text-xs font-bold text-white">1 Sample</span>
-                                <span class="text-[11px] text-slate-400 block">QC + Taxonomic Profile Only</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-amber-300">Services:</strong> QIIME2/DADA2 denoising, chimera removal & SILVA taxonomic profiling</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> DADA2 QC .qza/.html, ASV table, SILVA taxonomy .csv/.xlsx, abundance .svg, Methods & QC Verdict</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$55" data-inr="₹1,499">$55</span>
                                 <span class="font-mono font-black text-amber-400 text-base price-val" data-usd="$49" data-inr="₹1,349">$49</span>
                             </div>
                         </div>
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
                             <div>
                                 <span class="text-xs font-bold text-white">3 Samples</span>
-                                <span class="text-[11px] text-slate-400 block">Small Group Diversity &amp; Taxonomy</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-amber-300">Services:</strong> Denoising, SILVA taxonomy, Alpha diversity & group abundance profiling</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 1-sample files + diversity .qza, Alpha diversity & stacked bar .svg plots, Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$145" data-inr="₹3,949">$145</span>
                                 <span class="font-mono font-black text-amber-400 text-base price-val" data-usd="$135" data-inr="₹3,699">$135</span>
                             </div>
                         </div>
-                        <div class="cohort-row cohort-row-active flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
+                        <div class="cohort-row cohort-row-active flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
                             <div>
                                 <span class="text-xs font-bold text-white">6 Samples <span class="text-[10px] text-emerald-400 ml-1">Best Value</span></span>
-                                <span class="text-[11px] text-slate-400 block">Full 3v3 Study + PERMANOVA + phyloseq</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-amber-300">Services:</strong> Full 3v3 diversity, Bray-Curtis/UniFrac PCoA, PERMANOVA & differential taxa</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 3-sample files + phyloseq .rds/.biom, PERMANOVA & FDR .xlsx, 300-DPI .svg suite, Full Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$249" data-inr="₹6,899">$249</span>
                                 <span class="font-mono font-black text-amber-400 text-base price-val" data-usd="$229" data-inr="₹6,499">$229</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Extra Add-On & Margin Guardrail -->
                     <div class="flex items-center justify-between text-xs bg-slate-950/60 border border-slate-800/80 rounded-lg px-3 py-2 mb-3">
                         <span class="text-slate-400">Extra sample add-on:</span>
                         <span class="font-mono font-bold text-amber-300 price-val" data-usd="+$30 / sample" data-inr="+₹850 / sample">+$30 / sample</span>
@@ -461,32 +459,32 @@
                     <p class="text-xs text-slate-400 mb-4">STAR alignment, FeatureCounts, DESeq2 differential math, Volcano/Heatmap .SVG &amp; GO/KEGG summary.</p>
 
                     <div class="space-y-2 mb-4">
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
                             <div>
                                 <span class="text-xs font-bold text-white">1 Sample</span>
-                                <span class="text-[11px] text-slate-400 block">FastQC + Alignment + Normalized Counts</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-purple-300">Services:</strong> FastQC, adapter trimming, STAR 2-pass alignment & FeatureCounts quant</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> MultiQC .html, sorted .bam, raw count .csv, normalized TPM/FPKM .xlsx, QC .svg, Methods & QC Verdict</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$85" data-inr="₹2,499">$85</span>
                                 <span class="font-mono font-black text-purple-400 text-base price-val" data-usd="$79" data-inr="₹2,349">$79</span>
                             </div>
                         </div>
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
                             <div>
                                 <span class="text-xs font-bold text-white">3 Samples</span>
-                                <span class="text-[11px] text-slate-400 block">Pilot Expression Matrix + PCA + QC</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-purple-300">Services:</strong> Full alignment + multi-sample expression matrix, PCA & correlation QC</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 1-sample files + merged count/TPM .xlsx, PCA & sample-correlation .svg plots, Pilot Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$225" data-inr="₹6,949">$225</span>
                                 <span class="font-mono font-black text-purple-400 text-base price-val" data-usd="$210" data-inr="₹6,699">$210</span>
                             </div>
                         </div>
-                        <div class="cohort-row cohort-row-active flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
+                        <div class="cohort-row cohort-row-active flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
                             <div>
                                 <span class="text-xs font-bold text-white">6 Samples <span class="text-[10px] text-emerald-400 ml-1">Standard 3v3</span></span>
-                                <span class="text-[11px] text-slate-400 block">Full DESeq2 + Pathways + .rds + Interpretation</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-purple-300">Services:</strong> Full DESeq2 differential math (apeglm + BH-FDR) & GO/KEGG pathways</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 3-sample files + DESeq2 .rds, full DEG .xlsx, Volcano, Heatmap & Pathway 300-DPI .svg pack, Full Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$410" data-inr="₹12,899">$410</span>
                                 <span class="font-mono font-black text-purple-400 text-base price-val" data-usd="$390" data-inr="₹12,499">$390</span>
                             </div>
@@ -518,32 +516,32 @@
                     <p class="text-xs text-slate-400 mb-4">FastQC trimming, BWA-MEM alignment, BCFtools/GATK variant calling, annotated VCF &amp; clinical CSV.</p>
 
                     <div class="space-y-2 mb-4">
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
                             <div>
                                 <span class="text-xs font-bold text-white">1 Sample</span>
-                                <span class="text-[11px] text-slate-400 block">Single Exome / Microbial Genome / Panel</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-cyan-300">Services:</strong> FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated Clinical .csv/.xlsx, QC .svg, Methods & QC Summary</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$115" data-inr="₹3,499">$115</span>
                                 <span class="font-mono font-black text-cyan-400 text-base price-val" data-usd="$105" data-inr="₹3,349">$105</span>
                             </div>
                         </div>
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
                             <div>
                                 <span class="text-xs font-bold text-white">3 Samples</span>
-                                <span class="text-[11px] text-slate-400 block">Trio / Small Cohort Comparative Calling</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-cyan-300">Services:</strong> Full Tier 1 pipeline + trio / 3-sample comparative variant matrix</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 1-sample files + merged comparative variant .csv/.xlsx, shared/unique mutation .svg plots, Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$290" data-inr="₹8,749">$290</span>
                                 <span class="font-mono font-black text-cyan-400 text-base price-val" data-usd="$275" data-inr="₹8,499">$275</span>
                             </div>
                         </div>
-                        <div class="cohort-row cohort-row-active flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
+                        <div class="cohort-row cohort-row-active flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
                             <div>
                                 <span class="text-xs font-bold text-white">6 Samples <span class="text-[10px] text-emerald-400 ml-1">Best Value</span></span>
-                                <span class="text-[11px] text-slate-400 block">Full Cohort Joint Calling + Annotated VCF/CSV</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-cyan-300">Services:</strong> Full cohort joint calling, pathogenicity prioritization & mutation spectrum</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-emerald-300">Files:</strong> All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg spectrum/depth pack, Full Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$380" data-inr="₹11,899">$380</span>
                                 <span class="font-mono font-black text-cyan-400 text-base price-val" data-usd="$360" data-inr="₹11,499">$360</span>
                             </div>
@@ -575,32 +573,32 @@
                     <p class="text-xs text-slate-400 mb-4">Seurat QC &amp; doublet filtering, Harmony integration, cell-type annotation, UMAP/DotPlot .SVG &amp; .rds.</p>
 
                     <div class="space-y-2 mb-4">
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="1">
                             <div>
                                 <span class="text-xs font-bold text-white">1 Sample</span>
-                                <span class="text-[11px] text-slate-400 block">Up to 10,000 Cells &middot; Clustering + Markers</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-emerald-300">Services:</strong> Cell QC, doublet filtering, normalization, PCA, Seurat clustering & markers</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-cyan-300">Files:</strong> Filtered .h5, Seurat .rds, cluster marker .xlsx, UMAP & QC Violin 300-DPI .svg plots, Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$240" data-inr="₹7,999">$240</span>
                                 <span class="font-mono font-black text-emerald-400 text-base price-val" data-usd="$225" data-inr="₹7,849">$225</span>
                             </div>
                         </div>
-                        <div class="cohort-row flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
+                        <div class="cohort-row flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="3">
                             <div>
                                 <span class="text-xs font-bold text-white">3 Samples</span>
-                                <span class="text-[11px] text-slate-400 block">Integrated Multi-Sample Atlas + DEGs</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-emerald-300">Services:</strong> Multi-sample Harmony integration, cell-type annotation & cluster DEGs</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-cyan-300">Files:</strong> Integrated Seurat .rds, annotated metadata .csv, marker & DEG .xlsx, UMAP/DotPlot .svg pack, Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$450" data-inr="₹14,749">$450</span>
                                 <span class="font-mono font-black text-emerald-400 text-base price-val" data-usd="$425" data-inr="₹14,499">$425</span>
                             </div>
                         </div>
-                        <div class="cohort-row cohort-row-active flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
+                        <div class="cohort-row cohort-row-active flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800" data-cohort-row="6">
                             <div>
                                 <span class="text-xs font-bold text-white">6 Samples <span class="text-[10px] text-emerald-400 ml-1">Full Study</span></span>
-                                <span class="text-[11px] text-slate-400 block">Case vs. Control Integration + Trajectory/Pathways</span>
+                                <span class="text-[11px] text-slate-300 block"><strong class="text-emerald-300">Services:</strong> Full case-vs-control integration, cell-proportion shifts & pathway/trajectory</span><span class="text-[10.5px] text-slate-400 block mt-0.5"><strong class="text-cyan-300">Files:</strong> Full Seurat .rds, proportion & DEG .xlsx, multi-panel 300-DPI .svg figure suite, Full Interpretation & Methods</span>
                             </div>
-                            <div class="text-right">
+                            <div class="text-right shrink-0">
                                 <span class="text-[11px] text-slate-500 line-through mr-1.5 price-val" data-usd="$770" data-inr="₹24,399">$770</span>
                                 <span class="font-mono font-black text-emerald-400 text-base price-val" data-usd="$740" data-inr="₹23,999">$740</span>
                             </div>
@@ -1296,7 +1294,7 @@
 
     <!-- SCRIPTS: Winter Hero Snowfall + Dual Currency + Cohort Toggle + Modals -->
     <script>
-      /* 1. Lightweight Winter Snowfall Effect (Strictly Confined to #heroSection) */
+      /* 1. Defined Frozen Crystal Snowfall Effect with Colored Accent Crystals (Hero-Only) */
       (function initHeroSnow() {
         const canvas = document.getElementById('heroSnowCanvas');
         const hero = document.getElementById('heroSection');
@@ -1304,38 +1302,136 @@
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const ctx = canvas.getContext('2d');
-        let width = 0, height = 0, flakes = [];
+        let width = 0, height = 0, dpr = 1, flakes = [];
+
+        // Palette: crisp frozen white & glacier ice-blue + colored emerald, cyan, violet & frost-rose accents
+        const PALETTE = [
+          { rgb: '240, 249, 255', glow: '186, 230, 253', weight: 0.36 }, // Pure Frost White
+          { rgb: '186, 230, 253', glow: '56, 189, 248',  weight: 0.20 }, // Glacier Ice Blue
+          { rgb: '56, 189, 248',  glow: '34, 211, 238',  weight: 0.14 }, // Bright Cyan Crystal
+          { rgb: '52, 211, 153',  glow: '16, 185, 129',  weight: 0.12 }, // Bio-Emerald Frost
+          { rgb: '192, 132, 252', glow: '168, 85, 247',  weight: 0.10 }, // Winter Amethyst
+          { rgb: '244, 114, 182', glow: '236, 72, 153',  weight: 0.08 }  // Soft Frost Rose
+        ];
+
+        function pickColor() {
+          let r = Math.random();
+          for (let i = 0; i < PALETTE.length; i++) {
+            r -= PALETTE[i].weight;
+            if (r <= 0) return PALETTE[i];
+          }
+          return PALETTE[0];
+        }
+
+        function drawFrozenCrystal(f) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+
+          const R = f.size;
+          ctx.strokeStyle = `rgba(${f.color.rgb}, ${f.alpha})`;
+          ctx.fillStyle = `rgba(${f.color.rgb}, ${f.alpha * 0.9})`;
+          ctx.lineWidth = Math.max(1.0, R * 0.115);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.shadowColor = `rgba(${f.color.glow}, ${f.alpha * 0.75})`;
+          ctx.shadowBlur = R * 0.65;
+
+          // 6-fold rotational crystalline symmetry
+          for (let k = 0; k < 6; k++) {
+            ctx.rotate(Math.PI / 3);
+
+            // Main crystal spine
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -R);
+            ctx.stroke();
+
+            // Upper & lower V-shaped frost barbs (dendritic arms)
+            const b1 = R * 0.45, len1 = R * 0.30;
+            const b2 = R * 0.72, len2 = R * 0.24;
+            ctx.beginPath();
+            ctx.moveTo(-len1 * 0.75, -(b1 + len1 * 0.55));
+            ctx.lineTo(0, -b1);
+            ctx.lineTo(len1 * 0.75, -(b1 + len1 * 0.55));
+
+            ctx.moveTo(-len2 * 0.75, -(b2 + len2 * 0.55));
+            ctx.lineTo(0, -b2);
+            ctx.lineTo(len2 * 0.75, -(b2 + len2 * 0.55));
+            ctx.stroke();
+
+            // Optional diamond crystal facet on hero-scale flakes
+            if (f.variant === 1 && R >= 10) {
+              const tip = R * 0.92;
+              ctx.beginPath();
+              ctx.arc(0, -tip, Math.max(1.0, R * 0.08), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Crystalline hexagonal core ring on larger flakes
+          if (R >= 9) {
+            ctx.beginPath();
+            const hexR = R * 0.24;
+            for (let j = 0; j < 6; j++) {
+              const a = (j * Math.PI) / 3;
+              const hx = Math.cos(a) * hexR;
+              const hy = Math.sin(a) * hexR;
+              if (j === 0) ctx.moveTo(hx, hy);
+              else ctx.lineTo(hx, hy);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        function spawnFlake(randomY) {
+          const isLarge = Math.random() < 0.38;
+          const size = isLarge ? (Math.random() * 7 + 11.5) : (Math.random() * 4.5 + 6.5);
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -size * 2,
+            size: size,
+            vy: (size / 16) * 0.58 + 0.32,
+            vx: (Math.random() - 0.5) * 0.28,
+            phase: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.012 + 0.007,
+            angle: Math.random() * Math.PI * 2,
+            vAngle: (Math.random() - 0.5) * 0.012,
+            alpha: isLarge ? (Math.random() * 0.28 + 0.34) : (Math.random() * 0.24 + 0.22),
+            color: pickColor(),
+            variant: Math.random() < 0.5 ? 1 : 0
+          };
+        }
 
         function resize() {
-          width = canvas.width = hero.offsetWidth;
-          height = canvas.height = hero.offsetHeight;
-          const count = Math.min(48, Math.max(26, Math.floor(width / 32)));
-          flakes = Array.from({ length: count }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2.1 + 0.9,
-            vy: Math.random() * 0.65 + 0.35,
-            vx: (Math.random() - 0.5) * 0.35,
-            phase: Math.random() * Math.PI * 2,
-            alpha: Math.random() * 0.42 + 0.16,
-            tint: Math.random() < 0.32 ? '110, 231, 183' : '226, 232, 240'
-          }));
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = hero.offsetWidth;
+          height = hero.offsetHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(44, Math.max(24, Math.floor(width / 34)));
+          flakes = Array.from({ length: count }, () => spawnFlake(true));
         }
 
         function tick() {
           ctx.clearRect(0, 0, width, height);
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
-            f.phase += 0.012;
+            f.phase += f.swaySpeed;
+            f.angle += f.vAngle;
             f.y += f.vy;
-            f.x += f.vx + Math.sin(f.phase) * 0.3;
-            if (f.y > height + 6) { f.y = -6; f.x = Math.random() * width; }
-            if (f.x > width + 6) f.x = -6;
-            if (f.x < -6) f.x = width + 6;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${f.tint}, ${f.alpha})`;
-            ctx.fill();
+            f.x += f.vx + Math.sin(f.phase) * 0.45;
+            if (f.y > height + f.size * 2) {
+              flakes[i] = spawnFlake(false);
+              continue;
+            }
+            if (f.x > width + f.size * 2) f.x = -f.size * 2;
+            if (f.x < -f.size * 2) f.x = width + f.size * 2;
+            drawFrozenCrystal(f);
           }
           requestAnimationFrame(tick);
         }

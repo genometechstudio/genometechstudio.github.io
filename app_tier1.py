@@ -129,6 +129,7 @@ m1_price = "₹1,999" if is_inr else "$55"
 m2_price = "₹4,499" if is_inr else "$145"
 m3_price = "₹3,499" if is_inr else "$115"
 m4_price = "₹2,499" if is_inr else "$85"
+mod_extra_rate = "+₹450 / extra sample / module" if is_inr else "+$15 / extra sample / module"
 
 # --- PRE-LOADED DEMO CLINICAL VARIANT DATA ---
 @st.cache_data
@@ -222,7 +223,7 @@ with c1:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#67e8f9; text-transform:uppercase;">1 Sample &bull; Pilot</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p1_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p1_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">Single Exome, Microbial Genome, or Targeted Panel + Interpretation</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#67e8f9;">Services:</b> FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated Clinical .csv/.xlsx, QC .svg, Methods & QC Summary</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=1&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 1-Sample Pilot ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -232,7 +233,7 @@ with c3:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#67e8f9; text-transform:uppercase;">3 Samples &bull; Trio / Cohort</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p3_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p3_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">Trio or Small Cohort Comparative Variant Calling + Annotated VCF/CSV</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#67e8f9;">Services:</b> Full Tier 1 pipeline + trio / 3-sample comparative variant matrix<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 1-sample files + merged comparative variant .csv/.xlsx, shared/unique mutation .svg plots, Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=3&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 3-Sample Cohort ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -242,7 +243,7 @@ with c6:
         f'<div class="cohort-box-best">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#34d399; text-transform:uppercase;">6 Samples &bull; Best Value Cohort</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p6_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p6_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#cbd5e1;">Full Joint Calling + Clinical CSV + 300-DPI .SVG + Methods &amp; Interpretation</div>'
+        f'<div style="font-size:0.78rem; color:#cbd5e1;"><b style="color:#67e8f9;">Services:</b> Full cohort joint calling, pathogenicity prioritization & mutation spectrum<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg spectrum/depth pack, Full Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta" style="background:#22d3ee; color:#020617 !important;">Start 6-Sample Study ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -264,16 +265,25 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# --- OPTION B: À LA CARTE MODULE SAMPLE CAP STRIP ---
+st.markdown(
+    f'<div class="t1-card" style="padding:0.85rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:rgba(2,6,23,0.72);">'
+    f'<div style="font-size:0.82rem; color:#e2e8f0;"><b style="color:#67e8f9;">🧩 Need Only 1 or 2 Individual Modules? (Option B À La Carte)</b> &nbsp;&bull;&nbsp; Base module prices below cover <b>Up to 6 samples</b> &nbsp;&bull;&nbsp; Extra samples: <b style="color:#34d399;">{mod_extra_rate}</b></div>'
+    f'<a href="{CHECKOUT_BASE}&mode=modules&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="nav-btn-back" style="padding:6px 14px; font-size:0.78rem;">Pick Individual Modules ➔</a>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
 # --- TOP-LEVEL DEMO COHORT KPI METRICS ---
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Clean Bases (Q30+)</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">96.8%</div><div style="font-size:0.76rem; color:#67e8f9;">Module 1 • FastQC &amp; Trimming ({m1_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Clean Bases (Q30+)</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">96.8%</div><div style="font-size:0.76rem; color:#67e8f9;">Module 1 • FastQC &amp; Trimming ({m1_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k2:
-    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">GRCh38 Mapped Reads</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">99.4%</div><div style="font-size:0.76rem; color:#67e8f9;">Module 2 • BWA-MEM Alignment ({m2_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">GRCh38 Mapped Reads</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">99.4%</div><div style="font-size:0.76rem; color:#67e8f9;">Module 2 • BWA-MEM Alignment ({m2_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k3:
-    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Mean Target Depth</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">168x</div><div style="font-size:0.76rem; color:#67e8f9;">Module 3 • BCFtools Calling ({m3_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Mean Target Depth</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">168x</div><div style="font-size:0.76rem; color:#67e8f9;">Module 3 • BCFtools Calling ({m3_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k4:
-    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Actionable Variants</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">14</div><div style="font-size:0.76rem; color:#67e8f9;">Module 4 • Clinical CSV ({m4_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Actionable Variants</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">14</div><div style="font-size:0.76rem; color:#67e8f9;">Module 4 • Clinical CSV ({m4_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 
 st.write("")
 
@@ -320,7 +330,7 @@ with tab2:
     with c_left:
         st.markdown(
             f'<div class="t1-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🧼 Module 1: FastQC &amp; Adapter Trimming ({m1_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🧼 Module 1: FastQC &amp; Adapter Trimming ({m1_price} • ≤6s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Raw Input Reads:</b> 48,200,000 paired reads<br>'
             f'• <b>Post-Trim Clean Reads:</b> 47,650,000 (98.8% retained)<br>'
@@ -343,7 +353,7 @@ with tab3:
     with a_left:
         st.markdown(
             f'<div class="t1-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🎯 Module 2: BWA-MEM Reference Alignment ({m2_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🎯 Module 2: BWA-MEM Reference Alignment ({m2_price} • ≤6s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Reference Build:</b> Human GRCh38.p14<br>'
             f'• <b>Properly Paired Reads:</b> 98.9%<br>'
@@ -362,7 +372,7 @@ with tab4:
     with v_left:
         st.markdown(
             f'<div class="t1-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🧬 Module 3: BCFtools / GATK Variant Calling ({m3_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:6px;">🧬 Module 3: BCFtools / GATK Variant Calling ({m3_price} • ≤6s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Ti/Tv Ratio:</b> 2.84 (Expected Exome Benchmark: ~2.8)<br>'
             f'• <b>Quality Cutoffs:</b> QUAL &ge; 30, Read Depth DP &ge; 20, VAF &ge; 5%<br>'

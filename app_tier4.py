@@ -128,6 +128,7 @@ m1_price = "₹5,499" if is_inr else "$165"
 m2_price = "₹4,999" if is_inr else "$150"
 m3_price = "₹3,999" if is_inr else "$125"
 m4_price = "₹2,999" if is_inr else "$95"
+mod_extra_rate = "+₹1,200 / extra sample / module" if is_inr else "+$35 / extra sample / module"
 
 @st.cache_data
 def get_tier4_demo_data():
@@ -220,7 +221,7 @@ with c1:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#6ee7b7; text-transform:uppercase;">1 Sample &bull; Single Atlas</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p1_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p1_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">Up to 10,000 Cells &bull; QC, Doublet Removal, Seurat Clustering + Markers</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#6ee7b7;">Services:</b> Cell QC, doublet filtering, normalization, PCA, Seurat clustering & markers<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> Filtered .h5, Seurat .rds, cluster marker .xlsx, UMAP & QC Violin 300-DPI .svg plots, Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=1&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 1-Sample Atlas ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -230,7 +231,7 @@ with c3:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#6ee7b7; text-transform:uppercase;">3 Samples &bull; Integrated</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p3_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p3_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">Harmony Multi-Sample Integration + Cell-Type Annotation + DEGs</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#6ee7b7;">Services:</b> Multi-sample Harmony integration, cell-type annotation & cluster DEGs<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> Integrated Seurat .rds, annotated metadata .csv, marker & DEG .xlsx, UMAP/DotPlot .svg pack, Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=3&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 3-Sample Atlas ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -240,7 +241,7 @@ with c6:
         f'<div class="cohort-box-best">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#34d399; text-transform:uppercase;">6 Samples &bull; Full Study</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p6_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p6_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#cbd5e1;">Case vs. Control Integration + Trajectory/Pathways + Seurat .rds + .SVG Pack</div>'
+        f'<div style="font-size:0.78rem; color:#cbd5e1;"><b style="color:#6ee7b7;">Services:</b> Full case-vs-control integration, cell-proportion shifts & pathway/trajectory<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> Full Seurat .rds, proportion & DEG .xlsx, multi-panel 300-DPI .svg figure suite, Full Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta" style="background:#10b981; color:#020617 !important;">Start 6-Sample Study ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -262,16 +263,25 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# --- OPTION B: À LA CARTE MODULE SAMPLE CAP STRIP ---
+st.markdown(
+    f'<div class="t4-card" style="padding:0.85rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:rgba(2,6,23,0.72);">'
+    f'<div style="font-size:0.82rem; color:#e2e8f0;"><b style="color:#6ee7b7;">🧩 Need Only 1 or 2 Individual Modules? (Option B À La Carte)</b> &nbsp;&bull;&nbsp; Base module prices below cover <b>Up to 3 samples (≤30k cells)</b> &nbsp;&bull;&nbsp; Extra samples: <b style="color:#34d399;">{mod_extra_rate}</b></div>'
+    f'<a href="{CHECKOUT_BASE}&mode=modules&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="nav-btn-back" style="padding:6px 14px; font-size:0.78rem;">Pick Individual Modules ➔</a>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
 # --- KPI STRIP ---
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Processed Cells</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">8,450</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 1 • Matrix QC ({m1_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Processed Cells</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">8,450</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 1 • Matrix QC ({m1_price} • ≤3s)</div></div>', unsafe_allow_html=True)
 with k2:
-    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Seurat Clusters</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">6 Groups</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 2 • Seurat v5 ({m2_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Seurat Clusters</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">6 Groups</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 2 • Seurat v5 ({m2_price} • ≤3s)</div></div>', unsafe_allow_html=True)
 with k3:
-    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Cell Type Maps</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">Annotated</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 3 • Markers ({m3_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Cell Type Maps</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">Annotated</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 3 • Markers ({m3_price} • ≤3s)</div></div>', unsafe_allow_html=True)
 with k4:
-    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">UMAP Projections</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">2D Space</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 4 • .SVG Pack ({m4_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t4-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">UMAP Projections</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">2D Space</div><div style="font-size:0.76rem; color:#6ee7b7;">Module 4 • .SVG Pack ({m4_price} • ≤3s)</div></div>', unsafe_allow_html=True)
 
 st.write("")
 
@@ -308,7 +318,7 @@ with tab2:
     with c_left:
         st.markdown(
             f'<div class="t4-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🧼 Module 1: Matrix QC &amp; Doublet Filtering ({m1_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🧼 Module 1: Matrix QC &amp; Doublet Filtering ({m1_price} • ≤3s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Raw Droplets Detected:</b> 9,820 cells<br>'
             f'• <b>Passing QC Singlets:</b> 8,450 high-quality cells retained<br>'
@@ -327,7 +337,7 @@ with tab3:
     with u_left:
         st.markdown(
             f'<div class="t4-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🧬 Module 2: Seurat v5 / Harmony Integration ({m2_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🧬 Module 2: Seurat v5 / Harmony Integration ({m2_price} • ≤3s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Dimensionality Reduction:</b> Top 30 Harmony-corrected PCs<br>'
             f'• <b>Clustering:</b> SNN + Leiden/Louvain (resolution 0.6 &rarr; 6 major lineages)<br>'
@@ -345,7 +355,7 @@ with tab4:
     with m_left:
         st.markdown(
             f'<div class="t4-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🗺️ Module 4: UMAP, DotPlot &amp; Violin .SVG Pack ({m4_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🗺️ Module 4: UMAP, DotPlot &amp; Violin .SVG Pack ({m4_price} • ≤3s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Embedding:</b> 2D UMAP colored by cell type, condition &amp; sample batch<br>'
             f'• <b>Publication Quality:</b> Colorblind-safe palettes &amp; unbranded 300-DPI <code>.svg</code> / <code>.pdf</code><br>'

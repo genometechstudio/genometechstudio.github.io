@@ -127,6 +127,7 @@ m1_price = "₹4,499" if is_inr else "$150"
 m2_price = "₹2,699" if is_inr else "$85"
 m3_price = "₹4,199" if is_inr else "$135"
 m4_price = "₹2,699" if is_inr else "$80"
+mod_extra_rate = "+₹450 / extra sample / module" if is_inr else "+$15 / extra sample / module"
 
 @st.cache_data
 def get_tier2_demo_data():
@@ -220,7 +221,7 @@ with c1:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#d8b4fe; text-transform:uppercase;">1 Sample &bull; Pilot QC</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p1_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p1_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">FastQC + STAR Alignment + Normalized Gene Count Matrix (TPM/FPKM)</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#d8b4fe;">Services:</b> FastQC, adapter trimming, STAR 2-pass alignment & FeatureCounts quant<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> MultiQC .html, sorted .bam, raw count .csv, normalized TPM/FPKM .xlsx, QC .svg, Methods & QC Verdict</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=1&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 1-Sample Pilot ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -230,7 +231,7 @@ with c3:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#d8b4fe; text-transform:uppercase;">3 Samples &bull; Pilot Group</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p3_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p3_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;">Pilot Expression Matrix + Sample Correlation Heatmap + PCA + QC Report</div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#d8b4fe;">Services:</b> Full alignment + multi-sample expression matrix, PCA & correlation QC<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 1-sample files + merged count/TPM .xlsx, PCA & sample-correlation .svg plots, Pilot Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=3&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 3-Sample Pilot ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -240,7 +241,7 @@ with c6:
         f'<div class="cohort-box-best">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#34d399; text-transform:uppercase;">6 Samples &bull; Standard 3v3 Study</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p6_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p6_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#cbd5e1;">Full DESeq2 + GO/KEGG Pathways + .rds Object + 300-DPI .SVG + Interpretation</div>'
+        f'<div style="font-size:0.78rem; color:#cbd5e1;"><b style="color:#d8b4fe;">Services:</b> Full DESeq2 differential math (apeglm + BH-FDR) & GO/KEGG pathways<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 3-sample files + DESeq2 .rds, full DEG .xlsx, Volcano, Heatmap & Pathway 300-DPI .svg pack, Full Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta" style="background:#a855f7; color:#ffffff !important;">Start 6-Sample Study ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -262,16 +263,25 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# --- OPTION B: À LA CARTE MODULE SAMPLE CAP STRIP ---
+st.markdown(
+    f'<div class="t2-card" style="padding:0.85rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:rgba(2,6,23,0.72);">'
+    f'<div style="font-size:0.82rem; color:#e2e8f0;"><b style="color:#d8b4fe;">🧩 Need Only 1 or 2 Individual Modules? (Option B À La Carte)</b> &nbsp;&bull;&nbsp; Base module prices below cover <b>Up to 6 samples</b> &nbsp;&bull;&nbsp; Extra samples: <b style="color:#34d399;">{mod_extra_rate}</b></div>'
+    f'<a href="{CHECKOUT_BASE}&mode=modules&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="nav-btn-back" style="padding:6px 14px; font-size:0.78rem;">Pick Individual Modules ➔</a>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
 # --- KPI STRIP ---
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Uniquely Mapped</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">94.6%</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 1 • STAR Alignment ({m1_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Uniquely Mapped</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">94.6%</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 1 • STAR Alignment ({m1_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k2:
-    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Quantified Genes</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">19,840</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 2 • FeatureCounts ({m2_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Quantified Genes</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">19,840</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 2 • FeatureCounts ({m2_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k3:
-    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Significant DEGs</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">1,428</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 3 • DESeq2 Math ({m3_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Significant DEGs</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">1,428</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 3 • DESeq2 Math ({m3_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k4:
-    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Top Biomarkers</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">11 Genes</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 4 • Volcano &amp; .SVG ({m4_price})</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t2-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Top Biomarkers</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">11 Genes</div><div style="font-size:0.76rem; color:#d8b4fe;">Module 4 • Volcano &amp; .SVG ({m4_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 
 st.write("")
 
@@ -322,7 +332,7 @@ with tab3:
     with s_left:
         st.markdown(
             f'<div class="t2-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#d8b4fe; margin-bottom:6px;">🎯 Module 1: STAR 2-Pass Splice Alignment ({m1_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#d8b4fe; margin-bottom:6px;">🎯 Module 1: STAR 2-Pass Splice Alignment ({m1_price} • ≤6s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Mean Uniquely Mapped Reads:</b> 94.6% across 6 replicates<br>'
             f'• <b>Canonical Splice Junctions:</b> 98.2% GENCODE v44<br>'
@@ -345,7 +355,7 @@ with tab4:
     with q_left:
         st.markdown(
             f'<div class="t2-card">'
-            f'<div style="font-size:1.1rem; font-weight:800; color:#d8b4fe; margin-bottom:6px;">🧮 Module 2: FeatureCounts Quantification ({m2_price})</div>'
+            f'<div style="font-size:1.1rem; font-weight:800; color:#d8b4fe; margin-bottom:6px;">🧮 Module 2: FeatureCounts Quantification ({m2_price} • ≤6s)</div>'
             f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.6;">'
             f'• <b>Exonic Assignment Rate:</b> 88.4% of aligned fragments<br>'
             f'• <b>Library Protocol:</b> Reverse-stranded paired-end<br>'
