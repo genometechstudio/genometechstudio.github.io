@@ -30,21 +30,11 @@
         }
         .engine-3d-shell {
             background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
-            box-shadow:
-                0 35px 80px -15px rgba(0, 0, 0, 0.95),
-                0 0 60px -15px rgba(16, 185, 129, 0.22),
-                0 0 40px -15px rgba(34, 211, 238, 0.18),
-                inset 0 1px 1px rgba(255, 255, 255, 0.12);
-            transform: perspective(1200px) translateZ(0);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.85), 0 0 32px -12px rgba(16, 185, 129, 0.22);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .engine-3d-shell:hover {
-            transform: perspective(1200px) translateY(-4px);
-            box-shadow:
-                0 45px 95px -15px rgba(0, 0, 0, 0.98),
-                0 0 80px -10px rgba(16, 185, 129, 0.28),
-                0 0 55px -10px rgba(34, 211, 238, 0.22),
-                inset 0 1px 1px rgba(255, 255, 255, 0.18);
+            box-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.92), 0 0 42px -10px rgba(16, 185, 129, 0.28);
         }
         .engine-subcard {
             box-shadow:
@@ -75,34 +65,33 @@
 </head>
 <body class="bg-slate-950 text-slate-300 font-sans antialiased overflow-x-hidden">
 
-    <!-- Fixed Header Shell: Slim Winter Launch Ribbon + Main Nav -->
-    <header class="fixed top-0 left-0 right-0 z-50">
-        <!-- Winter Launch Sale Banner (Syncs automatically with USD / INR) -->
-        <div class="winter-ribbon-shimmer border-b border-emerald-500/30 text-center px-4 py-1.5 text-[11px] sm:text-xs font-medium text-slate-200">
-            <div class="container mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-                <span class="text-cyan-300 font-bold tracking-wide">❄️ WINTER LAUNCH OFFER (DEC 25 – JAN 15):</span>
+    <!-- Sticky Header Shell (Normal Flow: Never Covers Hero Content on Mobile or Desktop) -->
+    <header class="sticky top-0 z-50 w-full">
+        <!-- Winter Launch Sale Banner (Compact on Mobile, Full on Desktop) -->
+        <div class="winter-ribbon-shimmer border-b border-emerald-500/30 text-center px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium text-slate-200 leading-snug">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+                <span class="text-cyan-300 font-bold tracking-wide">❄️ WINTER SALE <span class="hidden sm:inline">(DEC 25 – JAN 15)</span>:</span>
                 <span>
-                    1-Sample Pilots from
+                    Pilots from
                     <strong class="text-emerald-300 price-val" data-usd="$49" data-inr="₹1,349">$49</strong>
-                    &middot; OmicsExpress from
+                    &middot; Express from
                     <strong class="text-purple-300 price-val" data-usd="$25" data-inr="₹499">$25</strong>
-                    &middot;
-                    <span class="text-slate-300">2–3 Working Day Delivery</span>
+                    <span class="hidden md:inline text-slate-300">&middot; 2–3 Working Day Delivery</span>
                 </span>
-                <a href="#genostack" class="text-emerald-400 hover:text-emerald-300 font-bold underline underline-offset-2 ml-1">View Pricing &rarr;</a>
+                <a href="#genostack" class="text-emerald-400 hover:text-emerald-300 font-bold underline underline-offset-2 ml-0.5">Pricing &rarr;</a>
             </div>
         </div>
 
-        <!-- Top Navigation Bar (Spacious, Non-Congested Layout) -->
-        <nav class="bg-slate-950/90 backdrop-blur-lg border-b border-slate-800">
-            <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3.5 flex items-center justify-between gap-6">
-                <!-- Clickable Logo (Wordmark grouped cleanly so flex gap never splits GenomeTech & Studio) -->
-                <a href="https://genometechstudio.github.io" class="shrink-0 whitespace-nowrap text-xl sm:text-2xl font-black tracking-tight text-emerald-400 inline-flex items-center gap-2.5 hover:opacity-85 transition cursor-pointer" style="text-decoration: none;">
-                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+        <!-- Top Navigation Bar (Mobile-Safe Padding & Sizing) -->
+        <nav class="bg-slate-950/95 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-5 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-6">
+                <!-- Clickable Logo -->
+                <a href="https://genometechstudio.github.io" class="shrink-0 whitespace-nowrap text-lg sm:text-2xl font-black tracking-tight text-emerald-400 inline-flex items-center gap-2 hover:opacity-85 transition cursor-pointer" style="text-decoration: none;">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                     <span>GenomeTech<span class="text-white">Studio</span></span>
                 </a>
 
-                <!-- Center Navigation Links (Generous Breathing Room) -->
+                <!-- Center Navigation Links (Desktop) -->
                 <div class="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-semibold tracking-wide text-slate-300 whitespace-nowrap">
                     <a href="#portfolio" class="hover:text-emerald-400 transition" style="text-decoration: none;">Demos</a>
                     <a href="#genostack" class="hover:text-cyan-400 transition" style="text-decoration: none;">GenoStack</a>
@@ -116,50 +105,59 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="shrink-0 flex items-center gap-2.5 sm:gap-3 whitespace-nowrap">
+                <div class="shrink-0 flex items-center gap-2 sm:gap-3 whitespace-nowrap">
                     <a href="builder.html" class="currency-nav-link hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-3.5 py-2 rounded-full transition shadow-md" style="text-decoration: none;">
                         Quote Builder
                     </a>
-                    <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-200 hover:text-white inline-flex items-center gap-1.5 border border-slate-700 px-3.5 py-2 rounded-full hover:bg-slate-800 transition" style="text-decoration: none;">
-                        <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <a href="https://genometech-client-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white inline-flex items-center gap-1.5 border border-slate-700 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full hover:bg-slate-800 transition" style="text-decoration: none;">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                             <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
                         </svg>
                         Client Login
                     </a>
                 </div>
             </div>
+
+            <!-- Mobile Horizontal Quick-Jump Bar (<lg only) -->
+            <div class="flex lg:hidden items-center gap-3.5 px-3.5 py-2 border-t border-slate-800/80 overflow-x-auto text-[11px] font-semibold text-slate-300 whitespace-nowrap">
+                <a href="#genostack" class="text-cyan-300 shrink-0" style="text-decoration: none;">GenoStack</a>
+                <a href="#free-tools" class="text-emerald-300 shrink-0" style="text-decoration: none;">Free Tools</a>
+                <a href="#omicsexpress" class="text-purple-300 shrink-0" style="text-decoration: none;">OmicsExpress</a>
+                <a href="#crispr-engine" class="text-emerald-400 shrink-0" style="text-decoration: none;">CRISPR &amp; PCR</a>
+                <a href="#portfolio" class="shrink-0" style="text-decoration: none;">Demos</a>
+                <a href="builder.html" class="currency-nav-link text-amber-300 shrink-0" style="text-decoration: none;">Quote Builder</a>
+            </div>
         </nav>
     </header>
 
     <!-- Hero Section (Dedicated Winter Snowfall Canvas Confined Strictly to Hero) -->
-    <section id="heroSection" class="relative min-h-screen flex items-center justify-center bg-grid pt-32 pb-20 overflow-hidden">
+    <section id="heroSection" class="relative min-h-[calc(100vh-112px)] flex items-center justify-center bg-grid pt-10 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
 
         <!-- Lightweight Winter Snowfall Canvas (Hero-Only, pointer-events-none) -->
         <canvas id="heroSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
 
-        <!-- Animated Background Glows -->
-        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-emerald-500/20 rounded-full mix-blend-screen filter blur-[110px] opacity-55 animate-float pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/3 w-[560px] h-[560px] bg-cyan-500/15 rounded-full mix-blend-screen filter blur-[120px] opacity-50 animate-float pointer-events-none" style="animation-delay: 2s;"></div>
+        <!-- Lightweight GPU-Friendly Radial Glows (Zero Blur Raster Overhead) -->
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 28% 36%, rgba(16,185,129,0.16) 0%, transparent 45%), radial-gradient(circle at 72% 68%, rgba(34,211,238,0.13) 0%, transparent 48%);"></div>
 
         <!-- Ambient Background Bio-Icons (Subtle) -->
         <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-            <svg class="absolute top-28 left-12 w-24 h-24 text-emerald-500/10 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-duration: 8s;">
+            <svg class="absolute top-28 left-12 w-24 h-24 text-emerald-500/10" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-duration: 8s;">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
             </svg>
-            <svg class="absolute top-40 right-16 w-28 h-28 text-purple-500/10 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 3s; animation-duration: 10s;">
+            <svg class="absolute top-40 right-16 w-28 h-28 text-purple-500/10" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 3s; animation-duration: 10s;">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l-2-1v-2.5" />
             </svg>
-            <svg class="absolute bottom-24 left-20 w-24 h-24 text-cyan-500/10 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 1.5s; animation-duration: 9s;">
+            <svg class="absolute bottom-24 left-20 w-24 h-24 text-cyan-500/10" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 1.5s; animation-duration: 9s;">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <svg class="absolute bottom-20 right-24 w-24 h-24 text-emerald-400/10 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 4s; animation-duration: 11s;">
+            <svg class="absolute bottom-20 right-24 w-24 h-24 text-emerald-400/10" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-delay: 4s; animation-duration: 11s;">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
             </svg>
         </div>
 
         <!-- Main Hero Content -->
-        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
-            <div class="inline-flex items-center gap-2 border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 font-semibold px-4 py-1.5 rounded-full text-xs tracking-widest uppercase mb-7 shadow-[0_0_18px_rgba(16,185,129,0.2)]">
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
+            <div class="inline-flex items-center gap-2 border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 font-semibold px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wider sm:tracking-widest uppercase mb-5 sm:mb-7 shadow-[0_0_18px_rgba(16,185,129,0.2)]">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 Winter Launch Live &middot; Systems Online
             </div>
@@ -202,7 +200,7 @@
     </section>
 
     <!-- Live Pipeline Demonstrations (Portfolio) -->
-    <section id="portfolio" class="py-24 relative bg-slate-950">
+    <section id="portfolio" class="scroll-mt-32 sm:scroll-mt-28 py-20 sm:py-24 relative bg-slate-950">
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <div class="text-center mb-14">
                 <div class="inline-flex items-center gap-2 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-bold px-3.5 py-1 rounded-full text-xs tracking-widest uppercase mb-3">
@@ -294,7 +292,7 @@
     </div>
 
     <!-- The Modular Matrix (GenoStack Services — Reworked 1 / 3 / 6 Sample Pricing) -->
-    <section id="genostack" class="py-24 relative bg-slate-950 border-b border-slate-800/50">
+    <section id="genostack" class="scroll-mt-32 sm:scroll-mt-28 py-20 sm:py-24 relative bg-slate-950 border-b border-slate-800/50">
         <div class="container mx-auto px-6 max-w-7xl">
 
             <!-- Header -->
@@ -309,25 +307,25 @@
             <!-- Control Bar: Currency Switcher + Interactive Cohort Focus Selector -->
             <div class="flex flex-col items-center justify-center mb-8 gap-4">
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <!-- Currency Switcher -->
-                    <div class="inline-flex items-center bg-slate-900/90 border border-cyan-500/30 rounded-full p-1 shadow-[0_0_20px_rgba(34,211,238,0.12)]">
-                        <button type="button" id="btn-usd" onclick="setGenomeCurrency('USD')" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.4)] cursor-pointer">
+                    <!-- Currency Switcher (Fits 320px+ Phones Cleanly) -->
+                    <div class="inline-flex max-w-full items-center bg-slate-900/90 border border-cyan-500/30 rounded-full p-1 shadow-[0_0_20px_rgba(34,211,238,0.12)]">
+                        <button type="button" id="btn-usd" onclick="setGenomeCurrency('USD')" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold transition flex items-center gap-1 bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.4)] cursor-pointer">
                             🌐 Global ($ USD)
                         </button>
-                        <button type="button" id="btn-inr" onclick="setGenomeCurrency('INR')" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white cursor-pointer">
-                            🇮🇳 India (₹ INR &middot; UPI / NEFT)
+                        <button type="button" id="btn-inr" onclick="setGenomeCurrency('INR')" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-bold transition flex items-center gap-1 text-slate-400 hover:text-white cursor-pointer">
+                            🇮🇳 India (₹ INR<span class="hidden sm:inline"> &middot; UPI / NEFT</span>)
                         </button>
                     </div>
 
                     <!-- Cohort Highlight Toggle (1 / 3 / 6 Samples) -->
-                    <div class="inline-flex items-center bg-slate-900/90 border border-slate-700 rounded-full p-1">
-                        <button type="button" data-cohort="1" onclick="setCohortView('1')" class="cohort-tab px-3.5 py-2 rounded-full text-xs font-bold transition text-slate-400 hover:text-white cursor-pointer">
+                    <div class="inline-flex max-w-full items-center bg-slate-900/90 border border-slate-700 rounded-full p-1">
+                        <button type="button" data-cohort="1" onclick="setCohortView('1')" class="cohort-tab px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition text-slate-400 hover:text-white cursor-pointer">
                             1 Sample <span class="hidden sm:inline font-normal opacity-75">(Pilot)</span>
                         </button>
-                        <button type="button" data-cohort="3" onclick="setCohortView('3')" class="cohort-tab px-3.5 py-2 rounded-full text-xs font-bold transition text-slate-400 hover:text-white cursor-pointer">
+                        <button type="button" data-cohort="3" onclick="setCohortView('3')" class="cohort-tab px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition text-slate-400 hover:text-white cursor-pointer">
                             3 Samples
                         </button>
-                        <button type="button" data-cohort="6" onclick="setCohortView('6')" class="cohort-tab px-3.5 py-2 rounded-full text-xs font-bold transition bg-emerald-500 text-slate-950 cursor-pointer">
+                        <button type="button" data-cohort="6" onclick="setCohortView('6')" class="cohort-tab px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition bg-emerald-500 text-slate-950 cursor-pointer">
                             6 Samples <span class="hidden sm:inline font-normal opacity-80">(3v3 Study)</span>
                         </button>
                     </div>
@@ -344,7 +342,7 @@
             </div>
 
             <!-- High-Trust Pre-QC Banner (Replaces Upfront Non-Refundable Friction) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-8 text-xs sm:text-sm text-emerald-200 bg-emerald-950/35 py-3 px-6 rounded-2xl sm:rounded-full border border-emerald-500/35 mx-auto w-fit shadow-[0_0_24px_rgba(16,185,129,0.12)]">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-8 text-xs sm:text-sm text-emerald-200 bg-emerald-950/35 py-3 px-4 sm:px-6 rounded-2xl sm:rounded-full border border-emerald-500/35 mx-auto max-w-full sm:w-fit shadow-[0_0_24px_rgba(16,185,129,0.12)]">
                 <span class="flex items-center gap-2 font-bold text-emerald-400">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     Free Pre-Analysis Spot-QC (&le;2 Samples &middot; &le;15 GB):
@@ -383,7 +381,7 @@
                     </div>
                     <div class="flex items-start gap-2.5">
                         <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                        <div><strong class="text-white block">1 Free Reviewer / Figure Revision</strong><span class="text-slate-400 text-xs">Color, label, axis, or cutoff adjustments within 14 days at no extra cost.</span></div>
+                        <div><strong class="text-white block">1 Free Reviewer / Figure Revision</strong><span class="text-slate-400 text-xs">Color, label, axis, or cutoff adjustments within 7 days (24–48h turnaround) at no extra cost.</span></div>
                     </div>
                 </div>
             </div>
@@ -621,7 +619,7 @@
 
                 <!-- TIER 3: Bespoke Python / Deep WGS / ChIP-Seq -->
                 <div class="bg-gradient-to-r from-slate-900 to-slate-800/90 border border-slate-700 p-6 rounded-2xl md:col-span-2 relative overflow-hidden mt-2">
-                    <div class="absolute right-0 top-0 w-40 h-40 bg-emerald-500/10 rounded-full filter blur-[50px] pointer-events-none"></div>
+                    <div class="absolute right-0 top-0 w-56 h-56 pointer-events-none" style="background: radial-gradient(circle at 80% 20%, rgba(16,185,129,0.16) 0%, transparent 70%);"></div>
                     <div class="flex flex-col md:flex-row justify-between md:items-center gap-6 relative z-10">
                         <div>
                             <div class="text-xs font-bold text-emerald-400 tracking-wider mb-1.5 flex items-center gap-2">
@@ -646,8 +644,8 @@
     </section>
 
     <!-- FLAGSHIP: Biophysical Multiplex PCR & CRISPR Engine (Pricing Unchanged, Sellable Badges Added) -->
-    <section id="crispr-engine" class="py-28 relative bg-slate-950 border-b border-slate-800/60 overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-amber-500/10 rounded-full filter blur-[130px] pointer-events-none"></div>
+    <section id="crispr-engine" class="scroll-mt-32 sm:scroll-mt-28 py-20 sm:py-28 relative bg-slate-950 border-b border-slate-800/60 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(16,185,129,0.12) 0%, rgba(34,211,238,0.06) 45%, transparent 72%);"></div>
 
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <div class="engine-3d-shell rounded-3xl border border-emerald-500/35 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
@@ -791,7 +789,7 @@
     </section>
 
     <!-- FREE INTERACTIVE UTILITIES (Directly Above OmicsExpress — Powered by app_multiomics.py) -->
-    <section id="free-tools" class="pt-24 pb-12 relative bg-slate-900 overflow-hidden">
+    <section id="free-tools" class="scroll-mt-32 sm:scroll-mt-28 pt-20 sm:pt-24 pb-12 relative bg-slate-900 overflow-hidden">
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <div class="text-center mb-10">
                 <div class="inline-flex items-center gap-2 border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 font-bold px-4 py-1.5 rounded-full text-xs tracking-widest uppercase mb-3">
@@ -844,8 +842,8 @@
     </section>
 
     <!-- OmicsExpress Micro-Tools Section (Winter Launch ₹499 & ₹699 | $25 & $35 + Open Live Demos) -->
-    <section id="omicsexpress" class="pt-14 pb-24 relative bg-slate-900 border-b border-slate-800/50 overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-purple-600/10 filter blur-[100px] pointer-events-none"></div>
+    <section id="omicsexpress" class="scroll-mt-32 sm:scroll-mt-28 pt-14 pb-20 sm:pb-24 relative bg-slate-900 border-b border-slate-800/50 overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-72 pointer-events-none" style="background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(147,51,234,0.14) 0%, transparent 72%);"></div>
 
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <div class="text-center mb-12">
@@ -1044,7 +1042,7 @@
     </section>
 
     <!-- Client Journey & Data Security Section -->
-    <section id="workflow" class="py-24 relative bg-slate-950 border-b border-slate-800/50">
+    <section id="workflow" class="scroll-mt-32 sm:scroll-mt-28 py-20 sm:py-24 relative bg-slate-950 border-b border-slate-800/50">
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <div class="text-center mb-14">
                 <h2 class="text-3xl md:text-5xl font-black text-white mb-4">The Client <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Journey</span></h2>
@@ -1088,7 +1086,7 @@
                 <div class="relative z-10 bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center text-center">
                     <div class="w-14 h-14 rounded-full bg-slate-950 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 font-black text-lg mb-4 shadow-[0_0_15px_rgba(16,185,129,0.3)]">4</div>
                     <h3 class="text-base font-bold text-white mb-2">Delivery &amp; Revision</h3>
-                    <p class="text-sm text-slate-400">Receive unbranded 300-DPI <code>.SVG</code> figures &amp; raw objects upon the 70% balance, plus 1 free reviewer/plot revision within 14 days.</p>
+                    <p class="text-sm text-slate-400">Receive unbranded 300-DPI <code>.SVG</code> figures &amp; raw objects upon the 70% balance, plus 1 free reviewer/plot revision within 7 days.</p>
                 </div>
             </div>
 
@@ -1115,7 +1113,7 @@
                     </div>
                     <div>
                         <h4 class="text-emerald-400 font-bold mb-2 flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg> Zero-Retention</h4>
-                        <p class="text-sm text-slate-400">Client datasets and intermediate files are permanently purged from active compute nodes right after final delivery.</p>
+                        <p class="text-sm text-slate-400">Heavy raw files (.fastq/.bam) are purged immediately after delivery; compact processed objects (.rds/counts) are auto-wiped right after your 7-day revision window.</p>
                     </div>
                     <div>
                         <h4 class="text-emerald-400 font-bold mb-2 flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> 100% IP Ownership</h4>
@@ -1187,7 +1185,7 @@
                             Instagram
                         </a>
                         <!-- X / Twitter (VERIFY HANDLE IF DIFFERENT) -->
-                        <a href="https://x.com/genometechstudio" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 hover:border-slate-500 hover:text-white px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 transition" style="text-decoration: none;">
+                        <a href="https://x.com/GenomeTech_io" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 hover:border-slate-500 hover:text-white px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 transition" style="text-decoration: none;">
                             <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                             X (Twitter)
                         </a>
@@ -1265,7 +1263,7 @@
                 <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
                     <p><b>1. Scope, Free Pre-Analysis Spot-QC &amp; Module 1 Distinction:</b> Prior to billing, GenomeTech Studio performs a complimentary Spot-QC on up to <b>2 representative samples (&le;15 GB total transfer)</b> plus a file-size manifest check to verify gzip integrity, sampled Q30 base quality, and tier compute guardrails (WES/Microbial WGS &le;10 GB/sample, Bulk RNA-Seq &le;30M paired reads/sample, scRNA-Seq count matrices &le;10k cells/sample). Free Spot-QC is strictly a pre-billing diagnostic verdict and does not include full-cohort MultiQC, adapter/quality trimming, or cleaned output files—those execute under <b>Paid Module 1</b> or a full GenoStack bundle after the 30% advance.</p>
                     <p><b>2. Payment Milestones:</b> Custom GenoStack &amp; CRISPR projects require a 30% compute advance upon scope confirmation (via Razorpay international cards or 0%-fee Direct UPI/NEFT), with the 70% balance due upon delivery preview. OmicsExpress micro-tools are billed per run after free interactive demo preview.</p>
-                    <p><b>3. Turnaround, Interpretation &amp; Revisions:</b> Standard GenoStack turnaround is 2–3 working days (3–5 working days for scRNA-Seq; 2–4 days for Multiplex PCR/CRISPR). Every GenoStack &amp; CRISPR order includes plain-English biological interpretation, ready-to-paste manuscript Methods, unbranded 300-DPI .SVG figures, and 1 free revision round within 14 days.</p>
+                    <p><b>3. Turnaround, Interpretation &amp; Revisions:</b> Standard GenoStack turnaround is 2–3 working days (3–5 working days for scRNA-Seq; 2–4 days for Multiplex PCR/CRISPR). Every GenoStack &amp; CRISPR order includes plain-English biological interpretation, ready-to-paste manuscript Methods, unbranded 300-DPI .SVG figures, and 1 free revision round (figure labels, palettes, or statistical cutoffs) within 7 days.</p>
                     <p><b>4. Research Use Only:</b> All pipeline outputs, variant calls, assay designs, and biomarker reports are intended strictly for academic, preclinical, and scientific research purposes and do not constitute clinical medical diagnostics.</p>
                 </div>
                 <div class="mt-6 text-right">
@@ -1283,7 +1281,7 @@
                     <p><b>1. End-to-End Encryption:</b> All raw sequencing files (FASTQ, BAM, VCF, Count Matrices) transferred through our Data Upload Gateway are encrypted in transit (TLS 1.3) and at rest (AES-256).</p>
                     <p><b>2. Strict Confidentiality &amp; 100% Ownership:</b> Clients retain 100% intellectual property and ownership rights over all raw data and analytical outputs. GenomeTech Studio never shares, sells, or publishes client sequencing data.</p>
                     <p><b>3. De-Identification Compliance:</b> For human genomic cohorts, clients must ensure sample identifiers are de-identified prior to upload in accordance with institutional IRB and GDPR/HIPAA research guidelines.</p>
-                    <p><b>4. Zero-Retention Purge:</b> Raw sequencing files and intermediate alignment artifacts are securely purged from active compute nodes the same day after final project delivery, unless extended archival storage is requested.</p>
+                    <p><b>4. Zero-Retention Purge:</b> Heavy raw sequencing files (.fastq, .bam) and alignment intermediates are securely purged from active compute nodes the same day after final delivery. Compact processed objects (.rds, count matrices) are retained only during your 7-day free revision window and then automatically wiped, unless extended archival storage is requested.</p>
                 </div>
                 <div class="mt-6 text-right">
                     <button type="button" onclick="closeFooterModal('privacyModal')" class="px-5 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm cursor-pointer">Close</button>
@@ -1294,151 +1292,149 @@
 
     <!-- SCRIPTS: Winter Hero Snowfall + Dual Currency + Cohort Toggle + Modals -->
     <script>
-      /* 1. Defined Frozen Crystal Snowfall Effect with Colored Accent Crystals (Hero-Only) */
+      /* 1. Ultra-Smooth Pre-Rendered Sprite Snowfall (Hero-Only, Auto-Pauses Offscreen) */
       (function initHeroSnow() {
         const canvas = document.getElementById('heroSnowCanvas');
         const hero = document.getElementById('heroSection');
         if (!canvas || !hero) return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        const ctx = canvas.getContext('2d');
-        let width = 0, height = 0, dpr = 1, flakes = [];
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width = 0, height = 0, flakes = [], rafId = null, isVisible = true;
 
-        // Palette: crisp frozen white & glacier ice-blue + colored emerald, cyan, violet & frost-rose accents
         const PALETTE = [
-          { rgb: '240, 249, 255', glow: '186, 230, 253', weight: 0.36 }, // Pure Frost White
-          { rgb: '186, 230, 253', glow: '56, 189, 248',  weight: 0.20 }, // Glacier Ice Blue
-          { rgb: '56, 189, 248',  glow: '34, 211, 238',  weight: 0.14 }, // Bright Cyan Crystal
-          { rgb: '52, 211, 153',  glow: '16, 185, 129',  weight: 0.12 }, // Bio-Emerald Frost
-          { rgb: '192, 132, 252', glow: '168, 85, 247',  weight: 0.10 }, // Winter Amethyst
-          { rgb: '244, 114, 182', glow: '236, 72, 153',  weight: 0.08 }  // Soft Frost Rose
+          { rgb: '240, 249, 255', weight: 0.40 },
+          { rgb: '186, 230, 253', weight: 0.22 },
+          { rgb: '56, 189, 248',  weight: 0.14 },
+          { rgb: '52, 211, 153',  weight: 0.12 },
+          { rgb: '192, 132, 252', weight: 0.07 },
+          { rgb: '244, 114, 182', weight: 0.05 }
         ];
 
-        function pickColor() {
+        // Pre-render each crystal color ONCE onto a tiny 48x48 offscreen canvas (eliminates ~570 shadowed draw calls/frame)
+        const SPRITE_SZ = 48;
+        const HALF = SPRITE_SZ / 2;
+        const sprites = PALETTE.map(function(col) {
+          const off = document.createElement('canvas');
+          off.width = SPRITE_SZ;
+          off.height = SPRITE_SZ;
+          const octx = off.getContext('2d');
+          octx.translate(HALF, HALF);
+          const R = 17;
+          octx.strokeStyle = `rgba(${col.rgb}, 0.95)`;
+          octx.lineWidth = 1.8;
+          octx.lineCap = 'round';
+          octx.lineJoin = 'round';
+          for (let k = 0; k < 6; k++) {
+            octx.rotate(Math.PI / 3);
+            octx.beginPath();
+            octx.moveTo(0, 0);
+            octx.lineTo(0, -R);
+            const b1 = R * 0.48, len1 = R * 0.28;
+            const b2 = R * 0.74, len2 = R * 0.22;
+            octx.moveTo(-len1 * 0.75, -(b1 + len1 * 0.55));
+            octx.lineTo(0, -b1);
+            octx.lineTo(len1 * 0.75, -(b1 + len1 * 0.55));
+            octx.moveTo(-len2 * 0.75, -(b2 + len2 * 0.55));
+            octx.lineTo(0, -b2);
+            octx.lineTo(len2 * 0.75, -(b2 + len2 * 0.55));
+            octx.stroke();
+          }
+          return off;
+        });
+
+        function pickSpriteIdx() {
           let r = Math.random();
           for (let i = 0; i < PALETTE.length; i++) {
             r -= PALETTE[i].weight;
-            if (r <= 0) return PALETTE[i];
+            if (r <= 0) return i;
           }
-          return PALETTE[0];
-        }
-
-        function drawFrozenCrystal(f) {
-          ctx.save();
-          ctx.translate(f.x, f.y);
-          ctx.rotate(f.angle);
-
-          const R = f.size;
-          ctx.strokeStyle = `rgba(${f.color.rgb}, ${f.alpha})`;
-          ctx.fillStyle = `rgba(${f.color.rgb}, ${f.alpha * 0.9})`;
-          ctx.lineWidth = Math.max(1.0, R * 0.115);
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.shadowColor = `rgba(${f.color.glow}, ${f.alpha * 0.75})`;
-          ctx.shadowBlur = R * 0.65;
-
-          // 6-fold rotational crystalline symmetry
-          for (let k = 0; k < 6; k++) {
-            ctx.rotate(Math.PI / 3);
-
-            // Main crystal spine
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(0, -R);
-            ctx.stroke();
-
-            // Upper & lower V-shaped frost barbs (dendritic arms)
-            const b1 = R * 0.45, len1 = R * 0.30;
-            const b2 = R * 0.72, len2 = R * 0.24;
-            ctx.beginPath();
-            ctx.moveTo(-len1 * 0.75, -(b1 + len1 * 0.55));
-            ctx.lineTo(0, -b1);
-            ctx.lineTo(len1 * 0.75, -(b1 + len1 * 0.55));
-
-            ctx.moveTo(-len2 * 0.75, -(b2 + len2 * 0.55));
-            ctx.lineTo(0, -b2);
-            ctx.lineTo(len2 * 0.75, -(b2 + len2 * 0.55));
-            ctx.stroke();
-
-            // Optional diamond crystal facet on hero-scale flakes
-            if (f.variant === 1 && R >= 10) {
-              const tip = R * 0.92;
-              ctx.beginPath();
-              ctx.arc(0, -tip, Math.max(1.0, R * 0.08), 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-
-          // Crystalline hexagonal core ring on larger flakes
-          if (R >= 9) {
-            ctx.beginPath();
-            const hexR = R * 0.24;
-            for (let j = 0; j < 6; j++) {
-              const a = (j * Math.PI) / 3;
-              const hx = Math.cos(a) * hexR;
-              const hy = Math.sin(a) * hexR;
-              if (j === 0) ctx.moveTo(hx, hy);
-              else ctx.lineTo(hx, hy);
-            }
-            ctx.closePath();
-            ctx.stroke();
-          }
-
-          ctx.restore();
+          return 0;
         }
 
         function spawnFlake(randomY) {
-          const isLarge = Math.random() < 0.38;
-          const size = isLarge ? (Math.random() * 7 + 11.5) : (Math.random() * 4.5 + 6.5);
+          const isLarge = Math.random() < 0.35;
+          const drawSize = isLarge ? (Math.random() * 12 + 22) : (Math.random() * 8 + 13);
           return {
             x: Math.random() * width,
-            y: randomY ? Math.random() * height : -size * 2,
-            size: size,
-            vy: (size / 16) * 0.58 + 0.32,
-            vx: (Math.random() - 0.5) * 0.28,
+            y: randomY ? Math.random() * height : -drawSize,
+            drawSize: drawSize,
+            vy: (drawSize / 30) * 0.65 + 0.30,
+            vx: (Math.random() - 0.5) * 0.24,
             phase: Math.random() * Math.PI * 2,
-            swaySpeed: Math.random() * 0.012 + 0.007,
+            swaySpeed: Math.random() * 0.011 + 0.006,
             angle: Math.random() * Math.PI * 2,
-            vAngle: (Math.random() - 0.5) * 0.012,
-            alpha: isLarge ? (Math.random() * 0.28 + 0.34) : (Math.random() * 0.24 + 0.22),
-            color: pickColor(),
-            variant: Math.random() < 0.5 ? 1 : 0
+            vAngle: (Math.random() - 0.5) * 0.010,
+            alpha: isLarge ? (Math.random() * 0.24 + 0.30) : (Math.random() * 0.20 + 0.18),
+            spriteIdx: pickSpriteIdx()
           };
         }
 
         function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
           width = hero.offsetWidth;
           height = hero.offsetHeight;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const count = Math.min(44, Math.max(24, Math.floor(width / 34)));
-          flakes = Array.from({ length: count }, () => spawnFlake(true));
+          canvas.width = width;
+          canvas.height = height;
+          const count = Math.min(28, Math.max(14, Math.floor(width / 52)));
+          flakes = Array.from({ length: count }, function() { return spawnFlake(true); });
         }
 
         function tick() {
+          if (!isVisible || document.hidden) {
+            rafId = null;
+            return;
+          }
           ctx.clearRect(0, 0, width, height);
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
             f.phase += f.swaySpeed;
             f.angle += f.vAngle;
             f.y += f.vy;
-            f.x += f.vx + Math.sin(f.phase) * 0.45;
-            if (f.y > height + f.size * 2) {
+            f.x += f.vx + Math.sin(f.phase) * 0.38;
+            if (f.y > height + f.drawSize) {
               flakes[i] = spawnFlake(false);
               continue;
             }
-            if (f.x > width + f.size * 2) f.x = -f.size * 2;
-            if (f.x < -f.size * 2) f.x = width + f.size * 2;
-            drawFrozenCrystal(f);
+            if (f.x > width + f.drawSize) f.x = -f.drawSize;
+            if (f.x < -f.drawSize) f.x = width + f.drawSize;
+
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            const half = f.drawSize * 0.5;
+            ctx.drawImage(sprites[f.spriteIdx], -half, -half, f.drawSize, f.drawSize);
+            ctx.restore();
           }
-          requestAnimationFrame(tick);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function startLoop() {
+          if (!rafId && isVisible && !document.hidden) {
+            rafId = requestAnimationFrame(tick);
+          }
         }
 
         resize();
-        window.addEventListener('resize', resize);
-        requestAnimationFrame(tick);
+        let resizeTimer = null;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 180);
+        });
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(function(entries) {
+            isVisible = entries[0] && entries[0].isIntersecting;
+            if (isVisible) startLoop();
+          }, { threshold: 0.02 });
+          io.observe(hero);
+        }
+
+        document.addEventListener('visibilitychange', function() {
+          if (!document.hidden && isVisible) startLoop();
+        });
+
+        startLoop();
       })();
 
       /* 2. Interactive Sample Cohort Highlighter (1 / 3 / 6 Samples) */

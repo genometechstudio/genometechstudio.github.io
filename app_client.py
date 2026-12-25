@@ -322,6 +322,16 @@ st.markdown("""
         box-shadow: 0 6px 25px rgba(14, 165, 233, 0.4);
         box-sizing: border-box;
     }
+    @media (max-width: 768px) {
+        .bg-sticker { display: none !important; }
+        .portal-card { padding: 1rem !important; }
+        .client-header-wrap { gap: 8px !important; margin-bottom: 0.75rem !important; }
+        .client-brand-txt { font-size: 1.2rem !important; }
+        .client-sub-txt { font-size: 0.85rem !important; margin-left: 0 !important; display: block !important; }
+        .back-btn { font-size: 0.78rem !important; padding: 6px 12px !important; }
+        .locked-preview-img { height: 260px !important; }
+        .locked-preview-overlay { padding: 0.9rem !important; }
+    }
     </style>
     <div class="bg-sticker st-1">🧬</div>
     <div class="bg-sticker st-2">🔬</div>
@@ -557,7 +567,7 @@ def render_methods_generator(client_key="default"):
 
     st.markdown(
         '<div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:10px; padding:10px 12px; margin-top:8px; font-size:0.76rem; color:#94a3b8; line-height:1.4;">'
-        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> Every deliverable ships with unbranded 300-DPI <code>.SVG</code> figures, raw computational objects, plain-English biological interpretation, and 1 free revision round within 14 days.'
+        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> Every deliverable ships with unbranded 300-DPI <code>.SVG</code> figures, raw computational objects, plain-English biological interpretation, and 1 free revision round within 7 days (heavy raw .fastq/.bam purged same-day; compact processed objects auto-wiped right after your 7-day revision window).'
         '</div>',
         unsafe_allow_html=True
     )
@@ -567,15 +577,15 @@ def render_methods_generator(client_key="default"):
 head_col1, head_col2 = st.columns([3.6, 1.4])
 with head_col1:
     st.markdown(
-        f'<div style="display:flex; align-items:center; gap:12px; margin-bottom: 1.5rem;">'
+        f'<div class="client-header-wrap" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom: 1.2rem;">'
         f'<a href="{MAIN_WEBSITE_URL}" class="gts-brand">'
-        f'<svg style="width: 32px; height: 32px; color: #34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
+        f'<svg style="width: 32px; height: 32px; color: #34d399; flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
         f'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>'
         f'</svg>'
         f'</a>'
-        f'<div>'
-        f'<a href="{MAIN_WEBSITE_URL}" class="gts-brand" style="font-size:1.55rem; font-weight:800; color:#f8fafc; letter-spacing:-0.02em;">GenomeTech <span style="color:#ffffff;">Studio</span></a>'
-        f'<span style="font-size:1rem; color:#34d399; font-weight:600; margin-left:8px;">| Client Login Portal</span>'
+        f'<div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px;">'
+        f'<a href="{MAIN_WEBSITE_URL}" class="gts-brand client-brand-txt" style="font-size:1.55rem; font-weight:800; color:#f8fafc; letter-spacing:-0.02em;">GenomeTech <span style="color:#ffffff;">Studio</span></a>'
+        f'<span class="client-sub-txt" style="font-size:1rem; color:#34d399; font-weight:600;">| Client Login Portal</span>'
         f'</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -799,7 +809,7 @@ else:
             f'</div>'
             f'<div class="liquid-percent-label">{progress_val}%</div>'
             f'</div>'
-            f'<div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:#94a3b8;">'
+            f'<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:0.8rem; color:#94a3b8;">'
             f'<span>Pipeline Status: <b style="color:#e2e8f0;">{status_val}</b></span>'
             f'<span>2–3 Working Day Delivery • Real-Time Sync</span>'
             f'</div>'
@@ -1035,7 +1045,7 @@ else:
 
                 unlocked_card_html = (
                     f'<div class="portal-card">'
-                    f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">'
                     f'<span style="color:#34d399; font-weight:800; font-size:1.05rem;">✅ Full Deliverable Package Unlocked</span>'
                     f'<span style="font-size:0.75rem; color:#94a3b8;">Unbranded 300-DPI .SVG + Raw Objects + Interpretation</span>'
                     f'</div>'
@@ -1116,7 +1126,7 @@ else:
 
                 else:
                     st.markdown('<div class="portal-card">', unsafe_allow_html=True)
-                    st.markdown("#### 🔄 Need Your 1 Free Reviewer / Plot Revision? (Within 14 Days)")
+                    st.markdown("#### 🔄 Need Your 1 Free Reviewer / Plot Revision? (Within 7 Days)")
                     redo_choice = st.radio(
                         "Select an option:",
                         ("No", "Yes"),
@@ -1147,7 +1157,7 @@ else:
                             else:
                                 st.warning("Please fill in your remarks or service request before submitting.")
                     else:
-                        st.info("✓ **Included Free (14 Days):** Covers threshold cutoffs (padj / log2FC), axis labels, font sizes, or colorblind-safe palette adjustments.")
+                        st.info("✓ **Included Free (7 Days • 24–48h Turnaround):** Covers threshold cutoffs (padj / log2FC), axis labels, font sizes, or colorblind-safe palette adjustments.")
                         redo_details = st.text_area(
                             "Mention the exact threshold, label, or plot tweaks you need:",
                             placeholder="e.g., Change padj cutoff from 0.05 to 0.01 and label top 10 upregulated genes on the Volcano .SVG...",

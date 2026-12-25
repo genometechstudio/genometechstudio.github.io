@@ -313,6 +313,12 @@ st.markdown(
     '  align-items: center;'
     '  gap: 8px;'
     '}'
+    '@media (max-width: 768px) {'
+    '  .geno-card { padding: 1rem !important; }'
+    '  .chk-title { font-size: 1.42rem !important; line-height: 1.2 !important; }'
+    '  .back-web-btn { font-size: 0.78rem !important; padding: 7px 13px !important; }'
+    '  .direct-pay-btn { font-size: 0.9rem !important; padding: 12px 14px !important; }'
+    '}'
     '</style>',
     unsafe_allow_html=True
 )
@@ -388,15 +394,15 @@ elif url_curr in ["USD", "INR"] and "currency_initialized_from_url" not in st.se
 head_col1, head_col2 = st.columns([3.6, 1.4])
 with head_col1:
     st.markdown(
-        f'<div style="display:flex; align-items:center; gap:14px; margin-bottom: 1rem;">'
+        f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom: 1rem;">'
         f'<a href="{MAIN_WEBSITE_URL}" class="gts-brand">'
         f'<svg style="width: 50px; height: 50px; color: #34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
         f'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>'
         f'</svg>'
         f'</a>'
         f'<div>'
-        f'<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em; color:#34d399; font-weight:800;">❄️ Winter Launch Sale (Dec 25 – Jan 15) • Free Pre-Analysis QC</div>'
-        f'<div style="font-size:2rem; font-weight:900; color:#ffffff; letter-spacing:-0.02em;">Geno<span style="color:#34d399;">Stack</span> Checkout &amp; Intake</div>'
+        f'<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em; color:#34d399; font-weight:800;">❄️ Winter Launch Sale (Dec 25 – Jan 15) • Free Spot-QC (≤2 Samples)</div>'
+        f'<div class="chk-title" style="font-size:2rem; font-weight:900; color:#ffffff; letter-spacing:-0.02em;">Geno<span style="color:#34d399;">Stack</span> Checkout &amp; Intake</div>'
         f'</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -447,11 +453,11 @@ active_tier = TIER_CATALOG[selected_tier_key]
 st.markdown(
     f'<div class="geno-card" style="padding:1rem 1.4rem; background:linear-gradient(90deg, rgba(6,78,59,0.45), rgba(11,27,54,0.92));">'
     f'<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">'
-    f'<div style="display:flex; align-items:center; gap:12px;">'
+    f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">'
     f'<div style="width:44px; height:44px; border-radius:12px; background:rgba(16,185,129,0.2); border:1px solid #34d399; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">{active_tier["logo"]}</div>'
     f'<div>'
     f'<div style="font-size:1.15rem; font-weight:900; color:#ffffff;">{active_tier["name"]}</div>'
-    f'<div style="font-size:0.82rem; color:#a7f3d0;">✓ {active_tier["tat"]} &nbsp;•&nbsp; ✓ Free Pre-Analysis QC &nbsp;•&nbsp; ✓ Biological Interpretation &amp; Methods &nbsp;•&nbsp; ✓ Unbranded 300-DPI .SVG &nbsp;•&nbsp; ✓ 1 Free Revision (14 Days)</div>'
+    f'<div style="font-size:0.82rem; color:#a7f3d0;">✓ {active_tier["tat"]} &nbsp;•&nbsp; ✓ Free Spot-QC (&le;2 Samples) &nbsp;•&nbsp; ✓ Biological Interpretation &amp; Methods &nbsp;•&nbsp; ✓ Unbranded 300-DPI .SVG &nbsp;•&nbsp; ✓ 1 Free Revision (7 Days)</div>'
     f'</div>'
     f'</div>'
     f'</div>'
@@ -664,7 +670,7 @@ with right_col:
         f'<div style="text-align:right;">'
         f'<div style="font-size:0.75rem; color:#94a3b8;">Winter Launch Total</div>'
         f'<div style="font-size:1.9rem; font-weight:900; color:#34d399;">{price_disp}</div>'
-        f'<div style="font-size:0.78rem; color:#fde047;">30% Advance (after Free QC): <b>{adv_disp}</b></div>'
+        f'<div style="font-size:0.78rem; color:#fde047;">30% Advance (after Free Spot-QC): <b>{adv_disp}</b></div>'
         f'</div>'
         f'</div>'
         f'</div>',
@@ -793,7 +799,7 @@ with right_col:
                     f'<div style="font-size:1.1rem; font-weight:900; color:#38bdf8; margin-bottom:6px;">✅ Order &amp; Free QC Request Recorded!</div>'
                     f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.55;">'
                     f'We have logged your <b>{info["modules"]}</b> order (<b>${info["total"]:,} USD</b>; 30% advance: <b>${info["advance"]:.2f} USD</b>) for <b>{info["email"]}</b>.<br><br>'
-                    f'Our team will email your secure upload link for your <b>Free Pre-Analysis QC Check</b> along with your exact Razorpay card/invoice link within 6–12 hours.'
+                    f'Our team will email your secure upload link for your <b>Free Pre-Analysis Spot-QC (&le;2 samples, &le;15 GB)</b> along with your exact Razorpay card/invoice link within 6–12 hours.'
                     f'</div>'
                     f'</div>',
                     unsafe_allow_html=True

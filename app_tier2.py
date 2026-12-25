@@ -97,6 +97,13 @@ st.markdown(
             border: none !important; border-radius: 10px !important;
         }
         .gts-brand { text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        @media (max-width: 768px) {
+            .center-tier2-logo { font-size: 7rem !important; }
+            .t2-card { padding: 1rem !important; }
+            .t2-title { font-size: 1.4rem !important; line-height: 1.2 !important; }
+            .cohort-box, .cohort-box-best { margin-bottom: 0.75rem !important; }
+            .nav-btn-back, .nav-btn-order { font-size: 0.78rem !important; padding: 7px 12px !important; }
+        }
     </style>
     <div class="center-tier2-logo">🧬</div>
     """,
@@ -157,7 +164,7 @@ df_deg = get_tier2_demo_data()
 top_left, top_right = st.columns([3.1, 1.9])
 with top_left:
     st.markdown(
-        f'<div style="display:flex; align-items:center; gap:14px; margin-bottom: 0.8rem;">'
+        f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom: 0.8rem;">'
         f'<a href="{MAIN_WEBSITE_URL}" class="gts-brand">'
         f'<svg style="width: 52px; height: 52px; color: #34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
         f'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>'
@@ -165,7 +172,7 @@ with top_left:
         f'</a>'
         f'<div>'
         f'<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.14em; color:#c084fc; font-weight:800;">❄️ Most Popular Live Demo • Tier 2 Transcriptomics • 2–3 Working Days</div>'
-        f'<div style="font-size:1.95rem; font-weight:900; color:#ffffff; letter-spacing:-0.02em;">Bulk RNA-Seq <span style="color:#c084fc;">&amp; DESeq2 Suite</span></div>'
+        f'<div class="t2-title" style="font-size:1.95rem; font-weight:900; color:#ffffff; letter-spacing:-0.02em;">Bulk RNA-Seq <span style="color:#c084fc;">&amp; DESeq2 Suite</span></div>'
         f'</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -188,7 +195,7 @@ with top_right:
     st.markdown(
         f'<div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:4px; flex-wrap:wrap;">'
         f'<a href="{MAIN_WEBSITE_URL}" target="_blank" rel="noopener noreferrer" class="nav-btn-back">← Website</a>'
-        f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="nav-btn-order">Free QC / Order Tier 2 ({p1_sale}–{p6_sale}) ➔</a>'
+        f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="nav-btn-order">Free Spot-QC / Order Tier 2 ({p1_sale}–{p6_sale}) ➔</a>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -200,14 +207,14 @@ st.markdown(
     f'<div class="t2-card" style="background:linear-gradient(90deg, rgba(59,7,100,0.5), rgba(15,23,42,0.92)); padding:1.1rem 1.4rem;">'
     f'<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">'
     f'<span style="font-size:0.86rem; font-weight:900; color:#d8b4fe; text-transform:uppercase; letter-spacing:0.08em;">❄️ Tier 2 Winter Launch Pricing (Dec 25 – Jan 15) &bull; Extra Sample: {p_extra}</span>'
-    f'<span style="font-size:0.78rem; color:#a7f3d0; font-weight:700;">✓ Free Pre-Analysis QC Before Payment &bull; ✓ 2–3 Working Days &bull; ✓ 1 Free Revision (14 Days)</span>'
+    f'<span style="font-size:0.78rem; color:#a7f3d0; font-weight:700;">✓ Free Spot-QC (&le;2 Samples) Before Payment &bull; ✓ 2–3 Working Days &bull; ✓ 1 Free Revision (7 Days)</span>'
     f'</div>'
     f'<div style="font-size:0.78rem; color:#94a3b8;">'
     f'<b style="color:#e2e8f0;">Payment Options:</b> '
     + (
-        '🇮🇳 <b>0%-Fee Direct UPI QR / Institutional NEFT</b> (Proforma Invoice available) or Razorpay Card/UPI • <b>30% advance only after Free QC</b>, 70% upon completion.'
+        '🇮🇳 <b>0%-Fee Direct UPI QR / Institutional NEFT</b> (Proforma Invoice available) or Razorpay Card/UPI • <b>30% advance only after Free Spot-QC (&le;2 Samples)</b>, 70% upon completion.'
         if is_inr else
-        '🌐 <b>International Cards (Visa / Mastercard / Amex via Razorpay)</b> with auto-currency conversion or Direct Institutional Invoice • <b>30% advance only after Free QC</b>, 70% upon completion.'
+        '🌐 <b>International Cards (Visa / Mastercard / Amex via Razorpay)</b> with auto-currency conversion or Direct Institutional Invoice • <b>30% advance only after Free Spot-QC (&le;2 Samples)</b>, 70% upon completion.'
     )
     + f' &nbsp;|&nbsp; <b style="color:#cbd5e1;">Scope Guardrail:</b> &le;30M paired reads (&le;6 GB)/sample; full DEG math requires 6+ samples (3v3).'
     f'</div>'
@@ -257,7 +264,7 @@ st.markdown(
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(168,85,247,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#d8b4fe;">📝 Biological Interpretation:</b><br><span style="color:#cbd5e1;">Plain-English DEG summary, enriched pathways &amp; outlier/batch QC verdict</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📄 Manuscript Methods:</b><br><span style="color:#cbd5e1;">Ready-to-paste STAR, featureCounts &amp; DESeq2 v1.42 methods with citations</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(168,85,247,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#d8b4fe;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;"><code>DESeq2.rds</code>, raw &amp; TPM matrices, Excel DEGs &amp; unbranded 300-DPI <code>.svg</code> plots</span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E encrypted upload, same-day purge &amp; 100% Client IP</span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E upload, raw .fastq/.bam purged same-day &amp; objects wiped after 7-day revision</span></div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True
