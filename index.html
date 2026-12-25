@@ -347,9 +347,9 @@
             <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-8 text-xs sm:text-sm text-emerald-200 bg-emerald-950/35 py-3 px-6 rounded-2xl sm:rounded-full border border-emerald-500/35 mx-auto w-fit shadow-[0_0_24px_rgba(16,185,129,0.12)]">
                 <span class="flex items-center gap-2 font-bold text-emerald-400">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    Free Pre-Analysis Data QC Check:
+                    Free Pre-Analysis Spot-QC (&le;2 Samples &middot; &le;15 GB):
                 </span>
-                <span class="text-slate-200 text-center sm:text-left">We inspect your FASTQ / count-matrix integrity and confirm exact scope <strong>before</strong> you pay anything.</span>
+                <span class="text-slate-200 text-center sm:text-left">We verify file integrity, sampled Q30 quality &amp; size guardrails <strong>before</strong> you pay anything (full-cohort MultiQC &amp; trimming run in Module 1).</span>
             </div>
 
             <!-- INCLUDED FREE WITH EVERY ANALYSIS (Compact 6-Item Value Grid) -->
@@ -379,7 +379,7 @@
                     </div>
                     <div class="flex items-start gap-2.5">
                         <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                        <div><strong class="text-white block">Free Pre-Analysis Data QC Check</strong><span class="text-slate-400 text-xs">Catch corrupted reads, low depth, or batch issues before compute starts.</span></div>
+                        <div><strong class="text-white block">Free Pre-Analysis Spot-QC (&le;2 Samples)</strong><span class="text-slate-400 text-xs">Representative integrity, Q30 &amp; file-size check (&le;15 GB) before billing; full-cohort MultiQC &amp; trimming execute in Module 1.</span></div>
                     </div>
                     <div class="flex items-start gap-2.5">
                         <span class="text-emerald-400 font-bold mt-0.5">✓</span>
@@ -1066,8 +1066,8 @@
                 <!-- Step 1 -->
                 <div class="relative z-10 bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center text-center">
                     <div class="w-14 h-14 rounded-full bg-slate-950 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 font-black text-lg mb-4 shadow-[0_0_15px_rgba(16,185,129,0.3)]">1</div>
-                    <h3 class="text-base font-bold text-white mb-2">Free QC &amp; Scope</h3>
-                    <p class="text-sm text-slate-400">Confirm sample count &amp; file integrity free. Once approved, initiate compute with a 30% advance via Razorpay (Cards) or 0%-fee Direct UPI/NEFT.</p>
+                    <h3 class="text-base font-bold text-white mb-2">Free Spot-QC &amp; Scope</h3>
+                    <p class="text-sm text-slate-400">Spot-check up to 2 representative samples (&le;15 GB) for integrity, Q30 &amp; size free. Once approved, start full-cohort processing with a 30% advance.</p>
                 </div>
 
                 <!-- Step 2 -->
@@ -1263,7 +1263,7 @@
                 <button type="button" onclick="closeFooterModal('tosModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
                 <h3 class="text-2xl font-black text-white mb-4">Terms of Service</h3>
                 <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-                    <p><b>1. Scope &amp; Free Pre-Analysis QC:</b> GenomeTech Studio performs an initial data integrity and scope check prior to billing. Standard tiers apply within the listed sample caps and file-size guardrails (WES/Microbial WGS &le;10 GB/sample, Bulk RNA-Seq &le;30M paired reads/sample, scRNA-Seq from count matrices &le;10k cells/sample).</p>
+                    <p><b>1. Scope, Free Pre-Analysis Spot-QC &amp; Module 1 Distinction:</b> Prior to billing, GenomeTech Studio performs a complimentary Spot-QC on up to <b>2 representative samples (&le;15 GB total transfer)</b> plus a file-size manifest check to verify gzip integrity, sampled Q30 base quality, and tier compute guardrails (WES/Microbial WGS &le;10 GB/sample, Bulk RNA-Seq &le;30M paired reads/sample, scRNA-Seq count matrices &le;10k cells/sample). Free Spot-QC is strictly a pre-billing diagnostic verdict and does not include full-cohort MultiQC, adapter/quality trimming, or cleaned output files—those execute under <b>Paid Module 1</b> or a full GenoStack bundle after the 30% advance.</p>
                     <p><b>2. Payment Milestones:</b> Custom GenoStack &amp; CRISPR projects require a 30% compute advance upon scope confirmation (via Razorpay international cards or 0%-fee Direct UPI/NEFT), with the 70% balance due upon delivery preview. OmicsExpress micro-tools are billed per run after free interactive demo preview.</p>
                     <p><b>3. Turnaround, Interpretation &amp; Revisions:</b> Standard GenoStack turnaround is 2–3 working days (3–5 working days for scRNA-Seq; 2–4 days for Multiplex PCR/CRISPR). Every GenoStack &amp; CRISPR order includes plain-English biological interpretation, ready-to-paste manuscript Methods, unbranded 300-DPI .SVG figures, and 1 free revision round within 14 days.</p>
                     <p><b>4. Research Use Only:</b> All pipeline outputs, variant calls, assay designs, and biomarker reports are intended strictly for academic, preclinical, and scientific research purposes and do not constitute clinical medical diagnostics.</p>

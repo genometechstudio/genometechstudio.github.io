@@ -207,6 +207,10 @@ TIER_CATALOG = {
 }
 
 
+# --- FREE PRE-ANALYSIS SPOT-QC POLICY (VS. PAID MODULE 1) ---
+SPOT_QC_MAX_SAMPLES = 2
+SPOT_QC_MAX_TOTAL_GB = 15.0
+
 def is_valid_utr_format(utr: str) -> bool:
     s = utr.strip()
     if s.isdigit() and len(s) == 12:
@@ -459,12 +463,12 @@ left_col, right_col = st.columns([1, 1.35], gap="large")
 
 with left_col:
     st.markdown(
-        '<div class="geno-card">'
-        '<div style="font-size:1.12rem; font-weight:800; color:#34d399; margin-bottom:6px;">✉️ Client Details &amp; Free Pre-Analysis QC</div>'
-        '<div style="font-size:0.86rem; color:#cbd5e1; line-height:1.55;">'
-        'Enter your email to lock in Winter Launch pricing. You can request a <b>Free Pre-Analysis Data QC Check</b> before paying anything, or reserve your slot right away with the 30% compute advance.'
-        '</div>'
-        '</div>',
+        f'<div class="geno-card">'
+        f'<div style="font-size:1.12rem; font-weight:800; color:#34d399; margin-bottom:6px;">✉️ Client Details &amp; Free Spot-QC (&le;{SPOT_QC_MAX_SAMPLES} Samples)</div>'
+        f'<div style="font-size:0.86rem; color:#cbd5e1; line-height:1.55;">'
+        f'Enter your email to lock in Winter Launch pricing. Request a <b>Free Pre-Analysis Spot-QC</b> (up to <b>{SPOT_QC_MAX_SAMPLES} representative samples, &le;{SPOT_QC_MAX_TOTAL_GB:.0f} GB</b>) to verify quality &amp; size guardrails before paying anything, or reserve your slot now with the 30% advance.'
+        f'</div>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -472,6 +476,16 @@ with left_col:
     client_notes = st.text_input("Lab / Institution Name (Optional)", placeholder="e.g., Dr. Sharma — Molecular Genetics Lab", key="checkout_client_notes")
 
     st.caption(f"⚡ **Scope Guardrail:** {active_tier['guardrail']}")
+
+    with st.expander("ℹ️ Free Spot-QC vs. Paid Module 1 — What’s the Difference?", expanded=False):
+        st.markdown(
+            f"| Feature | Free Pre-Analysis Spot-QC | Paid Module 1 ({selected_tier_key}) |\n"
+            f"| :--- | :--- | :--- |\n"
+            f"| **Samples Covered** | Up to **{SPOT_QC_MAX_SAMPLES} representative samples** (≤{SPOT_QC_MAX_TOTAL_GB:.0f} GB) + cohort size list | **Entire cohort** (every sample processed) |\n"
+            f"| **What Runs** | Gzip/format integrity, sampled Q30 & Phred quality, adapter sniff, GB/sample guardrail check | Full-cohort MultiQC, adapter trimming (`fastp`), alignment/denoising or Matrix doublet QC |\n"
+            f"| **Files Delivered** | Pre-billing PASS/WARN Scope Verdict HTML only | Clean processed files (`.fastq.gz` / `.bam` / `.h5` / `.qza`), MultiQC `.html` & 300-DPI `.svg` |\n"
+            f"| **Cost** | **100% Free** (before 30% advance) | Included in Option A Bundle or Option B Module 1 |"
+        )
 
     # --- COVERAGE & UPLOAD SIZE ESTIMATOR ---
     st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
@@ -662,7 +676,7 @@ with right_col:
     state_key = f"order_reserved_{selected_tier_key}_{curr_code_str}"
 
     with bcol1:
-        if st.button("🔬 Request Free Pre-Analysis QC First", key=f"btn_free_qc_{selected_tier_key}", use_container_width=True):
+        if st.button(f"🔬 Request Free Spot-QC First (≤{SPOT_QC_MAX_SAMPLES} Samples)", key=f"btn_free_qc_{selected_tier_key}", use_container_width=True):
             if not client_email.strip() or "@" not in client_email:
                 st.warning("⚠️ Please enter a valid Email Address on the left first.")
             elif current_total_price <= 0:
@@ -673,13 +687,14 @@ with right_col:
                     tier_val=selected_tier_key,
                     modules_val=current_modules_str,
                     total_price_val=current_total_price,
-                    option_label="Free QC Request",
+                    option_label="Free QC Request (Spot-QC <=2s)",
                     curr_code=curr_code_str,
                     notes_val=client_notes
                 )
                 st.success(
-                    f"✅ Free Pre-Analysis QC requested for **{client_email.strip()}**! "
-                    "We will email your encrypted upload link within 6–12 hours, inspect your files free, and confirm scope before any 30% advance is due."
+                    f"✅ Free Pre-Analysis Spot-QC requested for **{client_email.strip()}**! "
+                    f"We will email your encrypted upload link within 6–12 hours for up to **{SPOT_QC_MAX_SAMPLES} representative samples (≤{SPOT_QC_MAX_TOTAL_GB:.0f} GB)** "
+                    "plus your cohort file-size list to verify quality and confirm exact scope before any 30% advance is due."
                 )
 
     with bcol2:
