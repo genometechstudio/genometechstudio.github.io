@@ -65,7 +65,7 @@ TIER_CATALOG = {
             1: {
                 "label": "1 Sample (Pilot / Single Genome)",
                 "services_run": "FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation",
-                "files_delivered": "MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated Clinical .csv/.xlsx, QC .svg, Methods & QC Summary",
+                "files_delivered": "MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated variant .csv/.xlsx, QC .svg, Methods & QC Summary",
                 "usd": 105, "usd_reg": 115, "inr": 3349, "inr_reg": 3499
             },
             3: {
@@ -77,7 +77,7 @@ TIER_CATALOG = {
             6: {
                 "label": "6 Samples (Full Cohort Joint Calling)",
                 "services_run": "Full cohort joint calling, pathogenicity prioritization & mutation spectrum",
-                "files_delivered": "All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg spectrum/depth pack, Full Interpretation & Methods",
+                "files_delivered": "All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg lollipop/depth pack, Full Interpretation & Methods",
                 "usd": 360, "usd_reg": 380, "inr": 11499, "inr_reg": 11899
             },
         },
@@ -85,7 +85,7 @@ TIER_CATALOG = {
             {"name": "FastQC & Trimming", "files": "MultiQC .html + trimmed .fastq.gz + QC .svg", "price": 55, "price_inr": 1999},
             {"name": "BWA-MEM Alignment", "files": "Coordinate-sorted .bam / .bai + flagstat & depth .svg", "price": 145, "price_inr": 4499},
             {"name": "BCFtools / GATK Variant Calling", "files": "Filtered .vcf.gz + Ti/Tv & substitution spectrum .svg", "price": 115, "price_inr": 3499},
-            {"name": "Clinical VCF-to-CSV Annotation", "files": "Annotated ClinVar/VEP Clinical .csv/.xlsx + Interpretation", "price": 85, "price_inr": 2499},
+            {"name": "VCF-to-CSV Variant Annotation", "files": "Annotated ClinVar/VEP variant .csv/.xlsx + Interpretation", "price": 85, "price_inr": 2499},
         ]
     },
     "Tier 2": {
@@ -699,7 +699,7 @@ with right_col:
                 )
                 st.success(
                     f"✅ Free Pre-Analysis Spot-QC requested for **{client_email.strip()}**! "
-                    f"We will email your encrypted upload link within 6–12 hours for up to **{SPOT_QC_MAX_SAMPLES} representative samples (≤{SPOT_QC_MAX_TOTAL_GB:.0f} GB)** "
+                    f"We will email your private, invite-only encrypted Google Drive folder link within 6–12 hours for up to **{SPOT_QC_MAX_SAMPLES} representative samples (≤{SPOT_QC_MAX_TOTAL_GB:.0f} GB)** "
                     "plus your cohort file-size list to verify quality and confirm exact scope before any 30% advance is due."
                 )
 
@@ -749,7 +749,7 @@ with right_col:
                 st.markdown(
                     f'<div class="geno-card" style="border:2px solid #10b981; text-align:center;">'
                     f'<div style="font-size:1.1rem; font-weight:900; color:#34d399; margin-bottom:6px;">✅ Order Logged — Pay 30% Advance (₹{info["advance"]:,} INR)</div>'
-                    f'<div style="font-size:0.86rem; color:#e2e8f0; margin-bottom:12px;">Scan the 0%-Fee UPI QR below, then submit your 12-digit UTR for verification. Your Client ID &amp; encrypted upload link will be emailed to <b>{info["email"]}</b>.</div>'
+                    f'<div style="font-size:0.86rem; color:#e2e8f0; margin-bottom:12px;">Scan the 0%-Fee UPI QR below, then submit your 12-digit UTR for verification. Your Client ID &amp; private encrypted Google Drive folder link will be emailed to <b>{info["email"]}</b>.</div>'
                     f'<img src="{qr_img_url}" alt="UPI QR Code" style="width:190px; height:190px; border-radius:12px; border:3px solid #10b981; padding:6px; background:#ffffff; margin:0 auto 10px auto; display:block;">'
                     f'<div style="color:#e2e8f0; font-size:0.84rem; font-family:monospace; background:rgba(255,255,255,0.06); display:inline-block; padding:5px 12px; border-radius:6px; margin-bottom:6px;">Merchant UPI ID: <b>{INDIA_UPI_ID}</b></div>'
                     f'<div style="color:#94a3b8; font-size:0.76rem;">Google Pay, PhonePe, Paytm &amp; BHIM • 0% Gateway Fee</div>'
@@ -780,7 +780,7 @@ with right_col:
                         utr_ref=utr_in.strip(),
                         notes_val=client_notes
                     )
-                    st.success(f"🎉 UTR `{utr_in.strip()}` recorded for verification! Once confirmed against our bank statement, your Client ID & encrypted upload link will arrive at **{info['email']}**.")
+                    st.success(f"🎉 UTR `{utr_in.strip()}` recorded for verification! Once confirmed against our bank statement, your Client ID & private encrypted Google Drive folder link will arrive at **{info['email']}**.")
                 else:
                     st.warning("⚠️ Please enter a valid 12-digit UPI UTR or NEFT reference number.")
         else:
@@ -788,7 +788,7 @@ with right_col:
                 st.markdown(
                     f'<div class="geno-card" style="border:2px solid #22d3ee;">'
                     f'<div style="font-size:1.1rem; font-weight:900; color:#38bdf8; margin-bottom:6px;">✅ {selected_tier_key} Slot Reserved!</div>'
-                    f'<div style="font-size:0.88rem; color:#e2e8f0; margin-bottom:10px;">Your exact 30% advance link (<b>${info["advance"]:.2f} USD</b>) is ready. Once paid, your Client ID &amp; encrypted drop-off box will be emailed to <b>{info["email"]}</b>.</div>'
+                    f'<div style="font-size:0.88rem; color:#e2e8f0; margin-bottom:10px;">Your exact 30% advance link (<b>${info["advance"]:.2f} USD</b>) is ready. Once paid, your Client ID &amp; private encrypted Google Drive folder link will be emailed to <b>{info["email"]}</b>.</div>'
                     f'<a href="{info["dyn_link"]}" target="_blank" rel="noopener noreferrer" class="direct-pay-btn">💳 Pay Exact 30% Advance (${info["advance"]:.2f} USD) via Razorpay ↗</a>'
                     f'</div>',
                     unsafe_allow_html=True
@@ -799,7 +799,7 @@ with right_col:
                     f'<div style="font-size:1.1rem; font-weight:900; color:#38bdf8; margin-bottom:6px;">✅ Order &amp; Free QC Request Recorded!</div>'
                     f'<div style="font-size:0.88rem; color:#e2e8f0; line-height:1.55;">'
                     f'We have logged your <b>{info["modules"]}</b> order (<b>${info["total"]:,} USD</b>; 30% advance: <b>${info["advance"]:.2f} USD</b>) for <b>{info["email"]}</b>.<br><br>'
-                    f'Our team will email your secure upload link for your <b>Free Pre-Analysis Spot-QC (&le;2 samples, &le;15 GB)</b> along with your exact Razorpay card/invoice link within 6–12 hours.'
+                    f'Our team will email your private, invite-only encrypted Google Drive folder link for your <b>Free Pre-Analysis Spot-QC (&le;2 samples, &le;15 GB)</b> along with your exact Razorpay card/invoice link within 6–12 hours.'
                     f'</div>'
                     f'</div>',
                     unsafe_allow_html=True

@@ -257,7 +257,7 @@ st.markdown(
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(245,158,11,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#fcd34d;">📝 Biological Interpretation:</b><br><span style="color:#cbd5e1;">Plain-English F/B ratio shift, diversity p-values &amp; key taxon takeaways</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📄 Manuscript Methods:</b><br><span style="color:#cbd5e1;">Ready-to-paste QIIME2 v2024.2, DADA2, SILVA v138.1 &amp; PERMANOVA methods</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(245,158,11,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#fcd34d;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;"><code>phyloseq.rds</code> / <code>.biom</code> / <code>.qza</code> artifacts, Excel tables &amp; 300-DPI <code>.svg</code> charts</span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E transfer, raw .fastq purged same-day &amp; objects wiped after 7-day revision</span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, encrypted private Drive transfer, raw .fastq purged within 24h &amp; objects wiped after 7-day revision</span></div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True

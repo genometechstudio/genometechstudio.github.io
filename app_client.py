@@ -503,7 +503,7 @@ def render_methods_generator(client_key="default"):
     cite_tier = st.selectbox(
         "Active Pipeline Tier:",
         [
-            "Tier 1: Variant Calling & Clinical Annotation (WES / Microbial WGS)",
+            "Tier 1: Variant Calling & Functional Annotation (WES / Microbial WGS)",
             "Tier 2: Bulk RNA-Seq Transcriptomics & Differential Expression",
             "Tier 4: Single-Cell RNA-Seq (scRNA-Seq) Profiling & UMAP",
             "Tier 5: 16S rRNA Microbiome & Metagenomic Profiling"
@@ -527,7 +527,7 @@ def render_methods_generator(client_key="default"):
 
     if "Tier 1" in cite_tier:
         methods_text = (
-            f"Bioinformatics Processing and Clinical Variant Annotation:\n"
+            f"Bioinformatics Processing and Functional Variant Annotation:\n"
             f"Raw paired-end sequencing reads (.fastq.gz) were evaluated for base-call quality, GC distribution, and adapter contamination using FastQC (v0.12.1) and MultiQC (v1.19). "
             f"Adapter trimming and low-quality base filtering (Phred quality score Q < 20, minimum read length 36 bp) were executed via fastp (v0.23.4). "
             f"High-quality clean reads were aligned to the {ref_short} reference assembly using the Burrows-Wheeler Aligner (BWA-MEM, v0.7.17-r1188), followed by coordinate sorting, duplicate marking, and BAM indexing via SAMtools (v1.19.2). "
@@ -567,7 +567,7 @@ def render_methods_generator(client_key="default"):
 
     st.markdown(
         '<div style="background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:10px; padding:10px 12px; margin-top:8px; font-size:0.76rem; color:#94a3b8; line-height:1.4;">'
-        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> Every deliverable ships with unbranded 300-DPI <code>.SVG</code> figures, raw computational objects, plain-English biological interpretation, and 1 free revision round within 7 days (heavy raw .fastq/.bam purged same-day; compact processed objects auto-wiped right after your 7-day revision window).'
+        '🔒 <b style="color:#38bdf8;">100% IP Ownership &amp; Zero Co-Authorship Policy:</b> Every deliverable ships with unbranded 300-DPI <code>.SVG</code> figures, raw computational objects, plain-English biological interpretation, and 1 free revision round within 7 days (raw .fastq/.bam &amp; intermediates purged within 24 hours of final delivery; compact processed objects auto-wiped right after your 7-day revision window).'
         '</div>',
         unsafe_allow_html=True
     )

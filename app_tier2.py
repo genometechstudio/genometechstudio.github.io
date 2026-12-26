@@ -264,7 +264,7 @@ st.markdown(
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(168,85,247,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#d8b4fe;">📝 Biological Interpretation:</b><br><span style="color:#cbd5e1;">Plain-English DEG summary, enriched pathways &amp; outlier/batch QC verdict</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📄 Manuscript Methods:</b><br><span style="color:#cbd5e1;">Ready-to-paste STAR, featureCounts &amp; DESeq2 v1.42 methods with citations</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(168,85,247,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#d8b4fe;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;"><code>DESeq2.rds</code>, raw &amp; TPM matrices, Excel DEGs &amp; unbranded 300-DPI <code>.svg</code> plots</span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E upload, raw .fastq/.bam purged same-day &amp; objects wiped after 7-day revision</span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, encrypted private Drive transfer, raw .fastq/.bam purged within 24h &amp; objects wiped after 7-day revision</span></div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True

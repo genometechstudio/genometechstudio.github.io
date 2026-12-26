@@ -264,7 +264,7 @@ st.markdown(
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📝 Biological Interpretation:</b><br><span style="color:#cbd5e1;">Lineage identity rationale, marker gene logic &amp; cell-proportion shift summary</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">📄 Manuscript Methods:</b><br><span style="color:#cbd5e1;">Ready-to-paste Seurat v5 / Scanpy QC, Harmony &amp; UMAP methods paragraph</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.3); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;">Annotated <code>Seurat.rds</code> / <code>.h5ad</code>, marker Excel &amp; unbranded 300-DPI <code>.svg</code> plots</span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E upload, raw .fastq/.h5 purged same-day &amp; objects wiped after 7-day revision</span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, encrypted private Drive transfer, raw .fastq/.h5 purged within 24h &amp; objects wiped after 7-day revision</span></div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True

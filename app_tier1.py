@@ -138,24 +138,24 @@ m3_price = "₹3,499" if is_inr else "$115"
 m4_price = "₹2,499" if is_inr else "$85"
 mod_extra_rate = "+₹450 / extra sample / module" if is_inr else "+$15 / extra sample / module"
 
-# --- PRE-LOADED DEMO CLINICAL VARIANT DATA ---
+# --- PRE-LOADED DEMO ANNOTATED VARIANT DATA ---
 @st.cache_data
 def get_tier1_demo_data():
     variants = [
-        {"Gene": "BRCA1", "Chrom": "chr17", "Position": 43094464, "rsID": "rs80357906", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 184, "Quality_QUAL": 99.8, "Allele_Freq_AF": 0.48},
-        {"Gene": "TP53", "Chrom": "chr17", "Position": 7674220, "rsID": "rs28934578", "Ref>Alt": "C > T", "Variant_Type": "SNP", "Consequence": "Stop_Gained", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 210, "Quality_QUAL": 99.9, "Allele_Freq_AF": 0.52},
-        {"Gene": "EGFR", "Chrom": "chr7", "Position": 55191822, "rsID": "rs121434568", "Ref>Alt": "T > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 162, "Quality_QUAL": 98.7, "Allele_Freq_AF": 0.41},
-        {"Gene": "BRCA2", "Chrom": "chr13", "Position": 32340301, "rsID": "rs80359550", "Ref>Alt": "CTT > C", "Variant_Type": "Indel", "Consequence": "Frameshift_Variant", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 145, "Quality_QUAL": 97.4, "Allele_Freq_AF": 0.49},
-        {"Gene": "KRAS", "Chrom": "chr12", "Position": 25245350, "rsID": "rs121913529", "Ref>Alt": "C > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Likely Pathogenic", "Read_Depth_DP": 195, "Quality_QUAL": 99.2, "Allele_Freq_AF": 0.36},
-        {"Gene": "PIK3CA", "Chrom": "chr3", "Position": 179234297, "rsID": "rs121913279", "Ref>Alt": "A > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Likely Pathogenic", "Read_Depth_DP": 172, "Quality_QUAL": 98.5, "Allele_Freq_AF": 0.44},
-        {"Gene": "PTEN", "Chrom": "chr10", "Position": 87933147, "rsID": "rs121909224", "Ref>Alt": "G > T", "Variant_Type": "SNP", "Consequence": "Splice_Donor", "Clinical_Significance": "Likely Pathogenic", "Read_Depth_DP": 138, "Quality_QUAL": 96.9, "Allele_Freq_AF": 0.50},
-        {"Gene": "ATM", "Chrom": "chr11", "Position": 108236086, "rsID": "rs587779872", "Ref>Alt": "C > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "VUS (Uncertain)", "Read_Depth_DP": 119, "Quality_QUAL": 94.1, "Allele_Freq_AF": 0.29},
-        {"Gene": "ALK", "Chrom": "chr2", "Position": 29220829, "rsID": "rs373945110", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "VUS (Uncertain)", "Read_Depth_DP": 128, "Quality_QUAL": 95.3, "Allele_Freq_AF": 0.33},
-        {"Gene": "APC", "Chrom": "chr5", "Position": 112839514, "rsID": "rs137854573", "Ref>Alt": "A > AT", "Variant_Type": "Indel", "Consequence": "Frameshift_Variant", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 156, "Quality_QUAL": 98.1, "Allele_Freq_AF": 0.47},
-        {"Gene": "BRAF", "Chrom": "chr7", "Position": 140753336, "rsID": "rs113488022", "Ref>Alt": "A > T", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Pathogenic", "Read_Depth_DP": 224, "Quality_QUAL": 99.9, "Allele_Freq_AF": 0.51},
-        {"Gene": "ERBB2", "Chrom": "chr17", "Position": 39724728, "rsID": "rs1050189", "Ref>Alt": "C > T", "Variant_Type": "SNP", "Consequence": "Synonymous_Variant", "Clinical_Significance": "Benign", "Read_Depth_DP": 190, "Quality_QUAL": 99.1, "Allele_Freq_AF": 0.98},
-        {"Gene": "MLH1", "Chrom": "chr3", "Position": 37053568, "rsID": "rs63750217", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "Clinical_Significance": "Likely Pathogenic", "Read_Depth_DP": 149, "Quality_QUAL": 97.8, "Allele_Freq_AF": 0.46},
-        {"Gene": "MSH2", "Chrom": "chr2", "Position": 47414421, "rsID": "rs267607911", "Ref>Alt": "T > C", "Variant_Type": "SNP", "Consequence": "Intron_Variant", "Clinical_Significance": "Benign", "Read_Depth_DP": 167, "Quality_QUAL": 98.4, "Allele_Freq_AF": 0.95},
+        {"Gene": "BRCA1", "Chrom": "chr17", "Position": 43094464, "rsID": "rs80357906", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 184, "Quality_QUAL": 99.8, "Allele_Freq_AF": 0.48},
+        {"Gene": "TP53", "Chrom": "chr17", "Position": 7674220, "rsID": "rs28934578", "Ref>Alt": "C > T", "Variant_Type": "SNP", "Consequence": "Stop_Gained", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 210, "Quality_QUAL": 99.9, "Allele_Freq_AF": 0.52},
+        {"Gene": "EGFR", "Chrom": "chr7", "Position": 55191822, "rsID": "rs121434568", "Ref>Alt": "T > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 162, "Quality_QUAL": 98.7, "Allele_Freq_AF": 0.41},
+        {"Gene": "BRCA2", "Chrom": "chr13", "Position": 32340301, "rsID": "rs80359550", "Ref>Alt": "CTT > C", "Variant_Type": "Indel", "Consequence": "Frameshift_Variant", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 145, "Quality_QUAL": 97.4, "Allele_Freq_AF": 0.49},
+        {"Gene": "KRAS", "Chrom": "chr12", "Position": 25245350, "rsID": "rs121913529", "Ref>Alt": "C > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Likely Pathogenic", "Read_Depth_DP": 195, "Quality_QUAL": 99.2, "Allele_Freq_AF": 0.36},
+        {"Gene": "PIK3CA", "Chrom": "chr3", "Position": 179234297, "rsID": "rs121913279", "Ref>Alt": "A > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Likely Pathogenic", "Read_Depth_DP": 172, "Quality_QUAL": 98.5, "Allele_Freq_AF": 0.44},
+        {"Gene": "PTEN", "Chrom": "chr10", "Position": 87933147, "rsID": "rs121909224", "Ref>Alt": "G > T", "Variant_Type": "SNP", "Consequence": "Splice_Donor", "ClinVar_Classification": "Likely Pathogenic", "Read_Depth_DP": 138, "Quality_QUAL": 96.9, "Allele_Freq_AF": 0.50},
+        {"Gene": "ATM", "Chrom": "chr11", "Position": 108236086, "rsID": "rs587779872", "Ref>Alt": "C > G", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "VUS (Uncertain)", "Read_Depth_DP": 119, "Quality_QUAL": 94.1, "Allele_Freq_AF": 0.29},
+        {"Gene": "ALK", "Chrom": "chr2", "Position": 29220829, "rsID": "rs373945110", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "VUS (Uncertain)", "Read_Depth_DP": 128, "Quality_QUAL": 95.3, "Allele_Freq_AF": 0.33},
+        {"Gene": "APC", "Chrom": "chr5", "Position": 112839514, "rsID": "rs137854573", "Ref>Alt": "A > AT", "Variant_Type": "Indel", "Consequence": "Frameshift_Variant", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 156, "Quality_QUAL": 98.1, "Allele_Freq_AF": 0.47},
+        {"Gene": "BRAF", "Chrom": "chr7", "Position": 140753336, "rsID": "rs113488022", "Ref>Alt": "A > T", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Pathogenic", "Read_Depth_DP": 224, "Quality_QUAL": 99.9, "Allele_Freq_AF": 0.51},
+        {"Gene": "ERBB2", "Chrom": "chr17", "Position": 39724728, "rsID": "rs1050189", "Ref>Alt": "C > T", "Variant_Type": "SNP", "Consequence": "Synonymous_Variant", "ClinVar_Classification": "Benign", "Read_Depth_DP": 190, "Quality_QUAL": 99.1, "Allele_Freq_AF": 0.98},
+        {"Gene": "MLH1", "Chrom": "chr3", "Position": 37053568, "rsID": "rs63750217", "Ref>Alt": "G > A", "Variant_Type": "SNP", "Consequence": "Missense_Variant", "ClinVar_Classification": "Likely Pathogenic", "Read_Depth_DP": 149, "Quality_QUAL": 97.8, "Allele_Freq_AF": 0.46},
+        {"Gene": "MSH2", "Chrom": "chr2", "Position": 47414421, "rsID": "rs267607911", "Ref>Alt": "T > C", "Variant_Type": "SNP", "Consequence": "Intron_Variant", "ClinVar_Classification": "Benign", "Read_Depth_DP": 167, "Quality_QUAL": 98.4, "Allele_Freq_AF": 0.95},
     ]
     return pd.DataFrame(variants)
 
@@ -230,7 +230,7 @@ with c1:
         f'<div class="cohort-box">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#67e8f9; text-transform:uppercase;">1 Sample &bull; Pilot</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p1_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p1_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#67e8f9;">Services:</b> FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated Clinical .csv/.xlsx, QC .svg, Methods & QC Summary</span></div>'
+        f'<div style="font-size:0.78rem; color:#94a3b8;"><b style="color:#67e8f9;">Services:</b> FastQC, trimming, BWA-MEM alignment, variant calling & ClinVar/VEP annotation<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> MultiQC .html, sorted .bam/.bai, filtered .vcf.gz, annotated variant .csv/.xlsx, QC .svg, Methods & QC Summary</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=1&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta">Start 1-Sample Pilot ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -250,7 +250,7 @@ with c6:
         f'<div class="cohort-box-best">'
         f'<div style="font-size:0.74rem; font-weight:800; color:#34d399; text-transform:uppercase;">6 Samples &bull; Best Value Cohort</div>'
         f'<div style="font-size:1.55rem; font-weight:900; color:#ffffff; margin:2px 0;">{p6_sale} <span style="font-size:0.85rem; color:#64748b; text-decoration:line-through; font-weight:600;">{p6_reg}</span></div>'
-        f'<div style="font-size:0.78rem; color:#cbd5e1;"><b style="color:#67e8f9;">Services:</b> Full cohort joint calling, pathogenicity prioritization & mutation spectrum<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg spectrum/depth pack, Full Interpretation & Methods</span></div>'
+        f'<div style="font-size:0.78rem; color:#cbd5e1;"><b style="color:#67e8f9;">Services:</b> Full cohort joint calling, pathogenicity prioritization & mutation spectrum<br><span style="display:block; margin-top:4px; color:#a7f3d0;"><b style="color:#34d399;">Files:</b> All 3-sample files + joint-called cohort .vcf.gz, 300-DPI .svg lollipop/depth pack, Full Interpretation & Methods</span></div>'
         f'<a href="{CHECKOUT_BASE}&samples=6&currency={curr_code}" target="_blank" rel="noopener noreferrer" class="cohort-cta" style="background:#22d3ee; color:#020617 !important;">Start 6-Sample Study ➔</a>'
         f'</div>',
         unsafe_allow_html=True
@@ -265,8 +265,8 @@ st.markdown(
     '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; font-size:0.82rem; margin-bottom:10px;">'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">📝 Biological Interpretation:</b><br><span style="color:#cbd5e1;">Plain-English summary of pathogenic hits, Ti/Tv QC verdict &amp; ACMG tiering</span></div>'
     '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">📄 Manuscript Methods:</b><br><span style="color:#cbd5e1;">Ready-to-paste paragraph with exact BWA-MEM, BCFtools &amp; GRCh38 versions</span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;">Indexed <code>.bam</code>, filtered <code>.vcf.gz</code>, clinical <code>.csv</code> &amp; unbranded 300-DPI <code>.svg</code></span></div>'
-    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, E2E transfer, raw .fastq/.bam purged same-day &amp; objects wiped after 7-day revision</span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(34,211,238,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#67e8f9;">📂 Raw Objects + .SVG:</b><br><span style="color:#cbd5e1;">Indexed <code>.bam</code>, filtered <code>.vcf.gz</code>, annotated variant <code>.csv</code> &amp; unbranded 300-DPI <code>.svg</code></span></div>'
+    '<div style="background:rgba(2,6,23,0.7); border:1px solid rgba(16,185,129,0.28); padding:10px 12px; border-radius:10px;"><b style="color:#6ee7b7;">🔒 NDA &amp; Zero Retention:</b><br><span style="color:#cbd5e1;">Default NDA, encrypted private Drive transfer, raw .fastq/.bam purged within 24h &amp; objects wiped after 7-day revision</span></div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True
@@ -290,13 +290,13 @@ with k2:
 with k3:
     st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Mean Target Depth</div><div style="font-size:1.9rem; font-weight:900; color:#ffffff; margin:4px 0;">168x</div><div style="font-size:0.76rem; color:#67e8f9;">Module 3 • BCFtools Calling ({m3_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 with k4:
-    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Actionable Variants</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">14</div><div style="font-size:0.76rem; color:#67e8f9;">Module 4 • Clinical CSV ({m4_price} • ≤6s)</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="t1-kpi"><div style="font-size:0.74rem; text-transform:uppercase; color:#93c5fd; font-weight:700;">Actionable Variants</div><div style="font-size:1.9rem; font-weight:900; color:#34d399; margin:4px 0;">14</div><div style="font-size:0.76rem; color:#67e8f9;">Module 4 • Variant CSV ({m4_price} • ≤6s)</div></div>', unsafe_allow_html=True)
 
 st.write("")
 
 # --- 5-TAB INTERACTIVE DELIVERABLE SHOWCASE (INCLUDES SAMPLE BIOLOGICAL INTERPRETATION) ---
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    f"📋 Module 4: Clinical Variant CSV ({m4_price})",
+    f"📋 Module 4: Annotated Variant CSV ({m4_price})",
     f"🧼 Module 1: FastQC & Trimming ({m1_price})",
     f"🎯 Module 2: BWA-MEM Alignment ({m2_price})",
     f"🧬 Module 3: BCFtools Calling ({m3_price})",
@@ -306,21 +306,21 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 with tab1:
     st.markdown(
         f'<div class="t1-card">'
-        f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:4px;">📋 Module 4: Clinical Variant CSV &amp; Annotation (À La Carte: {m4_price} | Included in Bundle)</div>'
+        f'<div style="font-size:1.1rem; font-weight:800; color:#67e8f9; margin-bottom:4px;">📋 Module 4: Annotated Variant CSV &amp; Summary (À La Carte: {m4_price} | Included in Bundle)</div>'
         f'<div style="font-size:0.85rem; color:#cbd5e1;">Filter pathogenic mutations, read depth (DP), and allele frequencies (AF) live — delivered as clean Excel/CSV alongside annotated <code>.vcf.gz</code>.</div>'
         f'</div>',
         unsafe_allow_html=True
     )
     fcol1, fcol2, fcol3 = st.columns(3)
     with fcol1:
-        selected_sig = st.multiselect("Filter by Clinical Significance:", ["Pathogenic", "Likely Pathogenic", "VUS (Uncertain)", "Benign"], default=["Pathogenic", "Likely Pathogenic", "VUS (Uncertain)", "Benign"])
+        selected_sig = st.multiselect("Filter by ClinVar Classification:", ["Pathogenic", "Likely Pathogenic", "VUS (Uncertain)", "Benign"], default=["Pathogenic", "Likely Pathogenic", "VUS (Uncertain)", "Benign"])
     with fcol2:
         selected_vtype = st.multiselect("Filter by Variant Type:", ["SNP", "Indel"], default=["SNP", "Indel"])
     with fcol3:
         min_dp = st.slider("Minimum Read Depth (DP):", 100, 220, 110, 10)
 
     filtered_df = df_variants[
-        (df_variants["Clinical_Significance"].isin(selected_sig)) &
+        (df_variants["ClinVar_Classification"].isin(selected_sig)) &
         (df_variants["Variant_Type"].isin(selected_vtype)) &
         (df_variants["Read_Depth_DP"] >= min_dp)
     ]
@@ -328,7 +328,7 @@ with tab1:
 
     dl_col, info_col = st.columns([1.2, 2.8])
     with dl_col:
-        st.download_button("📥 Download Sample Annotated CSV", filtered_df.to_csv(index=False).encode("utf-8"), "GenomeTech_Tier1_Sample_Clinical_Variants.csv", "text/csv", use_container_width=True)
+        st.download_button("📥 Download Sample Annotated CSV", filtered_df.to_csv(index=False).encode("utf-8"), "GenomeTech_Tier1_Sample_Annotated_Variants.csv", "text/csv", use_container_width=True)
     with info_col:
         st.caption("💡 Annotated against ClinVar, dbSNP rsIDs, gnomAD AF, and Ensembl VEP consequence models.")
 
